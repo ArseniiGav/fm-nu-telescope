@@ -16,28 +16,27 @@ repository `fm-nu-telescope` holds the Python package `nutel` (the toy is `nutel
 its documentation and the tasks for the students.
 
 <p align="center">
-  <img src="docs/img/muon_in_water.gif" width="560" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
+  <img src="docs/img/muon_in_water.gif" width="300" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
+  <img src="docs/img/networks/noise_goes_dark.gif" width="466" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track">
   <br>
-  <em>A muon (star) crosses the strings and its Cherenkov photons fly out at c/n: each line is the path of one photon,
-  the blue dots are its scatterings, absorbed photons turn gray, and a hit module grows with its charge and takes the
-  color of its first pulse time; the crosses are noise hits over the whole 5 µs readout window.</em>
+  <em>Left: a muon (star) crosses the strings and its Cherenkov photons fly out at c/n. Each line is the path of one
+  photon, the blue dots are its scatterings, absorbed photons turn gray, and a hit module grows with its charge and takes
+  the color of its first pulse time; the crosses are noise hits over the whole 5 µs readout window. Right: a neural
+  network learns the directions of muons (stage B). Red is noise, and the brighter a pulse, the more the network looks at
+  it. Nobody tells it what noise is: the red lights go out by themselves.</em>
 </p>
 
-<p align="center">
-  <img src="docs/img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track">
-  <br>
-  <em>A neural network learns the directions of muons (stage B). Red is noise, and the brighter a pulse, the more the
-  network looks at it. Nobody tells it what noise is: the red lights go out by themselves.</em>
-</p>
+## Course roadmap
 
-## Roadmap
+| stage | content | status |
+|-------|---------|--------|
+| A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks ([tasks](tasks/stageA_toy/README.md)) | released (0.1.0) |
+| B     | **A network learns to read light**: a transformer finds the direction of a muon and learns by itself to ignore the noise ([tasks](tasks/stageB_networks/README.md)) | next |
+| C     | **One network for many telescopes**: a foundation model on the toy, trained on many detectors, learns a new one from few events | later |
+| D     | **NuBench**, the open benchmark for event reconstruction in neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)) | later |
 
-| stage | content                                                                                                   | status               |
-|-------|-----------------------------------------------------------------------------------------------------------|----------------------|
-| A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks T0-T5 ([tasks/stageA_toy/](tasks/stageA_toy/README.md)) | this release (0.1.0) |
-| B     | **A network learns to read light**: a transformer finds the direction of a muon and learns by itself to ignore the noise ([tasks/stageB_networks/](tasks/stageB_networks/README.md)) | next |
-| C     | A foundation model on the toy: many detectors in the training set, pretraining, transfer, scaling         | later                |
-| D     | NuBench, the open benchmark for event reconstruction in neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)) | later |
+The index of the tasks, with the documentation and the guided notebook of every stage, is
+[tasks/README.md](tasks/README.md).
 
 ## The toy telescope
 
@@ -53,7 +52,8 @@ may stop when it runs out of energy; a cascade emits around the Cherenkov angle 
 tracked until it is absorbed, escapes or hits a module; scattering is forward-peaked. The modules record hits with a
 time jitter, efficiency and noise, merged into pulses. Absorption, scattering, stochastic losses and the readout effects
 are switched on step by step along a ladder of presets (`straight`, `absorb`, `scatter`, `full`). The model, with all
-equations and derivations, is in [docs/physics.md](docs/physics.md).
+equations and derivations, is in [docs/physics.md](docs/physics.md), the literature behind the defaults in
+[docs/references.md](docs/references.md).
 
 | parameter                              | default (`full`, water)                                   |
 |----------------------------------------|-----------------------------------------------------------|
@@ -115,13 +115,6 @@ features = event_features(data)  # hand-made features, one value per event
 [examples/quickstart.py](examples/quickstart.py) is a complete short script, and
 [notebooks/00_quickstart.ipynb](notebooks/00_quickstart.ipynb) a guided first look at the data.
 
-## The data
-
-One HDF5 file per run holds the true parameters of every event, the photon bookkeeping, the pulses and optionally
-every hit (the two levels mirror NuBench's merged photons and pulses), the photon paths, the detectors, the
-configuration and the provenance. Types, shapes, units and reading examples are in
-[docs/data_format.md](docs/data_format.md).
-
 ## Many detectors
 
 `nutelsim generate --family default --n-geometries 16` samples 16 detectors (layout, spacings, module size, medium
@@ -129,29 +122,56 @@ between water and ice, noise, efficiency, jitter) and spreads the events over th
 `geometry_index` and every pulse its position in meters, so one model can read every layout. `nutelsim family --n 16
 -o family.png` draws the sampled detectors, and the `tridentlike` family gives large, sparse, irregular detectors.
 
+## Data format
+
+One HDF5 file per run holds the true parameters of every event, the photon bookkeeping, the pulses and optionally
+every hit (the two levels mirror NuBench's merged photons and pulses), the photon paths, the detectors, the
+configuration and the provenance. Types, shapes, units and reading examples are in
+[docs/data_format.md](docs/data_format.md).
+
 ## Tasks
 
-[tasks/stageA_toy/](tasks/stageA_toy/README.md) holds the tasks of stage A: set-up and the NuBench dictionary (T0), the
-prior (T1), the light and the detector response (T2), the physics ladder (T3), event displays (T4) and a bonus on the
-way to reconstruction, including a first multi-detector data set (T5). `python examples/make_task_data.py` makes their
-data on any operating system. [tasks/README.md](tasks/README.md) lists the tasks stage by stage, with the
-documentation they rely on.
+One directory per stage, indexed in [tasks/README.md](tasks/README.md):
 
-[tasks/stageB_networks/](tasks/stageB_networks/README.md) holds the tasks of stage B: a network finds the direction of a muon from the
-list of its pulses. They take about three hours, all the code is in
-[notebooks/01_networks.ipynb](notebooks/01_networks.ipynb), and [docs/networks.md](docs/networks.md) explains every step
-with an animation.
+- Stage A, [tasks/stageA_toy/](tasks/stageA_toy/README.md): set-up and the NuBench dictionary (T0), the prior (T1), the
+  light and the detector response (T2), the physics ladder (T3) and event displays (T4), plus a bonus on the way to
+  reconstruction, including a first multi-detector data set (T5). The data can be made on any operating system with
+  `python examples/make_task_data.py`. [docs/nubench.md](docs/nubench.md) shows NuBench in one page.
+- Stage B, [tasks/stageB_networks/](tasks/stageB_networks/README.md): an event as a list of pulses and the number to beat
+  (B1), a network that learns directions (B2), and what it looks at (B3), plus the bonus tasks BB1 and BB2. The data can
+  be made with `python examples/make_network_data.py`.
 
-## Documentation
+## Stage B: a network learns to read light
 
-- [docs/physics.md](docs/physics.md): the model, its parameters and the derivations the tasks use
-- [docs/references.md](docs/references.md): the literature behind the defaults
-- [docs/data_format.md](docs/data_format.md): the HDF5 files
+A transformer gets the list of pulses of an event and learns to find the direction of the muon, from examples whose
+direction is known. Nobody tells it which pulses are noise: it learns by itself to ignore them. The subpackage
+`nutel.nets` (PyTorch) holds the network, its training, and a look at its attention.
+
 - [docs/networks.md](docs/networks.md): how a network reads light, step by step with animations
-- [docs/nubench.md](docs/nubench.md): NuBench in one page
-- [docs/install.md](docs/install.md): installation details
-- [examples/cluster](examples/cluster/README.md): large data sets on a cluster
-- [CHANGELOG.md](CHANGELOG.md): changes between versions
+- [notebooks/01_networks.ipynb](notebooks/01_networks.ipynb): the code of the core tasks
+- [examples/make_network_data.py](examples/make_network_data.py): the data of the tasks;
+  [examples/train_ready_networks.py](examples/train_ready_networks.py): how the ready networks were trained
+- [tasks/stageB_networks/](tasks/stageB_networks/README.md): the tasks B1 to B3 and the bonus BB
+
+```python
+from nutel.nets import Transformer, fit, predict_angle, pulse_attention, pulse_set
+from nutel.toy import load, median_error
+from nutel.toy.water import show_event
+
+training, test = load("data/tracks_train.h5"), load("data/tracks_test.h5")
+network = Transformer()
+fit(network, pulse_set(training)[:10_000], epochs=5)  # one to two minutes on a laptop
+angle = predict_angle(network, pulse_set(test))
+print(median_error(angle, test.truth.angle), "degrees off")  # half of the events are better
+show_event(test, 10, noise=True, brightness=pulse_attention(network, test, 10))  # what it looks at
+```
+
+## Development
+
+`python -m pytest` runs the fast tests, `python -m pytest -m slow` the slow ones, and `pre-commit run --all-files` the
+lint and format checks (install the hooks once with `pre-commit install`). Continuous integration runs all of this on
+Linux (Python 3.10 to 3.14), macOS and Windows. Large data sets on a cluster:
+[examples/cluster](examples/cluster/README.md); changes between versions: [CHANGELOG.md](CHANGELOG.md).
 
 ## Citation
 
