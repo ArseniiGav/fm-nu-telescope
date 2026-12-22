@@ -49,6 +49,7 @@ analysis = [
     "matplotlib>=3.7",
     "pandas>=2.0",
     "pillow>=10.0",
+    "pyarrow>=14",
 ]
 dev = [
     "mypy>=1.10",
@@ -124,7 +125,7 @@ disallow_untyped_defs = true
 no_implicit_optional = true
 
 [[tool.mypy.overrides]]
-module = ["h5py", "matplotlib", "matplotlib.*"]
+module = ["h5py", "matplotlib", "matplotlib.*", "pyarrow", "pyarrow.*"]
 ignore_missing_imports = true
 
 # -------------------------------------------------------------------------------------------------------------- pytest

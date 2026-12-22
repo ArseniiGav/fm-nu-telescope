@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tasks/stageC_telescopes/`: the tasks of stage C, C1 to C3 and the bonus CB, with fixed question IDs.
 - Networks for telescopes in space: `Transformer(dimensions=3)` and `predict_direction`. Flat networks give the same
   results as before.
+- `nutel.nubench`: two small pieces of the benchmark NuBench (`fetch`, `read_events`, `load`), the simple method in space
+  (`linefit`), errors in space (`opening_angle`, `median_error`), the results of the paper (`PAPER`) and pictures from
+  any side (`show_event`).
+- `examples/make_nubench_data.py`: fetches the data of stage D.
 
 ## [0.2.0] - 2026-12-22
 
