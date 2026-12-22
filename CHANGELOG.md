@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `examples/train_ready_networks.py`.
 - `docs/networks.md`: how a network reads light, with six animations.
 - `notebooks/01_networks.ipynb`: the code for the tasks of stage B.
-- `tasks/stageB_networks/`: the tasks of stage B, B1 to B6 and two bonus tasks.
+- `tasks/stageB_networks/`: the tasks of stage B, B1 to B3 and the bonus BB, with fixed question IDs.
 
 ### Changed
 

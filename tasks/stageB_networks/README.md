@@ -1,20 +1,23 @@
-# Tasks: a network learns to read light
+# Tasks: A network learns to read light
 
 A muon flies through the telescope, and its light makes a list of pulses. In which direction did it fly? In stage A a
 simple formula answered. Now a neural network learns to answer, from examples.
 
 <p align="center"><img src="../../docs/img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track"></p>
 
-- **One week, one meeting, about three hours.** You need no GPU and no physics beyond this page.
-- **All the code is there**, in [notebooks/01_networks.ipynb](../../notebooks/01_networks.ipynb). Run a cell, look at the
-  picture, change the number marked with "change me", run it again.
-- **Your part is to look and to explain.** Answer in your own words, in the notebook, right below the questions. Two or
-  three sentences are enough.
-- [docs/networks.md](../../docs/networks.md) explains every step with a picture.
+- **Core tasks:** B1 to B3 (about 3 hours). **Bonus:** BB.
+- **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its
+  "why" question (both are named under the section title).
+- The question IDs (B1.1, B1.2, ...) are fixed: we go through the answers by ID together.
+- **Levels.** *easy*: run a given cell, change a number, say what you see. *medium*: a few lines of your own code.
+- **All the code of the core tasks is there**, in [notebooks/01_networks.ipynb](../../notebooks/01_networks.ipynb). Your
+  part is to look and to explain.
+- Background: [docs/networks.md](../../docs/networks.md) explains every step with an animation.
+- **Where to run.** A laptop is enough, without a GPU. The longest training takes about two minutes.
 
-## Set-up (10 minutes)
+## Set-up and data
 
-In the folder of the repository:
+Update your clone and install again:
 
 ```bash
 git switch main
@@ -25,8 +28,17 @@ python examples/make_network_data.py
 python -m jupyter lab notebooks/01_networks.ipynb
 ```
 
-On Windows the third line is `.venv\Scripts\activate`. The fifth line simulates the muons, once, in a few minutes. In
-Jupyter, first save your own copy (File > Save Notebook As, `my_networks.ipynb`) and work there.
+On Windows the third line is `.venv\Scripts\activate`. The fifth line simulates the muons, once, in a few minutes:
+
+| file | what | used in |
+|---|---|---|
+| `data/tracks_train.h5` | 20 000 muons with known directions, to learn from | B2 |
+| `data/tracks_test.h5` | 5000 other muons, to see how good an answer is | B1 to B3 |
+
+In Jupyter, first save your own copy of the notebook (File > Save Notebook As, `my_networks.ipynb`) and work there.
+
+**What to hand in:** your copy of the notebook, with your answers below the questions. Two or three sentences per question
+are enough.
 
 ## Words
 
@@ -49,60 +61,107 @@ Jupyter, first save your own copy (File > Save Notebook As, `my_networks.ipynb`)
 | attention | how much one pulse looks at another one |
 | ready network (pretrained) | a network that somebody has trained already |
 
-## B1 An event is a list of pulses
+---
+
+## B1 An event is a list of pulses (about 1 hour)
 
 <p align="center"><img src="../../docs/img/networks/event_is_a_list.gif" width="760" alt="Animation: a muon crosses the telescope, its light sweeps over the modules, and every pulse becomes a row of a table"></p>
 
-Choose three events. For each, guess before you look at the truth.
+**Goal:** see what the network gets, and find the number that it has to beat.
 
-- **(a)** From where to where did the muon fly? How do you see it?
-- **(b)** Which pulses did you take for noise, and why? How good was your guess?
+**Data:** the test events.
 
-## B2 The number to beat
+**From the package:** `show_event`, `causal_cleaning`, `linefit_events`, `median_error`.
 
-- **(a)** How far is the simple method typically off with all pulses, and how far after the cleaning?
-- **(b)** Look at your three events again. What does the noise do to the simple method?
+**At the meeting.** *Figure:* one event with all pulses and after the cleaning, with the arrows of the simple method
+(B1.3). *Why:* why does noise disturb the simple method so much?
 
-## B3 Train a network
+**B1.1** *(easy)* Choose three events. For each, guess before you look at the truth: from where to where did the muon
+fly? How do you see it?
+
+**B1.2** *(easy)* Which pulses did you take for noise, and why? How good was your guess?
+
+**B1.3** *(easy)* How far is the simple method typically off with all pulses, and how far after the cleaning? Look at your
+three events, too.
+
+**Deliverables:** your three events with your guesses (B1.1, B1.2); the two typical errors and the two pictures of one
+event (B1.3).
+
+**Hints**
+- B1.1: the color of a pulse is its time. Yellow pulses come first, violet ones last.
+- B1.3: an arrow shows only a direction, not where the muon flew.
+
+## B2 Train a network (about 1 hour)
 
 <p align="center"><img src="../../docs/img/networks/network.gif" width="760" alt="Animation: pulses fly from the event into the network, each becomes a row of numbers, three rounds of attention follow, then an average and a direction"></p>
 
-- **(a)** Guess first: can a network that has seen 10 000 muons beat the simple method? Then train it. Was your guess
-  right?
-- **(b)** Look at the four worst answers. What do these events have in common?
-
-## B4 Train longer
-
 <p align="center"><img src="../../docs/img/networks/training.gif" width="760" alt="Animation: twelve events with the true track and the direction from the network; before the training the arrows are random, and with every epoch more of them lie along the tracks"></p>
 
-- **(a)** How does the error change with the number of epochs? When does the network beat the simple method?
-- **(b)** The ready network has seen ten times more muons. How much better is it?
+**Goal:** a network learns to find the direction from examples, without any rule made by hand.
 
-## B5 The noise goes dark
+**Data:** 10 000 of the training events, and the test events.
+
+**From the package:** `Transformer`, `fit`, `predict_angle`, `pretrained`.
+
+**At the meeting.** *Figure:* the error against the number of epochs (B2.3). *Why:* why do we test the network with
+muons that it has never seen?
+
+**B2.1** *(easy)* Guess first: can a network that has seen 10 000 muons beat the simple method? Then train it for five
+epochs. Was your guess right?
+
+**B2.2** *(easy)* Look at the four worst answers. What do these events have in common?
+
+**B2.3** *(easy)* Train longer. How does the error change with the number of epochs? When does the network beat the
+simple method?
+
+**B2.4** *(easy)* The ready network has seen ten times more muons. How much better is it?
+
+**Deliverables:** the typical error after five epochs (B2.1); the four worst events (B2.2); the error against the number
+of epochs, with the simple method and the ready network (B2.3, B2.4).
+
+**Hints**
+- B2.2: where does the muon pass, and how many of the pulses are its light?
+- B2.3: an epoch takes about ten seconds. More epochs than ten help a little more.
+
+## B3 What does the network look at? (about 1 hour)
 
 <p align="center"><img src="../../docs/img/networks/attention.gif" width="760" alt="Animation: one pulse after another looks at all the others, thick lines show much attention, and the pulses that get much attention become bright; they lie along the track of the muon"></p>
 
-The same event, seen by your networks of B4. A pulse is bright when it gets much attention.
+**Goal:** look into the network, and find out which pulses it uses.
 
-- **(a)** After how many epochs does the noise go dark? Is it the same for your three events?
-- **(b)** Is every dark pulse noise? Is every bright pulse light of the muon?
+**Data:** your networks of B2.3 and the test events.
 
-## B6 Take something away
+**From the package:** `pulse_attention`, `keep_pulses`, and `show_event` with the option `brightness`.
 
-- **(a)** Guess first: 80 % of the pulses are taken away, the darkest ones, random ones, or the brightest ones. When does
-  the network get lost? Then look.
-- **(b)** How many of the darkest pulses can you take away before the network notices?
+**At the meeting.** *Figure:* one event in all your networks (B3.1). *Why:* the network has learned only directions, and
+nobody has told it what noise is. Why does it ignore the noise?
 
-## At the meeting
+**B3.1** *(easy)* The noise goes dark. Look at the same event in all your networks: a pulse is bright when it gets much
+attention. After how many epochs does the noise go dark? Is it the same for your three events?
 
-Bring your notebook and one picture of B5. Explain the picture in your own words, as if to a friend who has never heard
-of neural networks. Then we discuss together: the network was trained only with directions. Nobody has told it what noise
-is. Why does it ignore the noise?
+**B3.2** *(easy)* Is every dark pulse noise? Is every bright pulse light of the muon?
 
-## Bonus
+**B3.3** *(easy)* Take something away. Guess first: 80 % of the pulses are taken away, the darkest ones, random ones, or
+the brightest ones. When does the network get lost? Then look.
 
-- **BB1** Train with 1000 muons instead of 10 000. How good does the network get, and how many epochs does it need? Does
-  the noise go dark now?
-- **BB2** Make your own animation. `history = fit(..., every=20)` keeps the network on its way: `history.snapshots` is a
-  list of pairs, the number of steps and the weights. `network.load_state_dict(weights)` brings one back. Draw the same
-  event for every snapshot and save the pictures.
+**B3.4** *(easy)* How many of the darkest pulses can you take away before the network notices?
+
+**Deliverables:** one event in all your networks (B3.1, B3.2); the errors without the darkest, random and brightest
+pulses (B3.3); the share at which the error starts to grow (B3.4).
+
+**Hints**
+- B3.1: red is noise. The network does not know that, only the simulation does.
+- B3.4: change `share`, for example 0.5, 0.8, 0.9 and 0.95.
+
+## BB Bonus
+
+**BB1** *(easy)* Train with 1000 muons instead of 10 000. How good does the network get, and how many epochs does it
+need? Does the noise go dark now?
+
+**BB2** *(medium)* Make your own animation: the same event while the network learns.
+
+**Hints**
+- BB1: `pulse_set(training)[:1000]`.
+- BB2: `history = fit(..., every=20)` keeps the network on its way. `history.snapshots` is a list of pairs, the number of
+  steps and the weights, and `network.load_state_dict(weights)` brings one back. Draw the event for every snapshot, save
+  the pictures and join them with Pillow (`images[0].save("b.gif", save_all=True, append_images=images[1:])`).
