@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `nutel.nets`: a neural network that finds the direction of an event. Pulses as padded tables (`pulse_set`, `pad`), the
+  network `Transformer`, where it looks (`pulse_attention`), training (`fit`, `predict_angle`) and networks on disk
+  (`save_model`, `load_model`, `pretrained`).
 - `nutel.toy.median_error`: the median angular error of many events.
 - `nutel.toy.light_pulses`: the number of pulses with light of every event.
 
