@@ -9,6 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SHEETS = {
     "stage_b": "01_networks.ipynb",
+    "stage_c": "02_many_telescopes.ipynb",
 }
 
 pytestmark = pytest.mark.skipif(not (ROOT / "tasks").is_dir(), reason="needs the repository checkout")
