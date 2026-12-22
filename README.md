@@ -181,6 +181,9 @@ One directory per stage, indexed in [tasks/README.md](tasks/README.md):
 - Stage B, [tasks/stageB_networks/](tasks/stageB_networks/README.md): an event as a list of pulses and the number to beat
   (B1), a network that learns directions (B2), and what it looks at (B3), plus the bonus tasks BB1 and BB2. The data can
   be made with `python examples/make_network_data.py`.
+- Stage C, [tasks/stageC_telescopes/](tasks/stageC_telescopes/README.md): what a network does in telescopes that it has
+  never seen (C1), how it learns a new one from few muons (C2) and forgets the others (C3), plus the bonus tasks CB1 and
+  CB2. The data can be made with `python examples/make_telescope_data.py`.
 
 ## Stage B: a network learns to read light
 
@@ -205,6 +208,27 @@ fit(network, pulse_set(training)[:10_000], epochs=5)  # one to two minutes on a 
 angle = predict_angle(network, pulse_set(test))
 print(median_error(angle, test.truth.angle), "degrees off")  # half of the events are better
 show_event(test, 10, noise=True, brightness=pulse_attention(network, test, 10))  # what it looks at
+```
+
+## Stage C: one network for many telescopes
+
+No two telescopes are alike. A network that has learned in one of them gets worse in others, and one that has seen many
+telescopes does better there. When a new telescope arrives, a network with experience learns from 300 muons more than a
+new network from 2000. This is the idea of a foundation model.
+
+- [docs/many_telescopes.md](docs/many_telescopes.md): from one telescope to many, step by step with animations
+- [notebooks/02_many_telescopes.ipynb](notebooks/02_many_telescopes.ipynb): the code of the core tasks
+- [examples/make_telescope_data.py](examples/make_telescope_data.py): the data of the tasks
+- [tasks/stageC_telescopes/](tasks/stageC_telescopes/README.md): the tasks C1 to C3 and the bonus CB
+
+```python
+from nutel.nets import fit, predict_angle, pretrained, pulse_set
+from nutel.toy import load, median_error
+
+muons, test = load("data/new_telescope_train.h5"), load("data/new_telescope_test.h5")
+network = pretrained("64-telescopes")  # it has seen 64 other telescopes, but not this one
+fit(network, pulse_set(muons)[:300], epochs=10)  # fine-tuning: it goes on from what it knows
+print(median_error(predict_angle(network, pulse_set(test)), test.truth.angle), "degrees off")
 ```
 
 ## Development
