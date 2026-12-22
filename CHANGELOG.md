@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The pictures of the README and of `docs/physics.md` in a new look: dark water with glowing pulses. They show the same
+  events as before.
 - README: the roadmap ends with stage D, the open benchmark NuBench.
 - American spelling in the README, docs, task sheet, notebook and docstrings; no public names changed.
 
