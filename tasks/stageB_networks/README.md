@@ -120,8 +120,8 @@ simple method?
 of epochs, with the simple method and the ready network (B2.3, B2.4).
 
 **Hints**
-- B2.2: where does the muon pass, and how many of the pulses are its light?
-- B2.3: an epoch takes about ten seconds. More epochs than ten help a little more.
+- B2.2: where does the muon pass, and how many of the pulses are its light? Is the line wrong, or only the arrowhead?
+- B2.3: an epoch takes about ten seconds. Add more numbers to `all_epochs` to see where the network overtakes.
 
 ## B3 What does the network look at? (about 1 hour)
 
@@ -147,10 +147,11 @@ the brightest ones. When does the network get lost? Then look.
 **B3.4** *(easy)* How many of the darkest pulses can you take away before the network notices?
 
 **Deliverables:** one event in all your networks (B3.1, B3.2); the errors without the darkest, random and brightest
-pulses (B3.3); the share at which the error starts to grow (B3.4).
+pulses (B3.3); the error for several shares of the darkest pulses (B3.4).
 
 **Hints**
-- B3.1: red is noise. The network does not know that, only the simulation does.
+- B3.1: red is noise. The network does not know that, only the simulation does. A single event can get a little worse
+  while most of them get better.
 - B3.4: change `share`, for example 0.5, 0.8, 0.9 and 0.95.
 
 ## BB Bonus
