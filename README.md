@@ -9,11 +9,10 @@
 Cherenkov light of muons and particle showers with thousands of optical modules on vertical strings in deep water or
 ice; reconstructing an event means inferring its direction, energy and type from the times and charges of the pulses.
 This project starts with **Light in the Deep**, a two-dimensional neutrino telescope simulated photon by photon, on
-which students learn the detector, the physics of the light and the basic reconstruction. It then trains neural
-networks on the toy, moves to a model trained on many detectors at once (a foundation model, with pretraining,
-transfer to unseen detectors and scaling laws), and finally to the open benchmark NuBench. The
-repository `fm-nu-telescope` holds the Python package `nutel` (the toy is `nutel.toy`, its command line `nutelsim`),
-its documentation and the tasks for the students.
+which students learn the detector, the physics of the light and the basic reconstruction. It then trains neural networks
+on the toy, moves to one network for many detectors that learns a new one from few events (a foundation model), and
+finally to the open benchmark NuBench. The repository `fm-nu-telescope` holds the Python package `nutel` (the toy is
+`nutel.toy`, its command line `nutelsim`), its documentation and the tasks for the students.
 
 <p align="center">
   <img src="docs/img/muon_in_water.gif" width="560" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
@@ -30,13 +29,20 @@ its documentation and the tasks for the students.
   network looks at it. Nobody tells it what noise is: the red lights go out by themselves.</em>
 </p>
 
+<p align="center">
+  <img src="docs/img/many_telescopes/experience.gif" width="760" alt="Animation: the same event of a new telescope in two networks that learn from the same 1000 muons; in the network from scratch all pulses stay equally dim, in the one with experience the light of the muon glows and the noise goes dark">
+  <br>
+  <em>A new telescope (stage C). Two networks learn from the same 1000 muons. The one with experience from other telescopes
+  finds the light of the muon among the noise, the new one still looks at everything alike.</em>
+</p>
+
 ## Roadmap
 
 | stage | content                                                                                                   | status               |
 |-------|-----------------------------------------------------------------------------------------------------------|----------------------|
 | A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks T0-T5 ([tasks/stage_a/](tasks/stage_a/README.md)) | this release (0.1.0) |
 | B     | **A network learns to read light**: a transformer finds the direction of a muon and learns by itself to ignore the noise ([tasks/stage_b/](tasks/stage_b/README.md)) | next |
-| C     | A foundation model on the toy: many detectors in the training set, pretraining, transfer, scaling         | later                |
+| C     | **One network for many telescopes**: a foundation model on the toy learns a new telescope from few events ([tasks/stage_c/](tasks/stage_c/README.md)) | next |
 | D     | NuBench, the open benchmark for event reconstruction in neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)) | later |
 
 ## The toy telescope
@@ -142,12 +148,18 @@ list of its pulses. They take about three hours, all the code is in
 [notebooks/01_networks.ipynb](notebooks/01_networks.ipynb), and [docs/networks.md](docs/networks.md) explains every step
 with an animation.
 
+[tasks/stage_c/](tasks/stage_c/README.md) holds the tasks of stage C: a network moves from one telescope to others, learns
+a new one from few muons, and forgets the others. They take about three hours, with the code in
+[notebooks/02_many_telescopes.ipynb](notebooks/02_many_telescopes.ipynb) and the animations in
+[docs/many_telescopes.md](docs/many_telescopes.md).
+
 ## Documentation
 
 - [docs/physics.md](docs/physics.md): the model, its parameters and the derivations the tasks use
 - [docs/references.md](docs/references.md): the literature behind the defaults
 - [docs/data_format.md](docs/data_format.md): the HDF5 files
 - [docs/networks.md](docs/networks.md): how a network reads light, step by step with animations
+- [docs/many_telescopes.md](docs/many_telescopes.md): one network for many telescopes, with animations
 - [docs/nubench.md](docs/nubench.md): NuBench in one page
 - [docs/install.md](docs/install.md): installation details
 - [examples/cluster](examples/cluster/README.md): large data sets on a cluster
