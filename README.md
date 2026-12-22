@@ -54,7 +54,7 @@ equations and derivations, is in [docs/physics.md](docs/physics.md).
 | medium: water / ice                    | $n$ = 1.35 / 1.32, $\lambda_a$ = 60 / 100 m, $\lambda_\mathrm{eff}$ = 300 / 25 m, $g$ = 0.8 |
 | track light                            | 1.75 photons per metre (about 30 detected photons in a median event), Cherenkov angle spread 1° |
 | cascade light                          | as 5 m of track per GeV, angular profile of electromagnetic showers (Rädel and Wiebusch) |
-| muon energy loss                       | ionisation 0.25 GeV/m; bursts $dN/(dx\,dv) = b/v$, $b = 3.3 \times 10^{-4}$ /m, $v \ge 10^{-3}$ |
+| muon energy loss                       | ionisation 0.25 GeV/m; bursts $dN/(dx\ dv) = b/v$, $b = 3.3 \times 10^{-4}$ /m, $v \ge 10^{-3}$ |
 | readout                                | efficiency 1, jitter 1 ns, noise 50 kHz (water) / 0.5 kHz (ice) per module, window 5 µs, pulses merged within 3.5 ns |
 | event types                            | track 40 %, starting 20 %, cascade 20 %, atmospheric 20 % |
 | energies (log-uniform)                 | tracks $10^2$-$10^4$ GeV, starting tracks ($E_\nu$) $10^2$-$10^3$ GeV, cascades $10$-$10^3$ GeV, atmospheric $10^2$-$10^3$ GeV |

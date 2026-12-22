@@ -161,7 +161,7 @@ Every event is drawn from the prior below; every range is an option.
 | range of the `uniform` model           | `inelasticity_range`            | 0.05, 0.75                       |      |
 | cascade energy (`cascade`)             | `cascade_energy_range`          | 10, $10^3$                       | GeV  |
 | atmospheric muon energy                | `atmospheric_energy_range`      | $10^2$, $10^3$                   | GeV  |
-| atmospheric zenith model               | `atmospheric_zenith`            | `depth`: $p(\theta) \propto \cos\theta \, e^{K_1/\cos\theta}$; or `uniform` in $\theta$ | |
+| atmospheric zenith model               | `atmospheric_zenith`            | `depth`: $p(\theta) \propto \cos\theta \ e^{K_1/\cos\theta}$; or `uniform` in $\theta$ | |
 | depth of the detector for `depth`      | `depth_kmwe`                    | 2.0                              | km w.e. |
 | atmospheric $\cos\theta_\mathrm{zen}$ range | `atmospheric_cos_zenith_range` | 0.1, 1                       |      |
 | fixed event parameters                 | `fixed_angle` (degrees), `fixed_vertex`, `fixed_energy`, `fixed_t0`, `fixed_inelasticity` | none | |
@@ -187,7 +187,7 @@ distance of its closest point to the origin. The anchor of a track is this close
 ```
 
 and $t_0$ is the time at which the muon passes it. An isotropic, uniform flux of lines (the same number of lines per
-unit length across the flux, from every direction) has the density $d\alpha \, db$: uniform in the angle and uniform in
+unit length across the flux, from every direction) has the density $d\alpha \ db$: uniform in the angle and uniform in
 the impact parameter. The toy draws
 
 ```math
@@ -201,14 +201,14 @@ $\cos\theta_\mathrm{zen}$ is uniform instead).
 
 **Chord lengths.** A line with the direction $\alpha$ crosses a convex region $K$ only if $b$ falls into an interval
 whose length is the width $w(\alpha)$ of $K$ seen from that direction, and the chord lengths $L(b)$ integrate to the
-area: $\int L \, db = A$. For lines that cross $K$, the direction therefore has the density
-$w(\alpha) / \int w \, d\alpha$, and the mean chord is
+area: $\int L \ db = A$. For lines that cross $K$, the direction therefore has the density
+$w(\alpha) / \int w \ d\alpha$, and the mean chord is
 
 ```math
 \langle L \rangle = \frac{\int A \, d\alpha}{\int w \, d\alpha} = \frac{\pi A}{P},
 ```
 
-with the perimeter $P = \int_0^\pi w \, d\alpha$ (Cauchy's formula). For a rectangle of width $a$ and height $h$ and a
+with the perimeter $P = \int_0^\pi w \ d\alpha$ (Cauchy's formula). For a rectangle of width $a$ and height $h$ and a
 direction $\alpha$ in $(0, \pi/2)$,
 
 ```math
@@ -225,7 +225,7 @@ $p(L) = L / \bigl(2R\sqrt{4R^2 - L^2}\bigr)$ on $(0, 2R)$ with the mean $\pi R/2
 
 The muon emits light from where its line enters the **generation box** (the instrumented area plus `track_margin` on
 every side, $550 \times 420$ m$^2$ by default) to where it leaves it or stops. The truth stores the ends of this
-segment along the line $\mathbf{a} + s\,\mathbf{d}$ (`s_start`, `s_end`), its length (`track_length`) and the length of
+segment along the line $\mathbf{a} + s\ \mathbf{d}$ (`s_start`, `s_end`), its length (`track_length`) and the length of
 its part inside the instrumented area (`length_in_area`). The track energy $E$ (the muon
 energy where its light emission starts) is log-uniform in $[10^2, 10^4]$ GeV.
 
@@ -322,7 +322,7 @@ $Y_t$ is of order one photon per metre rather than the 25 000 per metre (300-500
 
 **Track light.** The muon emits a Poisson number of photons with the mean $Y_t L$ (exactly $\mathrm{round}(Y_t L)$ with
 `photon_statistics = "fixed"`), uniformly along its emitting segment of length $L$. A photon emitted at the signed
-distance $s$ from the anchor (or the vertex) starts at $\mathbf{a} + s\,\mathbf{d}$ at the time $t_0 + s/c$, on one of
+distance $s$ from the anchor (or the vertex) starts at $\mathbf{a} + s\ \mathbf{d}$ at the time $t_0 + s/c$, on one of
 the two rays with equal probability, at the angle $\pm(\theta_c + \delta)$, $\delta \sim \mathcal{N}(0, \sigma_c^2)$.
 The continuous light does not depend on the muon energy: the energy of a minimum-ionising muon is invisible in its
 continuous light.
@@ -339,7 +339,7 @@ differential rate
 where $v$ is the fraction of the current muon energy that a burst takes. The bursts therefore occur with the rate
 $b \ln(1/v_\mathrm{min})$ per metre (one per 439 m with the defaults), each takes the fraction $v$ with the density
 $p(v) = 1/\bigl(v \ln(1/v_\mathrm{min})\bigr)$, and the mean fractional loss per metre is
-$\int_{v_\mathrm{min}}^1 v \, b/v \, dv = b(1 - v_\mathrm{min}) \approx b$, as in $-dE/dx = bE$. A burst at the
+$\int_{v_\mathrm{min}}^1 v \ b/v \ dv = b(1 - v_\mathrm{min}) \approx b$, as in $-dE/dx = bE$. A burst at the
 position $\mathbf{p}$ is a point-like cascade of energy $vE$ with axis $\mathbf{d}$, emitted at the time the muon
 passes $\mathbf{p}$; the muon continues with $(1 - v)E$. Between bursts it loses $a$ per metre, and it stops (and stops
 emitting) when its energy falls below $E_\mathrm{stop}$: on average a muon of energy $E$ travels
@@ -398,7 +398,7 @@ t_\mathrm{dir} = t_0 + \frac{s - \rho\cot\theta_c}{c} + \frac{n\rho}{c \sin\thet
 ```
 
 With a separate group index (`n_group`) the light still leaves at $\theta_c$ but travels at $c/n_g$, and
-$t_\mathrm{dir} = t_0 + \bigl(s + \rho\,(n_g n - 1)/\sqrt{n^2 - 1}\bigr)/c$, which is the formula above for $n_g = n$
+$t_\mathrm{dir} = t_0 + \bigl(s + \rho\ (n_g n - 1)/\sqrt{n^2 - 1}\bigr)/c$, which is the formula above for $n_g = n$
 (the default). `nutel.toy.reco.expected_arrival_time` computes this time at the module centre (or, with `radius`, at
 its surface). Any other photon of the track, emitted
 elsewhere or scattered, arrives later, so $t_\mathrm{dir}$ is the reference for the **time residual**
@@ -418,7 +418,7 @@ $t_\mathrm{res} = t - t_\mathrm{dir}$. Three details:
 Without scattering (preset `absorb`) the expected number of photons that a module of radius $r_m$ detects follows
 from geometry and the survival probability $e^{-\ell/\lambda_a}$ over the photon path $\ell$.
 
-**Point source** (cascade, burst) of $N$ photons with the angular density $f(\psi)$ (per radian, $\int f\,d\psi = 1$
+**Point source** (cascade, burst) of $N$ photons with the angular density $f(\psi)$ (per radian, $\int f\ d\psi = 1$
 over the circle), at the distance $\rho \gg r_m$ and the angle $\psi$ from its axis: the disc subtends the angle
 $2r_m/\rho$, so
 
@@ -458,12 +458,12 @@ scatterings and an absorption budget $L_a \sim \mathrm{Exp}(\lambda_a)$, the tot
 emission. Each step:
 
 1. Draw the step length $\ell \sim \mathrm{Exp}(\lambda_s)$ ($\infty$ without scattering); the segment is
-   $[\mathbf{p}, \mathbf{p} + \min(\ell, L_a^\mathrm{left})\,\mathbf{u}]$.
+   $[\mathbf{p}, \mathbf{p} + \min(\ell, L_a^\mathrm{left})\ \mathbf{u}]$.
 2. Find the first module disc the segment enters (exact segment-disc intersection with every module). On a hit the
    photon stops at the disc: it is **detected** with the probability $\varepsilon$, otherwise **absorbed by the
    module**. The hit time is $t + (\text{distance to the disc})/c_n$.
 3. Otherwise, if the absorption budget ends inside the segment, the photon is **absorbed**; if the segment leaves the
-   world box (the instrumented area plus $\min(2\lambda_a, 300\,\mathrm{m})$, options `world_margin_factor` and
+   world box (the instrumented area plus $\min(2\lambda_a, 300\ \mathrm{m})$, options `world_margin_factor` and
    `world_margin_max`, and at least the generation box) it has **escaped**
    (the medium is open: nothing comes back); else it scatters by $\vartheta$ from the phase function and the loop
    continues.
@@ -537,8 +537,8 @@ For the later stages a model must read any detector. A `DetectorFamily` holds ra
 one detector (geometry, medium and readout) from them. Integers are uniform, lengths uniform, the absorption and
 effective scattering lengths and the noise rate log-uniform; $n$ and $g$ are interpolated between water and ice
 with the position of $\lambda_\mathrm{eff}$ between the two presets on a log scale. The core strings of a `core`
-detector are the central `core_fraction` of the strings, at `core_spacing_factor` $\times\, d_s$; the strings of an
-`irregular` detector keep gaps of at least $(1 - \text{irregularity})\, d_s$.
+detector are the central `core_fraction` of the strings, at `core_spacing_factor` $\times\ d_s$; the strings of an
+`irregular` detector keep gaps of at least $(1 - \text{irregularity})\ d_s$.
 
 | range                       | option                         | `default`            | `tridentlike`   | unit |
 |-----------------------------|--------------------------------|----------------------|-----------------|------|

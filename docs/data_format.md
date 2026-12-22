@@ -123,7 +123,7 @@ those of `/geometries`, not those of `config`.
 | `energy_cascade`   | float32 | GeV   | energy of the vertex cascade (0 for track, atmospheric)          |
 | `cascade_fraction` | float32 |       | inelasticity $y$ of starting tracks, NaN for the other types     |
 | `track_length`     | float32 | m     | length of the light-emitting muon segment (0 for cascades)       |
-| `s_start`, `s_end` | float32 | m     | ends of that segment along the line $\mathbf{a} + s\,\mathbf{d}$ from the anchor or vertex: entry into the generation box (0 at the vertex of a starting track) and exit or stop point; `track_length` = `s_end` - `s_start`; NaN where no muon light is emitted (cascades, lines that miss the generation box) |
+| `s_start`, `s_end` | float32 | m     | ends of that segment along the line $\mathbf{a} + s\ \mathbf{d}$ from the anchor or vertex: entry into the generation box (0 at the vertex of a starting track) and exit or stop point; `track_length` = `s_end` - `s_start`; NaN where no muon light is emitted (cascades, lines that miss the generation box) |
 | `length_in_area`   | float32 | m     | part of that segment inside the instrumented area                |
 | `n_bursts`         | int32   |       | number of stochastic-loss bursts                                 |
 | `energy_lost`      | float32 | GeV   | sum of the burst energies                                        |

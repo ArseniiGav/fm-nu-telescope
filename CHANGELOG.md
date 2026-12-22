@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - README: the roadmap ends with stage D, the open benchmark NuBench.
 
+### Fixed
+
+- GitHub showed a comma in place of the thin spaces of the formulas in the text of the docs and the task sheet.
+
 ## [0.1.0] - 2026-10-29
 
 Stage A: the toy "Light in the Deep".

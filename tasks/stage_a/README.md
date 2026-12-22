@@ -38,7 +38,7 @@ folder outside it. Data files are not committed: `data/` and `*.h5` are ignored 
 | $\alpha = \mathrm{atan2}(d_z, d_x)$ | direction angle (`data.truth.angle`, rad) |
 | $\theta_\mathrm{zen}$, $\phi_\mathrm{az}$ | zenith (0 = down-going) and azimuth (0 or $\pi$) of where the particle comes from (`zenith`, `azimuth`) |
 | $\mathbf{a} = (x_0, z_0)$, $t_0$ | anchor point of a track (closest point to the origin) or vertex, and the time there (`x0`, `z0`, `t0`) |
-| $b$ | signed impact parameter of a track, $\mathbf{a} = b\,(-d_z, d_x)$ |
+| $b$ | signed impact parameter of a track, $\mathbf{a} = b\ (-d_z, d_x)$ |
 | $E$ | energy (`data.truth.energy`: muon, neutrino or cascade energy by type) |
 | $y$ | inelasticity of a starting track (`data.truth.cascade_fraction`) |
 | $L$ | length of the light-emitting muon segment (`track_length`; inside the instrumented area: `length_in_area`) |
@@ -245,7 +245,7 @@ neutrinos at high energies. Why are atmospheric muons down-going only?
 
 **T1.3** Acceptance. For tracks, plot the fraction of events with at least $k$ pulses ($k$ = 1, 3, 10) as a function of
 $\cos\theta_\mathrm{zen}$ (or $\alpha$), of $b$ and of $E$. Turn it into the effective width
-$W_\mathrm{eff} = 2 R_\mathrm{gen} \, N_\mathrm{sel}/N_\mathrm{gen}$ (the two-dimensional effective area). Which
+$W_\mathrm{eff} = 2 R_\mathrm{gen} \ N_\mathrm{sel}/N_\mathrm{gen}$ (the two-dimensional effective area). Which
 directions does the detector prefer, and why?
 
 **T1.4** Energy. The energies are injected log-uniform. Reweight the tracks to a physical spectrum $E^{-2}$ [^weights]
@@ -341,7 +341,7 @@ of T2.1 and T2.2 in a few lines.
   zero. With absorption only, $\exp(-\ell/\lambda_a)$ depends on the photon path $\ell$, which for a track is not
   $\rho$.
 - In T2.2 the muon emits light only on its segment, from `data.truth.s_start` to `data.truth.s_end` along
-  $\mathbf{a} + s\,\mathbf{d}$: keep only the module-event pairs whose Cherenkov emission point $s_e$ lies on it
+  $\mathbf{a} + s\ \mathbf{d}$: keep only the module-event pairs whose Cherenkov emission point $s_e$ lies on it
   (`direct_light_possible`, with `emission_coordinate` for $s_e$). The farther a module is from the track, the farther
   back along the track its light starts, so far modules often lie beyond the reach of the segment: this, not the
   distance law, is why the light of a finite track seems to fall with distance in two dimensions.
@@ -490,7 +490,7 @@ features tell the two apart, and how well does LineFit do it? (b) Track or casca
 `data/t1_scatter.h5` (no noise) and on `data/t3_full_water.h5` (cleaned as in T3.3), how does the separation of
 tracks and cascades by a simple feature (for example the duration or the extent of the hits) depend on the number of
 pulses? (c) $t_0$ against the position along the track: show that the point
-$\mathbf{a} + \Delta s\,\mathbf{d}$ with the time $t_0 + \Delta s / c$ describes the same track for any $\Delta s$
+$\mathbf{a} + \Delta s\ \mathbf{d}$ with the time $t_0 + \Delta s / c$ describes the same track for any $\Delta s$
 [^shift]. Why does the toy store the closest point to the origin as the anchor, and what does this mean for a
 reconstruction that fits a point and a time?
 
