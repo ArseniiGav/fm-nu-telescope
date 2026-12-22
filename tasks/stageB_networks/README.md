@@ -3,7 +3,7 @@
 A muon flies through the telescope, and its light makes a list of pulses. In which direction did it fly? In stage A a
 simple formula answered. Now a neural network learns to answer, from examples.
 
-<p align="center"><img src="../../docs/img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track"></p>
+<p align="center"><img src="../../docs/img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise"></p>
 
 - **Core tasks:** B1 to B3 (about 3 hours). **Bonus:** BB.
 - **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its

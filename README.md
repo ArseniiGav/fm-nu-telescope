@@ -16,8 +16,8 @@ repository `fm-nu-telescope` holds the Python package `nutel` (the toy is `nutel
 its documentation and the tasks for the students.
 
 <p align="center">
-  <img src="docs/img/muon_in_water.gif" width="300" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
-  <img src="docs/img/networks/noise_goes_dark.gif" width="466" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track">
+  <img src="docs/img/muon_in_water.gif" width="305" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
+  <img src="docs/img/networks/noise_goes_dark.gif" width="485" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise">
   <br>
   <em>Left: a muon (star) crosses the strings and its Cherenkov photons fly out at c/n. Each line is the path of one
   photon, the blue dots are its scatterings, absorbed photons turn gray, and a hit module grows with its charge and takes
