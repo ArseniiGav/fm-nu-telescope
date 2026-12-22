@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tasks/stage_b/`: the tasks of stage B, B1 to B6 and two bonus tasks.
 - `examples/make_telescope_data.py`: tracks in 32 telescopes and in one large, sparse telescope.
 - `docs/many_telescopes.md`: one network for many telescopes, with four animations.
+- `notebooks/02_many_telescopes.ipynb`: the code for the tasks of stage C.
 
 ### Changed
 
