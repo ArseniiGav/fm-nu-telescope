@@ -31,7 +31,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def summarise(data: SimData) -> None:
+def summarize(data: SimData) -> None:
     """Print the photon bookkeeping, the pulses per event by type and the first event."""
     photons = data.photons
     emitted = photons.n_emitted.sum()
@@ -91,7 +91,7 @@ def main() -> None:
     path = save(data, args.out / f"quickstart_{args.preset}_{args.medium}.h5")
     data = load(path)
     print(f"saved to {path} ({path.stat().st_size / 1e6:.2f} MB) and read back: {data}\n")
-    summarise(data)
+    summarize(data)
 
     # Hand-made features: one row per event.
     features = event_features(data)

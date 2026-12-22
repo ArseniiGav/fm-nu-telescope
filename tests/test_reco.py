@@ -225,19 +225,19 @@ def test_causal_cleaning_removes_isolated_noise():
     z = np.concatenate([np.full_like(xs, 20.0), [-40.0], [0.0, 0.0]])
     t = np.concatenate([t_signal, [2100.0], [10.0, 4000.0]])  # event 1: two unrelated noise hits
     hits = SimpleNamespace(offset=np.array([0, len(xs) + 1, len(xs) + 3]), x=x, z=z, t=t)
-    keep = causal_cleaning(hits, slack=10.0, max_distance=math.inf, min_neighbours=1)
+    keep = causal_cleaning(hits, slack=10.0, max_distance=math.inf, min_neighbors=1)
     assert keep[: len(xs)].all()
     assert not keep[len(xs)]
     assert not keep[len(xs) + 1 :].any()
     # locality: with a short max_distance the signal hits 25 m apart are still connected
-    assert causal_cleaning(hits, slack=10.0, max_distance=30.0, min_neighbours=1)[: len(xs)].all()
-    assert not causal_cleaning(hits, slack=10.0, max_distance=20.0, min_neighbours=1)[: len(xs)].any()
+    assert causal_cleaning(hits, slack=10.0, max_distance=30.0, min_neighbors=1)[: len(xs)].all()
+    assert not causal_cleaning(hits, slack=10.0, max_distance=20.0, min_neighbors=1)[: len(xs)].any()
     # the defaults: 75 m and two partners; the chain of modules 25 m apart keeps its inner hits
     default = causal_cleaning(hits)
     assert default[1 : len(xs) - 1].all()
     assert not default[len(xs) :].any()
-    # more neighbours required: the ends of the chain need two partners within 30 m and lose them
-    keep2 = causal_cleaning(hits, slack=10.0, max_distance=30.0, min_neighbours=2)
+    # more neighbors required: the ends of the chain need two partners within 30 m and lose them
+    keep2 = causal_cleaning(hits, slack=10.0, max_distance=30.0, min_neighbors=2)
     assert not keep2[0]
     assert keep2[1:7].all()
     assert not keep2[7]
@@ -250,16 +250,16 @@ def test_time_residuals_of_a_data_set():
     from synthetic import synthetic_data, two_detectors
 
     data = synthetic_data(8, seed=9, detectors=two_detectors())
-    centre = time_residuals(data, to_surface=False)
-    assert centre.shape == (len(data.pulses),)
+    center = time_residuals(data, to_surface=False)
+    assert center.shape == (len(data.pulses),)
     signal = data.pulses.n_noise == 0
     # the synthetic pulses are direct-light times plus a short exponential delay
-    assert np.all(centre[signal] >= -1e-3)
-    assert np.all(centre[signal] < 60.0)
+    assert np.all(center[signal] >= -1e-3)
+    assert np.all(center[signal] < 60.0)
     surface = time_residuals(data)
     n_g = np.array([d.medium.group_index for d in data.detectors])
     n = n_g[data.truth.geometry_index][data.pulses.event_index()]
-    np.testing.assert_allclose(surface - centre, n * 0.5 / C, rtol=1e-5)
+    np.testing.assert_allclose(surface - center, n * 0.5 / C, rtol=1e-5)
     hits = time_residuals(data, level="hits", to_surface=False)
     assert hits.shape == (len(data.hits),)
     with pytest.raises(ValueError, match="no hits level"):

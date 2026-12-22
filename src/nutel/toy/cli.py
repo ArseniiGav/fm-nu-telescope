@@ -135,7 +135,7 @@ def build_parser() -> argparse.ArgumentParser:
     disp = commands.add_parser(
         "display",
         help="draw the event display of one event",
-        description="Draw one event: modules, hit modules (marker area = charge, colour = first pulse time), the true "
+        description="Draw one event: modules, hit modules (marker area = charge, color = first pulse time), the true "
         "track or cascade, optionally the LineFit and the stored photon paths.",
         formatter_class=_HelpFormatter,
     )

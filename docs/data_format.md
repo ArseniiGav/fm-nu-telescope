@@ -95,7 +95,7 @@ those of `/geometries`, not those of `config`.
 | `offset`      | int64   | [K + 1]        |       | detector `k` has the modules `offset[k]:offset[k + 1]`        |
 | `string`      | int32   | [M_total]      |       | string number                                                 |
 | `module`      | int32   | [M_total]      |       | module number on its string (0 = deepest)                     |
-| `x`, `z`      | float32 | [M_total]      | m     | module centre                                                 |
+| `x`, `z`      | float32 | [M_total]      | m     | module center                                                 |
 | `geometry_id` | S12     | [K]            |       | first 12 hex characters of the SHA-1 of the module table (cm) and the radius (mm) |
 | `radius`      | float64 | [K]            | m     | module radius                                                 |
 | `layout`      | string  | [K]            |       | JSON: layout name and parameters                              |
@@ -159,7 +159,7 @@ n_hits     = n_detected - n_out_of_window + n_noise
 
 ## `/pulses` and `/hits`
 
-Both are ragged (`offset` [N + 1]) and sorted by event and time. The positions are those of the module centres, so
+Both are ragged (`offset` [N + 1]) and sorted by event and time. The positions are those of the module centers, so
 a model can read the hits of any detector without a module table.
 
 | dataset       | dtype   | units | pulses | hits | content                                                |

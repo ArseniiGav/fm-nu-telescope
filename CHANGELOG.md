@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - README: the roadmap ends with stage D, the open benchmark NuBench.
+- American spelling in the README, docs, task sheet, notebook and docstrings; no public names changed.
 
 ### Fixed
 

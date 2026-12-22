@@ -357,7 +357,7 @@ def test_explicit_detectors_and_uneven_split():
 
 
 def test_direct_light_arrives_at_the_cherenkov_time():
-    # tiny modules: the first hit of a module is at most r / c_n = 0.09 ns before the time at the module centre
+    # tiny modules: the first hit of a module is at most r / c_n = 0.09 ns before the time at the module center
     config = preset(
         "straight", event_type="track", cherenkov_spread=0.0, module_radius=0.02, track_yield=200.0, fixed_energy=1e4
     )
@@ -370,7 +370,7 @@ def test_direct_light_arrives_at_the_cherenkov_time():
     _, first = np.unique(key, return_index=True)
     assert len(first) > 100
     assert np.abs(residual[first]).max() < 0.1
-    # default modules: every direct photon arrives within [-r / c_n, 0] of the centre time (off-track modules)
+    # default modules: every direct photon arrives within [-r / c_n, 0] of the center time (off-track modules)
     config = preset("straight", event_type="track", cherenkov_spread=0.0, fixed_energy=1e4, n_group=1.38)
     data = generate(20, config=config, seed=4, device="cpu")
     h, t, m = data.hits, data.truth, data.detectors[0].medium

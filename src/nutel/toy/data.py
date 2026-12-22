@@ -13,7 +13,7 @@ The attributes mirror the groups of the HDF5 file::
     data.provenance  seed, device, chunking, versions, creation time, ...
 
 Ragged arrays: the entries of event ``i`` are ``offset[i]:offset[i + 1]`` (``offset`` has ``n_events + 1``
-entries). Positions are (x, z) in metres, times in nanoseconds, angles in radians, energies in GeV.
+entries). Positions are (x, z) in meters, times in nanoseconds, angles in radians, energies in GeV.
 """
 
 from __future__ import annotations
@@ -394,7 +394,7 @@ class Detector:
         return self.geometry.geometry_id
 
     def to_dict(self) -> dict[str, Any]:
-        """Plain-Python dictionary (JSON-serialisable)."""
+        """Plain-Python dictionary (JSON-serializable)."""
         return {
             "geometry": self.geometry.to_dict(),
             "medium": self.medium.to_dict(),

@@ -74,7 +74,7 @@ def test_event_display_every_type(data, i):
     labels = ax.get_legend_handles_labels()[1]
     assert "module" in labels
     assert ("true vertex" if i in (1, 2) else "true track") in labels
-    assert fig.axes[-1].get_ylabel() == "first pulse time [ns]"  # the colour bar
+    assert fig.axes[-1].get_ylabel() == "first pulse time [ns]"  # the color bar
 
 
 def test_event_view_by_hand_and_options(tmp_path):
@@ -174,7 +174,7 @@ def test_event_display_mask_and_noise(data):
     _fig, ax = plt.subplots()
     markers = event_display(ax, view, noise=True)
     assert len(markers.get_offsets()) == 2
-    assert markers.get_array().max() == 50.0  # the colour range ignores the noise pulse
+    assert markers.get_array().max() == 50.0  # the color range ignores the noise pulse
     assert any(c.get_label() == "noise pulse" for c in ax.collections)
 
 

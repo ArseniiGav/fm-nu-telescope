@@ -1,4 +1,4 @@
-"""Geometry: layouts, geometry ids, custom tables, serialisation."""
+"""Geometry: layouts, geometry ids, custom tables, serialization."""
 
 import numpy as np
 import pytest

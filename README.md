@@ -19,8 +19,8 @@ its documentation and the tasks for the students.
   <img src="docs/img/muon_event_animation.gif" width="560" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
   <br>
   <em>A muon (star) crosses the strings and its Cherenkov photons fly out at c/n: each line is the path of one photon,
-  the blue dots are its scatterings, absorbed photons turn grey, and a hit module grows with its charge and takes the
-  colour of its first pulse time; the crosses are noise hits over the whole 5 µs readout window.</em>
+  the blue dots are its scatterings, absorbed photons turn gray, and a hit module grows with its charge and takes the
+  color of its first pulse time; the crosses are noise hits over the whole 5 µs readout window.</em>
 </p>
 
 ## Roadmap
@@ -52,9 +52,9 @@ equations and derivations, is in [docs/physics.md](docs/physics.md).
 |----------------------------------------|-----------------------------------------------------------|
 | detector                               | 8 strings x 12 modules, $d_s$ = 50 m, $d_m$ = 20 m, module radius 0.5 m |
 | medium: water / ice                    | $n$ = 1.35 / 1.32, $\lambda_a$ = 60 / 100 m, $\lambda_\mathrm{eff}$ = 300 / 25 m, $g$ = 0.8 |
-| track light                            | 1.75 photons per metre (about 30 detected photons in a median event), Cherenkov angle spread 1° |
+| track light                            | 1.75 photons per meter (about 30 detected photons in a median event), Cherenkov angle spread 1° |
 | cascade light                          | as 5 m of track per GeV, angular profile of electromagnetic showers (Rädel and Wiebusch) |
-| muon energy loss                       | ionisation 0.25 GeV/m; bursts $dN/(dx\ dv) = b/v$, $b = 3.3 \times 10^{-4}$ /m, $v \ge 10^{-3}$ |
+| muon energy loss                       | ionization 0.25 GeV/m; bursts $dN/(dx\ dv) = b/v$, $b = 3.3 \times 10^{-4}$ /m, $v \ge 10^{-3}$ |
 | readout                                | efficiency 1, jitter 1 ns, noise 50 kHz (water) / 0.5 kHz (ice) per module, window 5 µs, pulses merged within 3.5 ns |
 | event types                            | track 40 %, starting 20 %, cascade 20 %, atmospheric 20 % |
 | energies (log-uniform)                 | tracks $10^2$-$10^4$ GeV, starting tracks ($E_\nu$) $10^2$-$10^3$ GeV, cascades $10$-$10^3$ GeV, atmospheric $10^2$-$10^3$ GeV |
@@ -119,7 +119,7 @@ configuration and the provenance. Types, shapes, units and reading examples are 
 
 `nutelsim generate --family default --n-geometries 16` samples 16 detectors (layout, spacings, module size, medium
 between water and ice, noise, efficiency, jitter) and spreads the events over them; every event carries its
-`geometry_index` and every pulse its position in metres, so one model can read every layout. `nutelsim family --n 16
+`geometry_index` and every pulse its position in meters, so one model can read every layout. `nutelsim family --n 16
 -o family.png` draws the sampled detectors, and the `tridentlike` family gives large, sparse, irregular detectors.
 
 ## Tasks

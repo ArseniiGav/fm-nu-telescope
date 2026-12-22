@@ -1,4 +1,4 @@
-"""Photon transport in the two-dimensional medium (torch, vectorised over all photons of a chunk of events).
+"""Photon transport in the two-dimensional medium (torch, vectorized over all photons of a chunk of events).
 
 Each photon carries its position ``p``, direction ``u``, emission time, path length, number of scatterings and an
 absorption budget ``L_a ~ Exp(lambda_a)`` drawn at emission (the total path it can travel). One pass of the loop in
@@ -50,11 +50,11 @@ _cpu_kernels_warm = False
 
 
 def warm_up_cpu_kernels() -> None:
-    """Run the vectorised CPU math kernels once, single-threaded, before the first multi-threaded transport.
+    """Run the vectorized CPU math kernels once, single-threaded, before the first multi-threaded transport.
 
-    In a fresh process the first multi-threaded call of a vectorised math kernel (``sin``, ``cos``, ``atan``, ``log``,
+    In a fresh process the first multi-threaded call of a vectorized math kernel (``sin``, ``cos``, ``atan``, ``log``,
     ...) can compute one thread's block with a different code path than the others while the vector math library
-    initialises (seen with the MKL-backed CPU builds of PyTorch). That can flip the fate of a photon at a module edge
+    initializes (seen with the MKL-backed CPU builds of PyTorch). That can flip the fate of a photon at a module edge
     and, through the number of later random draws, change the whole realisation compared with a process that has used
     the kernels before. One small single-threaded call of each kernel beforehand removes the race. :func:`transport`
     calls this function for CPU tensors; it does its work once per process.
@@ -126,7 +126,7 @@ def first_module_hit(
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """First module disc entered by each segment ``[p, p + length u]`` (exact segment-disc intersection).
 
-    For a module centre ``c``: ``a = (c - p) . u`` (distance along the ray to the closest approach), ``q = (c - p) x u``
+    For a module center ``c``: ``a = (c - p) . u`` (distance along the ray to the closest approach), ``q = (c - p) x u``
     (perpendicular distance); the ray enters the disc at ``s_in = a - sqrt(r^2 - q^2)`` if ``|q| < r``. The segment
     hits the module if ``s_in <= length`` and the exit point ``s_out = a + sqrt(r^2 - q^2) > 0`` (a segment that
     starts inside a disc hits it at distance 0).
@@ -138,7 +138,7 @@ def first_module_hit(
     length
         Lengths of the segments ``[N]`` (may be ``inf``).
     modules
-        Module centres ``[M, 2]`` (x, z), float64.
+        Module centers ``[M, 2]`` (x, z), float64.
     radius
         Module radius [m].
     block_elements
@@ -179,13 +179,13 @@ def first_module_hit(
 class ModuleGrid:
     """Grid of lower bounds of the distance from any point of a cell to the nearest module disc.
 
-    For a cell with centre ``q`` and half-diagonal ``h / sqrt 2``: ``D = min_j |q - c_j| - h / sqrt 2 - r``. A photon
+    For a cell with center ``q`` and half-diagonal ``h / sqrt 2``: ``D = min_j |q - c_j| - h / sqrt 2 - r``. A photon
     in the cell cannot reach a module along a segment shorter than ``D``, so the exact test can be skipped.
 
     Parameters
     ----------
     modules
-        Module centres ``[M, 2]`` (float64 tensor).
+        Module centers ``[M, 2]`` (float64 tensor).
     radius
         Module radius [m].
     box
@@ -206,11 +206,11 @@ class ModuleGrid:
         device = modules.device
         cx = self.x0 + (torch.arange(self.nx, device=device, dtype=torch.float64) + 0.5) * self.h
         cz = self.z0 + (torch.arange(self.nz, device=device, dtype=torch.float64) + 0.5) * self.h
-        centres = torch.stack(torch.meshgrid(cx, cz, indexing="ij"), dim=-1).reshape(-1, 2)
-        nearest = torch.empty(centres.shape[0], dtype=torch.float64, device=device)
+        centers = torch.stack(torch.meshgrid(cx, cz, indexing="ij"), dim=-1).reshape(-1, 2)
+        nearest = torch.empty(centers.shape[0], dtype=torch.float64, device=device)
         block = max(1, BLOCK_ELEMENTS // max(1, modules.shape[0]))
-        for a0 in range(0, centres.shape[0], block):
-            nearest[a0 : a0 + block] = torch.cdist(centres[a0 : a0 + block], modules).min(dim=1).values
+        for a0 in range(0, centers.shape[0], block):
+            nearest[a0 : a0 + block] = torch.cdist(centers[a0 : a0 + block], modules).min(dim=1).values
         self.bound = nearest - self.h / math.sqrt(2.0) - radius
 
     def lower_bound(self, x: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
@@ -269,7 +269,7 @@ def transport(
     photons
         Emitted photons (positions, directions and times in float64).
     modules
-        Module centres of the chunk's geometry ``[M, 2]`` (float64, same device).
+        Module centers of the chunk's geometry ``[M, 2]`` (float64, same device).
     radius
         Module radius [m].
     absorption_length, scattering_length

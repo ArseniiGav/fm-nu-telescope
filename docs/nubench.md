@@ -120,7 +120,7 @@ uncertainties. The four models are implemented in [GraphNeT](https://github.com/
 
 DynEdge (IceCube, JINST 17, P11003, 2022) is the dynamic edge convolution of GraphNeT: the nodes are the modules with
 pulses, each carrying its position and percentiles (0, 10, 50, 90, 100) of its pulse times and charges plus its number
-of pulses, and the edges connect each node to its eight nearest neighbours. Losses: LogCosh of
+of pulses, and the edges connect each node to its eight nearest neighbors. Losses: LogCosh of
 $\log_{10} E_\mathrm{reco} - \log_{10} E_\mathrm{true}$ for the energy, a von Mises-Fisher likelihood for the
 direction, binary cross-entropy for track / cascade, the Euclidean distance (DynEdge) for the vertex. Inputs are
 scaled as $x, y \to x/100$, $z \to z/1000$, $t \to t/10^5$, $q \to \log_{10}(q + 1)$.

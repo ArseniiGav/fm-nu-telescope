@@ -361,8 +361,8 @@ def _write_geometries(f: h5py.File, detectors: Sequence[Detector]) -> None:
     for key, dtype, doc in (
         ("string", np.int32, "string number"),
         ("module", np.int32, "module number on the string (0 = deepest)"),
-        ("x", np.float32, "module centre x"),
-        ("z", np.float32, "module centre z"),
+        ("x", np.float32, "module center x"),
+        ("z", np.float32, "module center z"),
     ):
         _create(group, key, np.concatenate([getattr(g, key) for g in geometries]).astype(dtype), doc)
     ids = np.array([g.geometry_id for g in geometries], dtype="S12")

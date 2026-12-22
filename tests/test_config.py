@@ -239,5 +239,5 @@ def test_from_dict_rejects_unknown_entries():
     with pytest.raises(ValueError, match="sections"):
         SimConfig.from_dict({"optics": {}})
     with pytest.raises(ValueError, match="unknown parameters"):
-        SimConfig.from_dict({"medium": {"colour": "blue"}})
+        SimConfig.from_dict({"medium": {"color": "blue"}})
     assert SimConfig.from_dict({}) == SimConfig()

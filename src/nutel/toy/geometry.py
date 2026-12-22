@@ -10,8 +10,8 @@ A :class:`Geometry` is a table with one row per module: ``string`` (int), ``modu
     ragged     the line layout with a random number of modules and a random vertical offset per string
     custom     any table, Geometry.from_table(string, module, x, z, radius)
 
-Generated layouts are centred on the origin (the centre of the bounding box of the modules). The instrumented area
-is the bounding box of the module centres (:attr:`Geometry.bounds`). Hits carry the module positions in metres, so
+Generated layouts are centered on the origin (the center of the bounding box of the modules). The instrumented area
+is the bounding box of the module centers (:attr:`Geometry.bounds`). Hits carry the module positions in meters, so
 any analysis can read any layout.
 """
 
@@ -40,13 +40,13 @@ class Geometry:
     string, module
         String number and module number on the string (0 = deepest) of every module (int32 arrays).
     x, z
-        Module centres [m] (float32 arrays).
+        Module centers [m] (float32 arrays).
     radius
         Radius of the disc-shaped modules [m].
     layout
         Name of the layout (``"line"``, ``"core"``, ``"irregular"``, ``"ragged"`` or ``"custom"``).
     params
-        Parameters of the layout (JSON-serialisable; empty for custom tables).
+        Parameters of the layout (JSON-serializable; empty for custom tables).
 
     Notes
     -----
@@ -87,7 +87,7 @@ class Geometry:
             d2 = (x[:, None].astype(np.float64) - x[None, :]) ** 2 + (z[:, None].astype(np.float64) - z[None, :]) ** 2
             np.fill_diagonal(d2, np.inf)
             if np.min(d2) < (2 * radius) ** 2:
-                raise ValueError(f"modules overlap: two module centres are closer than 2 x radius = {2 * radius} m")
+                raise ValueError(f"modules overlap: two module centers are closer than 2 x radius = {2 * radius} m")
 
     # ---------------------------------------------------------------------------------------------- construction
     @classmethod
@@ -106,7 +106,7 @@ class Geometry:
         string, module
             String and module numbers (integers; every pair unique).
         x, z
-            Module centres [m].
+            Module centers [m].
         radius
             Module radius [m].
         """
@@ -120,7 +120,7 @@ class Geometry:
         )
 
     def to_dict(self) -> dict[str, Any]:
-        """Plain-Python dictionary (JSON-serialisable) with the table, radius, layout and parameters."""
+        """Plain-Python dictionary (JSON-serializable) with the table, radius, layout and parameters."""
         return {
             "string": self.string.tolist(),
             "module": self.module.tolist(),
@@ -183,12 +183,12 @@ class Geometry:
 
     @property
     def positions(self) -> np.ndarray:
-        """Module centres as an array ``[n_modules, 2]`` with the axis order (x, z) (float32)."""
+        """Module centers as an array ``[n_modules, 2]`` with the axis order (x, z) (float32)."""
         return np.stack([self.x, self.z], axis=1)
 
     @property
     def bounds(self) -> tuple[float, float, float, float]:
-        """Instrumented area, the bounding box of the module centres: ``(x_min, x_max, z_min, z_max)`` [m]."""
+        """Instrumented area, the bounding box of the module centers: ``(x_min, x_max, z_min, z_max)`` [m]."""
         return float(np.min(self.x)), float(np.max(self.x)), float(np.min(self.z)), float(np.max(self.z))
 
     @property
@@ -199,7 +199,7 @@ class Geometry:
 
     @property
     def center(self) -> tuple[float, float]:
-        """Centre of the instrumented area [m]."""
+        """Center of the instrumented area [m]."""
         x0, x1, z0, z1 = self.bounds
         return 0.5 * (x0 + x1), 0.5 * (z0 + z1)
 
@@ -318,7 +318,7 @@ def make_geometry(spec: Layout | None = None, **overrides: Any) -> Geometry:
     module = np.concatenate([np.arange(c) for c in counts])
     x = np.repeat(xs, counts)
     z = module * p.module_spacing + np.repeat(offsets, counts)
-    # centre the bounding box of the module centres on the origin
+    # center the bounding box of the module centers on the origin
     x = x - 0.5 * (x.min() + x.max())
     z = z - 0.5 * (np.min(z) + np.max(z))
     params["module_radius"] = p.module_radius

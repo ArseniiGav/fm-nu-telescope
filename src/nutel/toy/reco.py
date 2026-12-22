@@ -1,6 +1,6 @@
 """Naive reconstruction and the geometry of direct Cherenkov light, written against plain NumPy arrays.
 
-Conventions (the same as the simulation): positions ``(x, z)`` in metres with ``z`` up, times in nanoseconds, the
+Conventions (the same as the simulation): positions ``(x, z)`` in meters with ``z`` up, times in nanoseconds, the
 direction of TRAVEL as a unit vector ``d = (dir_x, dir_z)`` or as the plain angle ``atan2(dir_z, dir_x)``. Ragged
 per-event arrays (hits or pulses) are concatenated and delimited by ``offset`` (length ``n_events + 1``), as in the
 data files.
@@ -113,7 +113,7 @@ def track_coordinates(points: ArrayLike, anchor: ArrayLike, direction: ArrayLike
     anchor
         A point of the line, shape ``[..., 2]`` (broadcast against ``points``) [m].
     direction
-        Direction of the line, shape ``[..., 2]`` (normalised here).
+        Direction of the line, shape ``[..., 2]`` (normalized here).
 
     Returns
     -------
@@ -124,7 +124,7 @@ def track_coordinates(points: ArrayLike, anchor: ArrayLike, direction: ArrayLike
     """
     p = np.asarray(points, dtype=np.float64)
     a = np.asarray(anchor, dtype=np.float64)
-    d = _normalise(direction)
+    d = _normalize(direction)
     rel = p - a
     s = rel[..., 0] * d[..., 0] + rel[..., 1] * d[..., 1]
     rho = -rel[..., 0] * d[..., 1] + rel[..., 1] * d[..., 0]
@@ -196,7 +196,7 @@ def direct_light_possible(
 def shadowed(start: ArrayLike, end: ArrayLike, modules: ArrayLike, radius: float, *, margin: float = 2.0) -> np.ndarray:
     """Whether another module stands in the way of the straight light from ``start`` to the module at ``end``.
 
-    Modules are opaque discs of radius ``radius``. The light is shadowed (fully or in part) where the centre of any
+    Modules are opaque discs of radius ``radius``. The light is shadowed (fully or in part) where the center of any
     other module comes closer than ``margin x radius`` to the segment between ``start`` (an emission point, e.g.
     ``anchor + s_e d`` of :func:`emission_coordinate`, or a cascade vertex) and ``end``. ``margin = 2`` flags every
     module whose disc overlaps the beam of width ``2 radius`` that reaches ``end`` (partial shadows included);
@@ -275,7 +275,7 @@ class LineFit(NamedTuple):
 def linefit_events(
     offset: ArrayLike, x: ArrayLike, z: ArrayLike, t: ArrayLike, weights: ArrayLike | None = None
 ) -> LineFit:
-    """LineFit of every event of a ragged array (vectorised over events).
+    """LineFit of every event of a ragged array (vectorized over events).
 
     For each event the hit positions are fitted by a straight line moving with constant velocity,
     ``r(t) = r_bar + v (t - t_bar)``, by weighted least squares. The solution per coordinate is::
@@ -489,7 +489,7 @@ def expected_arrival_time(
     anchor
         Anchor point of the track (or vertex), shape ``[..., 2]`` broadcast against ``module_xz`` [m].
     direction
-        Direction of travel, shape ``[..., 2]`` (normalised here; ignored for cascades).
+        Direction of travel, shape ``[..., 2]`` (normalized here; ignored for cascades).
     t0
         Time at the anchor [ns].
     n
@@ -501,7 +501,7 @@ def expected_arrival_time(
     radius
         Module radius [m]: with ``radius > 0`` the time at which the light first reaches the disc of the module, i.e.
         ``n_group radius / c`` earlier (the plane front of a track and the circular front of a cascade both touch the
-        disc one radius before its centre).
+        disc one radius before its center).
     c
         Speed of light in vacuum [m/ns].
 
@@ -622,7 +622,7 @@ def time_residuals(
         hit level).
     to_surface
         Measure the expected time to the surface of the module (``radius > 0`` in :func:`expected_arrival_time`),
-        so that the earliest direct light has a residual of about 0; ``False`` uses the module centre.
+        so that the earliest direct light has a residual of about 0; ``False`` uses the module center.
     c
         Speed of light in vacuum [m/ns].
 
@@ -702,10 +702,10 @@ def causal_cleaning(
     *,
     n: float = 1.0,
     max_distance: float = 75.0,
-    min_neighbours: int = 2,
+    min_neighbors: int = 2,
     c: float = C_VACUUM,
 ) -> np.ndarray:
-    """Keep the hits (or pulses) that are causally connected to at least ``min_neighbours`` other hits of the event.
+    """Keep the hits (or pulses) that are causally connected to at least ``min_neighbors`` other hits of the event.
 
     Two hits ``i, j`` of the same event are connected if::
 
@@ -718,7 +718,7 @@ def causal_cleaning(
     locality condition. Causality alone removes little: two modules 300 m apart may differ by 1 us, so in a window
     with tens of hits almost every noise hit has a distant partner. The defaults (75 m, two partners) suit the
     default line layout (50 m x 20 m spacing): most noise hits go, almost all signal hits stay. Scale
-    ``max_distance`` with the spacing of other layouts; ``max_distance=math.inf, min_neighbours=1`` is the pure
+    ``max_distance`` with the spacing of other layouts; ``max_distance=math.inf, min_neighbors=1`` is the pure
     causality condition.
 
     Parameters
@@ -731,7 +731,7 @@ def causal_cleaning(
         Refractive index used in the light-travel term (1 = vacuum).
     max_distance
         Largest distance of a partner hit [m] (``math.inf``: no locality condition).
-    min_neighbours
+    min_neighbors
         Number of partners a hit needs to be kept.
     c
         Speed of light in vacuum [m/ns].
@@ -743,19 +743,19 @@ def causal_cleaning(
     """
     if slack < 0:
         raise ValueError(f"slack must be >= 0, got {slack}")
-    if min_neighbours < 1:
-        raise ValueError(f"min_neighbours must be >= 1, got {min_neighbours}")
+    if min_neighbors < 1:
+        raise ValueError(f"min_neighbors must be >= 1, got {min_neighbors}")
     offset = _check_offset(hits.offset)
     x, z, t = (np.asarray(v, dtype=np.float64) for v in (hits.x, hits.z, hits.t))
     keep = np.zeros(offset[-1], dtype=bool)
     counts = np.diff(offset)
-    for i in np.flatnonzero(counts > min_neighbours):
+    for i in np.flatnonzero(counts > min_neighbors):
         a, b = offset[i], offset[i + 1]
         dist = np.hypot(x[a:b, None] - x[None, a:b], z[a:b, None] - z[None, a:b])
         dt = np.abs(t[a:b, None] - t[None, a:b])
         connected = (dt <= n * dist / c + slack) & (dist <= max_distance)
         np.fill_diagonal(connected, False)
-        keep[a:b] = connected.sum(axis=1) >= min_neighbours
+        keep[a:b] = connected.sum(axis=1) >= min_neighbors
     return keep
 
 
@@ -763,7 +763,7 @@ def causal_cleaning(
 # Helpers
 
 
-def _normalise(direction: ArrayLike) -> np.ndarray:
+def _normalize(direction: ArrayLike) -> np.ndarray:
     d = np.asarray(direction, dtype=np.float64)
     if d.shape[-1:] != (2,):
         raise ValueError(f"a direction must have shape [..., 2], got {d.shape}")

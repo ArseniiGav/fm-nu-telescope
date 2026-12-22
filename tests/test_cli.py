@@ -50,8 +50,8 @@ def test_fixed_direction_to_angle():
         return _overrides(args)["fixed_angle"]
 
     assert angle(0, 0) == pytest.approx(-90.0)  # from straight above: travels down
-    assert abs(angle(90, 0)) == pytest.approx(180.0)  # horizontal from +x: travels towards -x
-    assert angle(90, 180) == pytest.approx(0.0, abs=1e-12)  # horizontal from -x: travels towards +x
+    assert abs(angle(90, 0)) == pytest.approx(180.0)  # horizontal from +x: travels toward -x
+    assert angle(90, 180) == pytest.approx(0.0, abs=1e-12)  # horizontal from -x: travels toward +x
     assert angle(180, 0) == pytest.approx(90.0)  # up-going
     args = build_parser().parse_args(["generate", "--fixed-direction", "10", "0", "--fixed-angle", "5"])
     with pytest.raises(ValueError, match="not both"):

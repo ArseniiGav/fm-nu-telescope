@@ -1,15 +1,15 @@
 """Detector and event displays in the (x, z) plane (matplotlib, imported only when a function is called).
 
 * :func:`draw_geometry`: the modules as circles of their true radius and the strings as lines;
-* :func:`event_display`: one event, hit modules filled (marker area proportional to the charge, colour = first pulse
+* :func:`event_display`: one event, hit modules filled (marker area proportional to the charge, color = first pulse
   time), the true track or cascade and optionally the LineFit overlaid;
-* :func:`photon_paths`: the stored photon paths of an event, coloured by their fate (direct, scattered, absorbed);
+* :func:`photon_paths`: the stored photon paths of an event, colored by their fate (direct, scattered, absorbed);
 * :func:`animate_event`: a GIF of the Cherenkov front sweeping over the strings, or of the photons in flight
   (:func:`photon_positions` interpolates the stored photon paths in time);
 * :func:`gallery`: event displays in a grid of panels; :func:`draw_family`: sampled detector layouts in a grid.
 
-Colours come from :data:`palette` (the Okabe-Ito colours, distinguishable with colour-vision deficiencies) and the
-``viridis`` colour map for times. Plain matplotlib otherwise: the figures follow the active style.
+Colors come from :data:`palette` (the Okabe-Ito colors, distinguishable with color-vision deficiencies) and the
+``viridis`` color map for times. Plain matplotlib otherwise: the figures follow the active style.
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ __all__ = [
     "photon_positions",
 ]
 
-#: Colour-vision-deficiency-safe colours (Okabe & Ito) and the roles they play in the displays.
+#: Color-vision-deficiency-safe colors (Okabe & Ito) and the roles they play in the displays.
 palette: dict[str, str] = {
     "black": "#000000",
     "orange": "#E69F00",
@@ -72,10 +72,10 @@ palette: dict[str, str] = {
     "atmospheric": "#CC79A7",
 }
 
-#: Colour map of the pulse times (perceptually uniform and CVD-safe).
+#: Color map of the pulse times (perceptually uniform and CVD-safe).
 TIME_CMAP = "viridis"
 
-#: Photon fate of a stored path, as drawn by :func:`photon_paths`: name -> (colour, legend label).
+#: Photon fate of a stored path, as drawn by :func:`photon_paths`: name -> (color, legend label).
 _FATES: dict[str, tuple[str, str]] = {
     "direct": (palette["direct"], "detected, direct"),
     "scattered": (palette["scattered"], "detected, scattered"),
@@ -244,7 +244,7 @@ def draw_geometry(
     strings
         Draw a line through the modules of each string.
     color
-        Edge colour of the modules (default ``palette["module"]``).
+        Edge color of the modules (default ``palette["module"]``).
     label
         Legend label of the modules (``None``: no legend entry).
     margin
@@ -252,7 +252,7 @@ def draw_geometry(
     set_limits
         Set the axis limits to the modules plus the margin.
     fill
-        Fill the modules with their edge colour (visible at the true radius in small panels).
+        Fill the modules with their edge color (visible at the true radius in small panels).
 
     Returns
     -------
@@ -326,10 +326,10 @@ def event_display(
     """Draw the standard display of one event in the (x, z) plane.
 
     All modules are drawn as circles of their true radius; a hit module gets a filled marker whose AREA is
-    proportional to its charge (the largest module of the event has ``max_marker_area`` points^2) and whose colour is
+    proportional to its charge (the largest module of the event has ``max_marker_area`` points^2) and whose color is
     its first pulse time. The true track (a line with an arrow along the direction of travel, through the anchor
     point; from the vertex for a starting track) or the cascade (vertex marker and an arrow along its axis) is
-    overlaid, and optionally the LineFit (dashed, through the charge-weighted centre).
+    overlaid, and optionally the LineFit (dashed, through the charge-weighted center).
 
     Parameters
     ----------
@@ -342,7 +342,7 @@ def event_display(
     size
         ``"charge"``: marker area proportional to the module charge; ``"none"``: one size for all hit modules.
     color
-        ``"time"``: colour = first pulse time of the module; ``"charge"``: colour = module charge.
+        ``"time"``: color = first pulse time of the module; ``"charge"``: color = module charge.
     truth
         Overlay the true track or cascade.
     linefit
@@ -352,20 +352,20 @@ def event_display(
     mark_noise
         Draw modules whose pulses are all noise with a ring in ``palette["noise"]``.
     colorbar, legend
-        Add a labelled colour bar and a legend.
+        Add a labeled color bar and a legend.
     cmap
-        Colour map of the markers.
+        Color map of the markers.
     max_marker_area
         Marker area of the largest charge [points^2].
     vmin, vmax
-        Colour range (default: the range of the drawn pulses).
+        Color range (default: the range of the drawn pulses).
     mask
         Pulses (or hits) to keep, e.g. from :func:`~nutel.toy.reco.causal_cleaning`: a boolean array over the rows
-        of this event or over all rows of ``data``. The removed ones are drawn as grey crosses; the markers, the colour
+        of this event or over all rows of ``data``. The removed ones are drawn as gray crosses; the markers, the color
         range and the LineFit use the kept ones only.
     noise
         Draw the pulses that are pure noise (from the truth, ``n_noise`` = charge) as crosses in
-        ``palette["noise"]`` instead of markers (they are left out of the colour range and the LineFit).
+        ``palette["noise"]`` instead of markers (they are left out of the color range and the LineFit).
 
     Returns
     -------
@@ -500,7 +500,7 @@ def photon_paths(
     legend: bool = True,
     seed: int = 0,
 ) -> dict[str, int]:
-    """Draw the stored photon paths of one event, coloured by the fate of the photon.
+    """Draw the stored photon paths of one event, colored by the fate of the photon.
 
     Fates: ``direct`` (detected without scattering), ``scattered`` (detected after at least one scattering),
     ``absorbed`` (in the medium or by a module without detection) and ``other`` (escaped from the world or lost after
@@ -554,19 +554,19 @@ def photon_paths(
             continue
         sel = np.flatnonzero(keep & (fate == name))
         segments = [paths["points"][k] for k in sel]
-        colour, text = _FATES[name]
+        color, text = _FATES[name]
         bold = name in ("direct", "scattered")  # few and important: drawn bolder, on top
         if segments:
             ax.add_collection(
                 LineCollection(
                     segments,
-                    colors=colour,
+                    colors=color,
                     linewidths=2 * linewidth if bold else linewidth,
                     alpha=min(1.0, 2.5 * alpha) if bold else alpha,
                     zorder=2.2 if bold else 2,
                 )
             )
-        handles.append(Line2D([], [], color=colour, lw=1.5, label=f"{text} ({counts[name]})"))
+        handles.append(Line2D([], [], color=color, lw=1.5, label=f"{text} ({counts[name]})"))
     if truth:
         _draw_truth(ax, view.truth)
     if legend:
@@ -609,18 +609,18 @@ def animate_event(
     fronts of its Cherenkov light (in two dimensions the cone is two straight lines from the muon backwards, the
     envelope of the light emitted at ``theta_c`` since the muon entered the view or left the vertex), the circular
     front of the cascade light (radius ``(t - t0) c / n``) for cascades and starting tracks, and the modules whose
-    first pulse has arrived, coloured by its time. Late (scattered) light and noise appear when they are recorded.
+    first pulse has arrived, colored by its time. Late (scattered) light and noise appear when they are recorded.
 
     ``photons=True``: the stored photon paths of the event (``data.paths``, written with ``save_paths``) are drawn
     as lines that grow from the emission point to the current position of each photon (linear interpolation in time
-    between the points of its path, :func:`photon_positions`): orange while in flight and after detection, thin grey
+    between the points of its path, :func:`photon_positions`): orange while in flight and after detection, thin gray
     once absorbed (in the medium or by a module) or escaped, with round markers at the scattering points already
     passed. As in the default mode, a module lights up when its first pulse arrives: a marker whose area is
-    proportional to the charge recorded so far and whose colour is the first pulse time (colour bar), over the
-    enlarged grey discs of the unlit modules; the two Cherenkov fronts are drawn thin and semi-transparent, the muon
+    proportional to the charge recorded so far and whose color is the first pulse time (color bar), over the
+    enlarged gray discs of the unlit modules; the two Cherenkov fronts are drawn thin and semi-transparent, the muon
     is a star moving along its track (a thin line), and a header shows the time and the counters of detected,
-    absorbed, escaped and in-flight photons. The legend and the colour bar sit below the axes. All frames share one
-    colour palette, so unchanged pixels stay identical.
+    absorbed, escaped and in-flight photons. The legend and the color bar sit below the axes. All frames share one
+    color palette, so unchanged pixels stay identical.
 
     Parameters
     ----------
@@ -661,7 +661,7 @@ def animate_event(
         Radius [m] at which the modules are drawn: modules enlarged for visibility (the true radius, about 0.5 m, is
         a dot at the scale of the array); ``None`` = the true radius. Lit modules are never drawn smaller.
     include_noise
-        Count the noise hits in the size and colour of the lit-module markers. Default ``False``: the markers show
+        Count the noise hits in the size and color of the lit-module markers. Default ``False``: the markers show
         the signal only and every noise hit is drawn as a cross on its module when it occurs (it stays visible), so
         that signal and noise are seen apart; the noise hits are counted in the header ("noise N"). The noise hits
         come from ``data.hits`` (``is_noise``) when the hits are stored, else from the pure-noise pulses.
@@ -765,8 +765,8 @@ def animate_event(
     fig.canvas.draw()
     fig.set_layout_engine("none")  # the layout of the first frame is kept: much faster
     # a lit module is never drawn smaller than the (enlarged) disc of an unlit one
-    points_per_metre = ax.get_window_extent().width * 72.0 / fig.dpi / (xlim[1] - xlim[0])
-    floor["area"] = max(6.0, (2.0 * visual_radius * points_per_metre) ** 2)
+    points_per_meter = ax.get_window_extent().width * 72.0 / fig.dpi / (xlim[1] - xlim[0])
+    floor["area"] = max(6.0, (2.0 * visual_radius * points_per_meter) ** 2)
     anim = animation.FuncAnimation(fig, update, frames=len(times), blit=False)
     anim.save(path, writer=animation.PillowWriter(fps=fps), dpi=dpi)
     plt.close(fig)
@@ -902,7 +902,7 @@ def _update_noise(artist: Any, noise: Mapping[str, np.ndarray], t: float) -> int
 
 
 def _module_discs(ax: Axes, x: np.ndarray, z: np.ndarray, radius: float, **style: Any) -> Any:
-    """Modules as discs of ``radius`` metres (data units), e.g. enlarged for visibility in the animations."""
+    """Modules as discs of ``radius`` meters (data units), e.g. enlarged for visibility in the animations."""
     from matplotlib.collections import EllipseCollection
 
     discs = EllipseCollection(
@@ -945,7 +945,7 @@ def _animate_photons(
 
     from .data import PointType
 
-    # fixed layout (nothing may move between frames): header, axes with the true aspect, legend and colour bar below
+    # fixed layout (nothing may move between frames): header, axes with the true aspect, legend and color bar below
     left, right, header, below = 0.62, 0.12, 0.62, 1.05  # inches
     mx, mz, radius = view.module_x, view.module_z, view.radius
     span = max(float(np.ptp(mx)), float(np.ptp(mz)), 4 * radius, 1.0)
@@ -971,24 +971,24 @@ def _animate_photons(
     points = np.stack([px, pz], axis=1)
     first, last = offset[:-1], offset[1:] - 1
     is_scatter = pk == PointType.SCATTER
-    # lit modules as in the fronts mode: area = charge of the pulses so far, colour = first pulse time of the module
+    # lit modules as in the fronts mode: area = charge of the pulses so far, color = first pulse time of the module
     hit = signal.modules_hit()
     row = {(float(a), float(b)): k for k, (a, b) in enumerate(zip(hit["x"], hit["z"], strict=True))}
     pulse_module = np.array(
         [row[(float(a), float(b))] for a, b in zip(signal.x, signal.z, strict=True)], dtype=np.int64
     )
     q_max = float(hit["charge"].max()) if len(hit["charge"]) else 1.0
-    # colour range of the signal (not the whole time span, which may be the full readout window)
+    # color range of the signal (not the whole time span, which may be the full readout window)
     if len(hit["t_first"]) > 1 and np.ptp(hit["t_first"]) > 0:
         t_norm = Normalize(float(hit["t_first"].min()), float(hit["t_first"].max()))
     else:
         t_norm = Normalize(float(sweep.times[0]), float(sweep.times[-1]))
     visual_radius = radius if module_size is None else float(module_size)
-    points_per_metre = ax_w * 72.0 / (xlim[1] - xlim[0])
-    area_floor = max(6.0, (2.0 * visual_radius * points_per_metre) ** 2)
+    points_per_meter = ax_w * 72.0 / (xlim[1] - xlim[0])
+    area_floor = max(6.0, (2.0 * visual_radius * points_per_meter) ** 2)
 
-    orange, grey = palette["orange"], palette["absorbed"]
-    dead = LineCollection([], colors=grey, linewidths=0.5, alpha=0.45, zorder=2)
+    orange, gray = palette["orange"], palette["absorbed"]
+    dead = LineCollection([], colors=gray, linewidths=0.5, alpha=0.45, zorder=2)
     alive = LineCollection([], colors=orange, linewidths=0.8, alpha=0.9, zorder=3)
     ax.add_collection(dead)
     ax.add_collection(alive)
@@ -1016,7 +1016,7 @@ def _animate_photons(
     counter = fig.text(1 - right / width, y_head, "", ha="right", va="center", fontsize="small", color="0.25")
     handles = [
         Line2D([], [], color=orange, lw=1.5, label="photon in flight / detected"),
-        Line2D([], [], color=grey, lw=1.0, label="photon absorbed / escaped"),
+        Line2D([], [], color=gray, lw=1.0, label="photon absorbed / escaped"),
         Line2D([], [], ls="none", marker="o", ms=3, color=palette["blue"], label="scattering"),
     ]
     noise_marks = _noise_artist(ax)
@@ -1095,7 +1095,7 @@ def _animate_photons(
 
 
 def _write_gif(fig: Any, draw: Any, times: np.ndarray, path: Path, fps: int, colors: int = 192) -> None:
-    """Render every frame and write a looping GIF with one shared palette (no dithering): small, stable colours."""
+    """Render every frame and write a looping GIF with one shared palette (no dithering): small, stable colors."""
     from PIL import Image
 
     def render(t: float) -> Any:
@@ -1316,9 +1316,9 @@ def _event_mask(data: Any, i: int | None, level: str, mask: ArrayLike, n_rows: i
     raise ValueError(f"mask has {len(m)} entries; expected {n_rows} (this event) or the rows of the whole data set")
 
 
-def _draw_crosses(ax: Axes, x: np.ndarray, z: np.ndarray, colour: str, label: str) -> None:
+def _draw_crosses(ax: Axes, x: np.ndarray, z: np.ndarray, color: str, label: str) -> None:
     if len(x):
-        ax.scatter(x, z, marker="x", s=28, c=colour, linewidths=1.1, zorder=2.8, label=label)
+        ax.scatter(x, z, marker="x", s=28, c=color, linewidths=1.1, zorder=2.8, label=label)
 
 
 def _format_energy(energy: float) -> str:
@@ -1412,12 +1412,12 @@ def _draw_line(
     a, b = p + s_in * d, p + s_out * d
     ax.plot([a[0], b[0]], [a[1], b[1]], color=color, ls=ls, lw=1.4, zorder=2.5, label=label)
     span = math.hypot(xlim[1] - xlim[0], zlim[1] - zlim[0])
-    centre = p if start_at_point or s_in <= 0 <= s_out else 0.5 * (a + b)
-    tip = centre + 0.08 * span * d
+    center = p if start_at_point or s_in <= 0 <= s_out else 0.5 * (a + b)
+    tip = center + 0.08 * span * d
     ax.annotate(
         "",
         xy=(float(tip[0]), float(tip[1])),
-        xytext=(float(centre[0]), float(centre[1])),
+        xytext=(float(center[0]), float(center[1])),
         arrowprops={"arrowstyle": "-|>", "color": color, "lw": 1.4, "mutation_scale": 14},
         zorder=4,
     )
@@ -1431,7 +1431,7 @@ def _draw_truth(ax: Axes, truth: Mapping[str, float]) -> None:
     kind = int(truth.get("type", 0))
     point = (truth["x0"], truth["z0"])
     direction = (truth["dir_x"], truth["dir_z"])
-    colour = palette["truth"]
+    color = palette["truth"]
     if kind == 2:
         xlim, zlim = ax.get_xlim(), ax.get_ylim()
         span = math.hypot(xlim[1] - xlim[0], zlim[1] - zlim[0])
@@ -1441,7 +1441,7 @@ def _draw_truth(ax: Axes, truth: Mapping[str, float]) -> None:
             "",
             xy=(float(tip[0]), float(tip[1])),
             xytext=point,
-            arrowprops={"arrowstyle": "-|>", "color": colour, "lw": 1.4, "mutation_scale": 14},
+            arrowprops={"arrowstyle": "-|>", "color": color, "lw": 1.4, "mutation_scale": 14},
             zorder=4,
         )
     else:
@@ -1449,7 +1449,7 @@ def _draw_truth(ax: Axes, truth: Mapping[str, float]) -> None:
         if "x_stop" in truth and "z_stop" in truth:
             d = np.asarray(direction, dtype=np.float64) / np.hypot(*direction)
             end = float(np.dot(np.array([truth["x_stop"], truth["z_stop"]]) - np.asarray(point), d))
-        _draw_line(ax, point, direction, color=colour, ls="-", label="true track", start_at_point=kind == 1, end=end)
+        _draw_line(ax, point, direction, color=color, ls="-", label="true track", start_at_point=kind == 1, end=end)
         if end is not None:
             xlim, zlim = ax.get_xlim(), ax.get_ylim()
             inside = xlim[0] <= truth["x_stop"] <= xlim[1] and zlim[0] <= truth["z_stop"] <= zlim[1]
@@ -1458,7 +1458,7 @@ def _draw_truth(ax: Axes, truth: Mapping[str, float]) -> None:
                 truth["z_stop"],
                 marker="X",
                 ms=9,
-                color=colour,
+                color=color,
                 mec="black",
                 mew=0.4,
                 ls="none",
@@ -1466,7 +1466,7 @@ def _draw_truth(ax: Axes, truth: Mapping[str, float]) -> None:
                 label="muon stops" if inside else "muon stops (outside the view)",
             )
     if kind in (1, 2):
-        ax.plot(*point, marker="*", ms=11, color=colour, mec="black", mew=0.4, ls="none", zorder=4, label="true vertex")
+        ax.plot(*point, marker="*", ms=11, color=color, mec="black", mew=0.4, ls="none", zorder=4, label="true vertex")
 
 
 def _event_legend(ax: Axes, charges: np.ndarray, max_area: float | None, q_max: float) -> None:

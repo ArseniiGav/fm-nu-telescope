@@ -132,7 +132,7 @@ def _coerce(f: dataclasses.Field[Any], value: Any, owner: str) -> Any:
 
 
 class _Part:
-    """Behaviour shared by the configuration parts: type coercion and validation on construction."""
+    """Behavior shared by the configuration parts: type coercion and validation on construction."""
 
     def __post_init__(self) -> None:
         for f in dataclasses.fields(self):  # type: ignore[arg-type]
@@ -143,7 +143,7 @@ class _Part:
         """Check the parameter values (each part overrides this)."""
 
     def to_dict(self) -> dict[str, Any]:
-        """Return a dictionary of plain Python values (tuples become lists; JSON-serialisable)."""
+        """Return a dictionary of plain Python values (tuples become lists; JSON-serializable)."""
         return {
             f.name: list(getattr(self, f.name)) if isinstance(getattr(self, f.name), tuple) else getattr(self, f.name)
             for f in dataclasses.fields(self)  # type: ignore[arg-type]
@@ -172,7 +172,7 @@ class Layout(_Part):
     ``core_spacing``, the others at ``string_spacing``; ``irregular``: random string positions with gaps of at least
     ``min_string_distance`` over the same width as ``line``; ``ragged``: ``line`` with a random number of modules
     (``ragged_min_modules`` to ``modules_per_string``) and a random vertical offset (up to ``ragged_max_offset``) per
-    string. ``layout_seed`` fixes the random layouts. Generated layouts are centred on the origin.
+    string. ``layout_seed`` fixes the random layouts. Generated layouts are centered on the origin.
     """
 
     layout: str = _param(
@@ -182,8 +182,8 @@ class Layout(_Part):
     )
     n_strings: int = _param(8, "number of strings N_str")
     modules_per_string: int = _param(12, "number of modules per string N_mod")
-    string_spacing: float = _param(50.0, "horizontal distance between neighbouring strings d_s", "m")
-    module_spacing: float = _param(20.0, "vertical distance between neighbouring modules d_m", "m")
+    string_spacing: float = _param(50.0, "horizontal distance between neighboring strings d_s", "m")
+    module_spacing: float = _param(20.0, "vertical distance between neighboring modules d_m", "m")
     module_radius: float = _param(0.5, "radius r_m of the (disc-shaped) optical modules", "m")
     n_core: int = _param(4, "core layout: number of central strings with the smaller spacing")
     core_spacing: float = _param(20.0, "core layout: horizontal spacing of the central strings", "m")
@@ -364,16 +364,16 @@ class Emission(_Part):
     ``+-(theta_c + N(0, cherenkov_spread^2))`` to its direction, at the time ``t0 + s / c`` (beta = 1). A cascade of
     energy ``E`` emits ``Poisson(cascade_yield x E)`` photons at its vertex and time (the hadronic vertex cascade of a
     starting track ``hadronic_light_factor`` times that), with ``cascade_yield = cascade_length_equivalent x
-    track_yield`` (1 GeV of cascade gives the light of ``cascade_length_equivalent`` metres of track). The emission
+    track_yield`` (1 GeV of cascade gives the light of ``cascade_length_equivalent`` meters of track). The emission
     angle to the cascade axis is ``+-theta`` with ``theta`` from the Raedel-Wiebusch angular profile
     (``cascade_profile = "radel-wiebusch"``: ``dn/dOmega = a exp(b |cos theta - 1/n|^c) + d``, sampled as the 3-D
     polar angle) or ``theta = theta_c + N(0, cascade_spread^2)`` (``"gaussian"``).
-    Stochastic losses: bursts occur along the muon at the rate ``b ln(1 / v_min)`` per metre; each takes the fraction
+    Stochastic losses: bursts occur along the muon at the rate ``b ln(1 / v_min)`` per meter; each takes the fraction
     ``v ~ 1/v`` on ``[v_min, 1]`` of the current muon energy and becomes a point-like cascade. The muon also loses
-    ``energy_loss_a`` GeV per metre continuously and stops (no more light) below ``muon_stop_energy``.
+    ``energy_loss_a`` GeV per meter continuously and stops (no more light) below ``muon_stop_energy``.
     """
 
-    track_yield: float = _param(1.75, "photons emitted per metre of muon track, Y_t (calibrated)", "1/m")
+    track_yield: float = _param(1.75, "photons emitted per meter of muon track, Y_t (calibrated)", "1/m")
     photon_statistics: str = _param(
         "poisson",
         "number of photons per source: 'poisson' (Poisson(mean)) or 'fixed' (round(mean))",
@@ -385,14 +385,14 @@ class Emission(_Part):
     )
     cascade_profile: str = _param(
         "radel-wiebusch",
-        "angular profile of cascade light: 'radel-wiebusch' (parametrised simulation) or 'gaussian' around theta_c",
+        "angular profile of cascade light: 'radel-wiebusch' (parametrized simulation) or 'gaussian' around theta_c",
         choices=("radel-wiebusch", "gaussian"),
     )
     cascade_spread: float = _param(10.0, "gaussian profile: spread of the cascade emission angle around theta_c", "deg")
     hadronic_light_factor: float = _param(
         1.0, "light of the hadronic vertex cascade of starting tracks relative to an electromagnetic cascade"
     )
-    stochastic_b: float = _param(3.3e-4, "b of dE/dx = a + b E: stochastic energy loss per metre and GeV", "1/m")
+    stochastic_b: float = _param(3.3e-4, "b of dE/dx = a + b E: stochastic energy loss per meter and GeV", "1/m")
     stochastic_v_min: float = _param(1e-3, "smallest energy fraction v_min taken by a burst")
     energy_loss_a: float = _param(0.25, "a of dE/dx = a + b E: continuous energy loss of the muon (0: none)", "GeV/m")
     muon_stop_energy: float = _param(1.0, "the muon stops (and stops emitting) below this energy", "GeV")
@@ -404,7 +404,7 @@ class Emission(_Part):
 
     @property
     def burst_rate(self) -> float:
-        """Mean number of bursts per metre of muon track, ``b ln(1 / v_min)`` [1/m]."""
+        """Mean number of bursts per meter of muon track, ``b ln(1 / v_min)`` [1/m]."""
         return self.stochastic_b * math.log(1.0 / self.stochastic_v_min)
 
     def _validate(self) -> None:
@@ -538,7 +538,7 @@ class Prior(_Part):
 
     @property
     def type_probabilities(self) -> tuple[float, float, float, float]:
-        """Normalised type fractions (one-hot for a fixed ``event_type``)."""
+        """Normalized type fractions (one-hot for a fixed ``event_type``)."""
         if self.event_type is not None:
             k = EVENT_TYPES.index(self.event_type)
             return tuple(1.0 if i == k else 0.0 for i in range(4))  # type: ignore[return-value]
@@ -678,9 +678,9 @@ class SimConfig:
                 parts[name] = dataclasses.replace(parts[name], **kwargs)
         return SimConfig(**parts)
 
-    # --------------------------------------------------------------------------------------------- serialisation
+    # --------------------------------------------------------------------------------------------- serialization
     def to_dict(self) -> dict[str, Any]:
-        """Nested dictionary of plain Python values (JSON-serialisable)."""
+        """Nested dictionary of plain Python values (JSON-serializable)."""
         out: dict[str, Any] = {name: getattr(self, name).to_dict() for name in self.SECTIONS}
         out["custom_geometry"] = None if self.custom_geometry is None else self.custom_geometry.to_dict()
         return out

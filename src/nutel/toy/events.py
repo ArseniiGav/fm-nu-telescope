@@ -17,9 +17,9 @@ The prior (:func:`sample_prior`, all ranges in :class:`~nutel.toy.config.Prior`)
 
 Muons emit light inside the generation box (instrumented area + track_margin): a through-going muon from its entry
 to its exit, a starting muon from the vertex to its exit (:func:`muon_segments`). Along the way, stochastic losses
-(:func:`sample_bursts`) occur at the rate ``b ln(1 / v_min)`` per metre; each burst takes the fraction
+(:func:`sample_bursts`) occur at the rate ``b ln(1 / v_min)`` per meter; each burst takes the fraction
 ``v ~ 1/v`` on ``[v_min, 1]`` of the current muon energy and becomes a point-like cascade; in between, the muon loses
-``a`` GeV per metre; it stops (and emits no more light) when its energy drops below ``muon_stop_energy``.
+``a`` GeV per meter; it stops (and emits no more light) when its energy drops below ``muon_stop_energy``.
 
 Light (:func:`emit_photons`, torch): ``Poisson(Y_t L)`` photons uniform along the muon segment at
 ``+-(theta_c + N(0, sigma_c^2))`` to the direction (the two rays of the two-dimensional Cherenkov "cone"), emitted
@@ -350,9 +350,9 @@ def sample_bursts(
 ) -> BurstSample:
     """Stochastic losses along the muon segments ``[s_start, s_end]`` with initial energies ``energy_track``.
 
-    Bursts occur at the rate ``b ln(1/v_min)`` per metre (distances ``~ Exp``); a burst takes the fraction
+    Bursts occur at the rate ``b ln(1/v_min)`` per meter (distances ``~ Exp``); a burst takes the fraction
     ``v = v_min^(1 - u)`` (``p(v) ~ 1/v`` on ``[v_min, 1]``) of the current energy. Between bursts the muon loses
-    ``energy_loss_a`` GeV per metre. It stops (and its segment ends) when its energy falls below
+    ``energy_loss_a`` GeV per meter. It stops (and its segment ends) when its energy falls below
     ``muon_stop_energy``. With ``physics.stochastic = False`` there are no bursts.
     """
     rate = emission.burst_rate if physics.stochastic else 0.0

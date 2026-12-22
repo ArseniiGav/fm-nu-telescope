@@ -18,7 +18,7 @@ and the literature values behind the defaults, with their sources, in [reference
 | noise rate                        | Hz (per module)      |
 | angles                            | rad (degrees in the option names that say so) |
 
-The world is a vertical plane: $x$ horizontal, $z$ vertical and pointing up, the origin at the centre of the
+The world is a vertical plane: $x$ horizontal, $z$ vertical and pointing up, the origin at the center of the
 instrumented area. Positions and directions have two components, stored in the order $(x, z)$. The speed of light in
 vacuum is $c = 0.299792458$ m/ns and in the medium $c_n = c/n_g$, with the group index $n_g$ (equal to the refractive
 index $n$ unless set).
@@ -45,12 +45,12 @@ $\theta_\mathrm{zen}$, $\phi_\mathrm{az}$ and $\alpha$ (`dir_x`, `dir_z`, `zenit
 ## Detector
 
 A detector is a table of optical modules: the `string` and `module` index of each (module 0 is the deepest on its
-string) and its centre $(x, z)$. A module is an opaque disc of radius $r_m$ (one value per detector): in two
+string) and its center $(x, z)$. A module is an opaque disc of radius $r_m$ (one value per detector): in two
 dimensions its cross-section for light is its diameter $2 r_m$.
 
 | layout      | description                                                                                         |
 |-------------|-----------------------------------------------------------------------------------------------------|
-| `line`      | default: $N_\mathrm{str}$ strings at a constant horizontal spacing $d_s$, $N_\mathrm{mod}$ modules per string at a vertical spacing $d_m$, centred on the origin |
+| `line`      | default: $N_\mathrm{str}$ strings at a constant horizontal spacing $d_s$, $N_\mathrm{mod}$ modules per string at a vertical spacing $d_m$, centered on the origin |
 | `core`      | a dense core: a central group of strings at a smaller spacing, the outer strings sparse             |
 | `irregular` | strings at random $x$ with a minimum distance, like a slice through a sunflower or Penrose-like footprint (TRIDENT) |
 | `ragged`    | strings with different numbers of modules or vertical offsets                                       |
@@ -71,7 +71,7 @@ dimensions its cross-section for light is its diameter $2 r_m$.
 | `ragged`: largest vertical offset  |                    | `ragged_max_offset`   | 20      | m    |
 | seed of the random layouts         |                    | `layout_seed`         | 0       |      |
 
-The default detector has 96 modules; its **instrumented area**, the bounding box of the module centres, is
+The default detector has 96 modules; its **instrumented area**, the bounding box of the module centers, is
 $350 \times 220$ m$^2$. A `Geometry` carries the table and a `geometry_id`, the first 12 hexadecimal characters of the
 SHA-1 of the table rounded to centimetres and of the module radius, so that the same layout always gets the same id.
 
@@ -124,7 +124,7 @@ the two-dimensional Henyey-Greenstein function
 p(\vartheta) = \frac{1}{2\pi} \, \frac{1 - g^2}{1 + g^2 - 2 g \cos\vartheta}.
 ```
 
-It is normalised, since $\int_{-\pi}^{\pi} d\vartheta / (a - b\cos\vartheta) = 2\pi/\sqrt{a^2 - b^2}$ with
+It is normalized, since $\int_{-\pi}^{\pi} d\vartheta / (a - b\cos\vartheta) = 2\pi/\sqrt{a^2 - b^2}$ with
 $a = 1 + g^2$, $b = 2g$ gives $2\pi/(1 - g^2)$. Its Fourier series is
 $p(\vartheta) = \frac{1}{2\pi}\sum_k g^{|k|} e^{ik\vartheta}$, so $\langle \cos k\vartheta \rangle = g^k$ and in
 particular $\langle\cos\vartheta\rangle = g$. It is the wrapped Cauchy distribution, sampled by inverting its
@@ -174,7 +174,7 @@ track or cascade and a point on the line of a track, whose anchor is the closest
 <p align="center">
   <img src="img/gallery.png" width="800" alt="Gallery of event displays: a through-going track, a starting track, a cascade, an atmospheric muon and a noise-only readout">
   <br>
-  <em>One event of each type in the default detector (full preset, water), and a readout with noise only. Marker area: charge; colour: time of the first pulse; crosses: noise pulses (from the truth); the truth is overlaid.</em>
+  <em>One event of each type in the default detector (full preset, water), and a readout with noise only. Marker area: charge; color: time of the first pulse; crosses: noise pulses (from the truth); the truth is overlaid.</em>
 </p>
 
 ### Tracks: isotropic lines through the detector
@@ -236,7 +236,7 @@ energy where its light emission starts) is log-uniform in $[10^2, 10^4]$ GeV.
   parameterisation $p(y) \propto 1 + \epsilon(1 - y)^2$ on $[0, 1]$ with $\epsilon = 1$ (mean $7/16 = 0.4375$; sampled
   by inverting its cumulative distribution, a cubic). The cascade at $\mathbf{v}$ (axis $\mathbf{d}$) gets
   $E_\mathrm{cas} = y E_\nu$, the muon $E_\mu = (1 - y) E_\nu$, starting at $\mathbf{v}$ and emitting until it leaves
-  the generation box. $t_0$ is the time of the interaction. The muon may stop inside the generation box (ionisation, see
+  the generation box. $t_0$ is the time of the interaction. The muon may stop inside the generation box (ionization, see
   below): a *stopping* track, flagged in the truth (`stopped`). For comparison, the mean inelasticity of $\nu_\mu$ CC
   interactions is 0.47-0.48 between 10 GeV and 1 TeV (0.33-0.35 for $\bar\nu_\mu$) and IceCube measured 0.42 at a few
   TeV ([references.md](references.md#4-inelasticity-of-nu_mu-cc)).
@@ -252,7 +252,7 @@ energy where its light emission starts) is log-uniform in $[10^2, 10^4]$ GeV.
   \qquad K_1 = -0.581\,h + 0.034, \qquad 0.1 \le \cos\theta_\mathrm{zen} \le 1,
   ```
 
-  at the depth $h$ = 2 km water equivalent. The density is largest at the vertical and falls to zero towards the
+  at the depth $h$ = 2 km water equivalent. The density is largest at the vertical and falls to zero toward the
   horizon ($\theta_\mathrm{zen} \le 84.3°$); the median zenith is 22° (median $\cos\theta_\mathrm{zen}$ = 0.93). The
   option `atmospheric_zenith = "uniform"` draws $\theta_\mathrm{zen}$ uniformly on the same range instead. The
   azimuth is $\phi_\mathrm{az} = 0$ or $\pi$ with equal probability, and the energy range is softer, log-uniform in
@@ -310,14 +310,14 @@ wavefront of each is a straight line moving away from the track (the two fronts 
 | stochastic losses                 |                       | `stochastic`                | on in `full`         |            |
 | radiative loss coefficient        | $b$                   | `stochastic_b`              | $3.3 \times 10^{-4}$ | 1/m        |
 | smallest burst fraction           | $v_\mathrm{min}$      | `stochastic_v_min`          | $10^{-3}$            |            |
-| continuous (ionisation) loss      | $a$                   | `energy_loss_a`             | 0.25                 | GeV/m      |
+| continuous (ionization) loss      | $a$                   | `energy_loss_a`             | 0.25                 | GeV/m      |
 | the muon stops below              | $E_\mathrm{stop}$     | `muon_stop_energy`          | 1                    | GeV        |
 
 $Y_t$ is calibrated so that the median event of the `full` preset in water has about 30 detected signal photons
 (median 28, 16th-84th percentiles 10-100; through-going tracks 9-72 with a median of 27; 20 000 events, the 84th
 percentile of the tracks varies by about 3 between seeds), as in the low-energy NuBench data
 sets. In the plane every photon stays in the plane, which is why
-$Y_t$ is of order one photon per metre rather than the 25 000 per metre (300-500 nm) of a real muon, which emits about
+$Y_t$ is of order one photon per meter rather than the 25 000 per meter (300-500 nm) of a real muon, which emits about
 30 % more through its secondary particles ([references.md](references.md#2-muon-light-and-energy-loss)).
 
 **Track light.** The muon emits a Poisson number of photons with the mean $Y_t L$ (exactly $\mathrm{round}(Y_t L)$ with
@@ -327,7 +327,7 @@ the two rays with equal probability, at the angle $\pm(\theta_c + \delta)$, $\de
 The continuous light does not depend on the muon energy: the energy of a minimum-ionising muon is invisible in its
 continuous light.
 
-**Energy loss and stochastic losses.** The energy loss of a muon is $-dE/dx = a + bE$: ionisation ($a$, continuous)
+**Energy loss and stochastic losses.** The energy loss of a muon is $-dE/dx = a + bE$: ionization ($a$, continuous)
 and the radiative processes (bremsstrahlung, pair production, photonuclear interactions; $bE$), which come in discrete
 bursts. The toy subtracts $a$ continuously along the track and keeps the radiative part as bursts with the
 differential rate
@@ -337,16 +337,16 @@ differential rate
 ```
 
 where $v$ is the fraction of the current muon energy that a burst takes. The bursts therefore occur with the rate
-$b \ln(1/v_\mathrm{min})$ per metre (one per 439 m with the defaults), each takes the fraction $v$ with the density
-$p(v) = 1/\bigl(v \ln(1/v_\mathrm{min})\bigr)$, and the mean fractional loss per metre is
+$b \ln(1/v_\mathrm{min})$ per meter (one per 439 m with the defaults), each takes the fraction $v$ with the density
+$p(v) = 1/\bigl(v \ln(1/v_\mathrm{min})\bigr)$, and the mean fractional loss per meter is
 $\int_{v_\mathrm{min}}^1 v \ b/v \ dv = b(1 - v_\mathrm{min}) \approx b$, as in $-dE/dx = bE$. A burst at the
 position $\mathbf{p}$ is a point-like cascade of energy $vE$ with axis $\mathbf{d}$, emitted at the time the muon
-passes $\mathbf{p}$; the muon continues with $(1 - v)E$. Between bursts it loses $a$ per metre, and it stops (and stops
+passes $\mathbf{p}$; the muon continues with $(1 - v)E$. Between bursts it loses $a$ per meter, and it stops (and stops
 emitting) when its energy falls below $E_\mathrm{stop}$: on average a muon of energy $E$ travels
 $x \approx b^{-1} \ln(1 + bE/a)$, about 380 m at 100 GeV and 2.5 km at 1 TeV, so low-energy tracks can stop inside the
 generation box (`truth.stopped`). The `stochastic` switch turns off the bursts only, not $a$. Because a burst
 takes a fraction of the current energy, a brighter track (more and larger bursts) means a higher muon energy: the
-energy deposited in the detector is a lower bound of the muon energy and its rate per metre a proxy of $E$ (task T3.5).
+energy deposited in the detector is a lower bound of the muon energy and its rate per meter a proxy of $E$ (task T3.5).
 For ice, the Muon Monte Carlo fit gives $a = 0.259$ GeV/mwe and $b = 0.363 \times 10^{-3}$ /mwe, i.e.
 $a \approx 0.24$ GeV/m and $b \approx 3.3 \times 10^{-4}$ /m; the critical energy $a/b$ is about 710 GeV, and a
 100 GeV muon has a range of about 0.4 km. Bremsstrahlung goes roughly as $1/v$, pair production more steeply
@@ -399,14 +399,14 @@ t_\mathrm{dir} = t_0 + \frac{s - \rho\cot\theta_c}{c} + \frac{n\rho}{c \sin\thet
 
 With a separate group index (`n_group`) the light still leaves at $\theta_c$ but travels at $c/n_g$, and
 $t_\mathrm{dir} = t_0 + \bigl(s + \rho\ (n_g n - 1)/\sqrt{n^2 - 1}\bigr)/c$, which is the formula above for $n_g = n$
-(the default). `nutel.toy.reco.expected_arrival_time` computes this time at the module centre (or, with `radius`, at
+(the default). `nutel.toy.reco.expected_arrival_time` computes this time at the module center (or, with `radius`, at
 its surface). Any other photon of the track, emitted
 elsewhere or scattered, arrives later, so $t_\mathrm{dir}$ is the reference for the **time residual**
 $t_\mathrm{res} = t - t_\mathrm{dir}$. Three details:
 
 - $t_\mathrm{dir}$ is linear in $\mathbf{m}$ on each side of the track: the front is a straight line moving at $c_n$.
-  It touches the module disc first at its edge, $n r_m / c$ = 2.25 ns before reaching the centre, and a photon that
-  hits the disc at the distance $u$ from the line through its centre arrives $(n/c)\sqrt{r_m^2 - u^2}$ before
+  It touches the module disc first at its edge, $n r_m / c$ = 2.25 ns before reaching the center, and a photon that
+  hits the disc at the distance $u$ from the line through its center arrives $(n/c)\sqrt{r_m^2 - u^2}$ before
   $t_\mathrm{dir}$.
 - The emission point $s - \rho\cot\theta_c$ must lie on the emitting segment; otherwise the earliest light comes from
   the nearest end of the segment $\mathbf{p}_\mathrm{end}$:
@@ -426,7 +426,7 @@ $2r_m/\rho$, so
 \langle n_\mathrm{det} \rangle = \varepsilon N f(\psi) \, \frac{2 r_m}{\rho} \, e^{-\rho/\lambda_a}.
 ```
 
-**Line source** (track) of $Y_t$ photons per metre, half on each ray: the rays at $\theta_c$ that hit a disc of diameter
+**Line source** (track) of $Y_t$ photons per meter, half on each ray: the rays at $\theta_c$ that hit a disc of diameter
 $2r_m$ start on a piece of track of length $2r_m/\sin\theta_c$ and travel $\ell = \rho/\sin\theta_c$, so
 
 ```math
@@ -452,7 +452,7 @@ $\lambda_\mathrm{eff}$ (ice), spreads it over more modules.
 
 ## Photon transport
 
-Photons are transported in chunks of events (all events of a chunk share one geometry), vectorised in PyTorch on the
+Photons are transported in chunks of events (all events of a chunk share one geometry), vectorized in PyTorch on the
 CPU or a GPU. Each photon has a position $\mathbf{p}$, a direction $\mathbf{u}$, a time $t$, a path length, a number of
 scatterings and an absorption budget $L_a \sim \mathrm{Exp}(\lambda_a)$, the total path it can travel, drawn at
 emission. Each step:
@@ -514,7 +514,7 @@ data.
 <p align="center">
   <img src="img/event_display.png" width="640" alt="Standard event display of one muon track">
   <br>
-  <em>The standard display of one track (full preset, water): all modules, the pulses kept by <code>causal_cleaning</code> with an area proportional to their charge and coloured by the time of their first pulse (crosses: the pulses removed by the cleaning), the true track and the LineFit of the kept pulses.</em>
+  <em>The standard display of one track (full preset, water): all modules, the pulses kept by <code>causal_cleaning</code> with an area proportional to their charge and colored by the time of their first pulse (crosses: the pulses removed by the cleaning), the true track and the LineFit of the kept pulses.</em>
 </p>
 
 ## Presets: the physics ladder
@@ -526,7 +526,7 @@ data.
 | `scatter`  | on         | on         | off               | 0      | 1.0        | 0       |
 | `full`     | on         | on         | on                | 1 ns   | 1.0        | of the medium |
 
-The ionisation loss $a$ is on in every preset. The medium (`water`, `ice` or custom values) is independent of the
+The ionization loss $a$ is on in every preset. The medium (`water`, `ice` or custom values) is independent of the
 preset (in `full` the noise rate follows it), and every parameter can be changed on top
 of a preset: `preset("scatter", medium="ice", noise_rate=20e3)` in Python, `--preset scatter --medium ice
 --noise-rate 20000` on the command line.
@@ -570,7 +570,7 @@ and prints the ranges.
 </p>
 
 A multi-detector data set holds $K$ sampled detectors and distributes the events over them (uniformly by default).
-Every event carries its `geometry_index`; the hits and pulses carry module positions in metres, so one model can read
+Every event carries its `geometry_index`; the hits and pulses carry module positions in meters, so one model can read
 every layout. With the `fixed_*` options the same event is seen by $K$ detectors (task T4.5).
 
 ## Reproducibility
@@ -589,7 +589,7 @@ radius and instrumented area, so the events coincide only within one layout.
   dependence, no depth dependence, layers, tilt or birefringence of ice.
 - **Muons.** Straight, at $\beta = 1$, without deflection; the continuous light does not depend on the energy (no
   light from secondaries); the radiative losses are one $1/v$ spectrum without the separate processes; a constant
-  ionisation loss.
+  ionization loss.
 - **Cascades.** Point-like, all light at one time, the angular profile of electromagnetic showers (the
   three-dimensional polar-angle distribution used as the angle in the plane), Poisson fluctuations only, the same
   yield for electromagnetic and hadronic showers unless `hadronic_light_factor` is set.

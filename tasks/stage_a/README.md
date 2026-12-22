@@ -186,7 +186,7 @@ nutelsim generate --layout core --event-type track --fixed-angle -60 --fixed-ver
 nutelsim generate --layout irregular --event-type track --fixed-angle -60 --fixed-vertex 0 0 --fixed-energy 1000 --fixed-t0 1500 -n 1 --seed 45 -o data/t4_same_irregular.h5
 nutelsim generate --medium ice --event-type track --fixed-angle -60 --fixed-vertex 0 0 --fixed-energy 1000 --fixed-t0 1500 -n 1 --seed 45 -o data/t4_same_ice.h5
 nutelsim generate --family default --n-geometries 6 --geometry-seed 45 --event-type track --fixed-angle -60 --fixed-vertex 0 0 --fixed-energy 1000 --fixed-t0 1500 -n 6 --seed 45 -o data/t4_same_family.h5
-# T5.1-T5.2: one event repeated, and the same line travelled the other way
+# T5.1-T5.2: one event repeated, and the same line traveled the other way
 nutelsim generate --event-type track --fixed-angle -60 --fixed-vertex 0 0 --fixed-energy 1000 --fixed-t0 1500 -n 5000 --seed 51 -o data/t5_same_event.h5
 nutelsim generate --event-type track --fixed-angle -60 --fixed-vertex 0 0 --fixed-energy 1000 --fixed-t0 1500 --photon-statistics fixed --no-stochastic -n 5000 --seed 51 -o data/t5_same_event_fixed.h5
 nutelsim generate --event-type track --fixed-angle 120 --fixed-vertex 0 0 --fixed-energy 1000 --fixed-t0 1500 -n 5000 --seed 52 -o data/t5_flipped.h5
@@ -288,7 +288,7 @@ hit module, computed with your own code and with `expected_arrival_time`. Explai
 remains (the module is a disc of radius 0.5 m). Why does only one of the two rays reach a given module?
 
 **T2.2** Light versus distance. From `data/t2_straight_cascade.h5` and `data/t2_absorb_cascade.h5` (cascades of 1 TeV
-at the vertex (3.7, -2.9) m, near the centre of the detector), plot the mean number of photons per module against the
+at the vertex (3.7, -2.9) m, near the center of the detector), plot the mean number of photons per module against the
 distance $\rho$ from the vertex; from the two track files, against the perpendicular distance from the track. Derive
 the expected laws for a point and a line source in two dimensions, with and without absorption[^distance], fit them,
 and recover $\lambda_a$. Modules are opaque: a module behind another one on the same ray gets no direct light. Plot
@@ -302,11 +302,11 @@ Then over four decades: in `data/t2_track_he.h5` and `data/t2_cascade_he.h5` the
 10 GeV and 100 TeV (the track file has the stochastic losses switched on, `--stochastic`, and no noise). Plot $Q$
 against $E$ for both on log axes. For cascades the slope is 1 at every energy. For tracks
 the light is flat at low energy and grows above a critical energy: find it, and relate it to the energy loss of the
-muon, $-\mathrm{d}E/\mathrm{d}x = a + bE$ (at which energy do the stochastic losses equal the ionisation loss?). What
+muon, $-\mathrm{d}E/\mathrm{d}x = a + bE$ (at which energy do the stochastic losses equal the ionization loss?). What
 happens to tracks below about 50 GeV, and why does the 100 TeV end take so much longer to simulate?
 
 **T2.4** The event as a set. Compute the hand-made features of every event with `event_features` (number of hits,
-pulses, modules and strings, $Q$, first time and duration, the charge-weighted centre and its extent, the time-ordered
+pulses, modules and strings, $Q$, first time and duration, the charge-weighted center and its extent, the time-ordered
 axis and its speed) and plot their distributions by event type.
 
 ```python
@@ -336,7 +336,7 @@ of T2.1 and T2.2 in a few lines.
 - Module positions and the truth of an event: `data.geometry(i).positions`, `data.event(i).truth`. The refractive
   index of an event's detector is `data.detector(i).medium.n`.
 - `time_residuals(data)` gives $t - t_\mathrm{dir}$ for every pulse of a data set (`level="hits"` for every hit). By
-  default it measures $t_\mathrm{dir}$ to the surface of the module; `to_surface=False` uses its centre.
+  default it measures $t_\mathrm{dir}$ to the surface of the module; `to_surface=False` uses its center.
 - In T2.2, "photons per module" means hits per module per event, averaged over events; count modules without light as
   zero. With absorption only, $\exp(-\ell/\lambda_a)$ depends on the photon path $\ell$, which for a track is not
   $\rho$.
@@ -403,10 +403,10 @@ print(f"median angular error of the tracks, cleaned pulses: {np.nanmedian(psi[tr
 
 Why does the noise ruin LineFit in water, and why much less in ice?
 
-**T3.5** Energy losses. Compare `data/t3_track.h5` and `data/t3_track_nostochastic.h5` (bursts off; the ionisation
+**T3.5** Energy losses. Compare `data/t3_track.h5` and `data/t3_track_nostochastic.h5` (bursts off; the ionization
 loss stays): the burst signatures in the light along a track (`data.bursts`), $Q$ against the muon energy with and
 without bursts, and the deposited energy (`energy_lost`) as a lower bound of the muon energy. Which tracks stop inside
-the generation box (`data.truth.stopped`), and how does their light differ? Build a $dE/dx$ proxy (charge per metre
+the generation box (`data.truth.stopped`), and how does their light differ? Build a $dE/dx$ proxy (charge per meter
 of track in the instrumented area) and show how well it follows $E$. Then on `data/t3_track_he.h5` (muons from
 100 GeV to 100 TeV, `full` preset): the fraction of the detected light that comes from bursts against $E$, and the
 $dE/dx$ proxy against $E$ on log axes. Over which range of $E$ is the energy of a through-going track measurable at
@@ -431,8 +431,8 @@ efficiency against the slack; for T3.4 the bias and the resolution of both estim
 
 **Goal:** draw single events so that the eye sees what a reconstruction sees.
 
-**T4.1** The standard display: all modules, the hit ones with an area proportional to their charge and a colour for
-their first time (with a colour bar), the true track or cascade on top, the event type, energy and $Q$ in the title.
+**T4.1** The standard display: all modules, the hit ones with an area proportional to their charge and a color for
+their first time (with a color bar), the true track or cascade on top, the event type, energy and $Q$ in the title.
 Draw it yourself first, then compare with `event_display`.
 
 ```python
@@ -450,7 +450,7 @@ fig.savefig("T4.1_event0.png", dpi=150)
 noise-only readout (`data/t4_noise_only.h5`). What distinguishes them by eye?
 
 **T4.3** Photon paths: the paths of the photons of one event in water and in ice (`data/t4_paths_water.h5`,
-`data/t4_paths_ice.h5`), coloured by fate (detected direct, detected scattered, absorbed, escaped).
+`data/t4_paths_ice.h5`), colored by fate (detected direct, detected scattered, absorbed, escaped).
 
 **T4.4** An animation of the Cherenkov front sweeping over the strings (`animate_event` or your own
 `matplotlib.animation.FuncAnimation`).
@@ -462,30 +462,30 @@ nutelsim animate data/t4_paths_water.h5 -i 0 -o T4.4_front.gif
 **T4.5** The same event in other detectors: the files `t4_same_*` hold one track with the same direction, anchor,
 time and energy in the default line (`t4_same_default.h5`), a dense core, an irregular layout, ice and six sampled
 detectors (`t4_same_core.h5`, `t4_same_irregular.h5`, `t4_same_ice.h5`, `t4_same_family.h5`). Show them side
-by side with the same colour scale. Which differences come from the layout and which from the medium?
+by side with the same color scale. Which differences come from the layout and which from the medium?
 
 **Deliverables:** one display per question; for T4.4 a GIF or MP4.
 
 **Hints**
-- Use one colour scale for all panels you compare (`vmin`, `vmax`), and equal axes.
+- Use one color scale for all panels you compare (`vmin`, `vmax`), and equal axes.
 - `data.paths.of_event(event_id)` gives the paths of one event, `data.paths.polyline(k)` the points `(x, z, t, kind)`
   and `data.paths.fate` the fate of every path; `photon_paths` draws them.
 - `gallery(data, indices)` draws several events at once (`panel_options` changes single panels, e.g.
   `{"data": noise_only, "truth": False}`); `draw_geometry` draws a detector alone.
 - `event_display(ax, data, i, mask=causal_cleaning(data.pulses))` draws the removed pulses as crosses and fits and
-  colours the kept ones; `noise=True` marks the noise pulses from the truth.
+  colors the kept ones; `noise=True` marks the noise pulses from the truth.
 - An animation saved with the Pillow writer is a large GIF: keep the number of frames and the dpi modest.
 
-## T5 Bonus: towards reconstruction (2 to 4 hours)
+## T5 Bonus: toward reconstruction (2 to 4 hours)
 
-**Goal:** first steps towards the questions that a learned reconstruction will have to answer.
+**Goal:** first steps toward the questions that a learned reconstruction will have to answer.
 
 **T5.1** Fluctuations. `data/t5_same_event.h5` holds one track simulated 5000 times. Plot the spread of the features
 of T2.4 and of the LineFit direction. Which part of the spread comes from the number of photons and the bursts? Compare
 with `data/t5_same_event_fixed.h5` (fixed photon numbers, no bursts). This spread is a floor that no reconstruction
 can beat.
 
-**T5.2** Degeneracies. (a) Direction flip: `data/t5_flipped.h5` has the same line travelled the other way. Which
+**T5.2** Degeneracies. (a) Direction flip: `data/t5_flipped.h5` has the same line traveled the other way. Which
 features tell the two apart, and how well does LineFit do it? (b) Track or cascade at few pulses: on
 `data/t1_scatter.h5` (no noise) and on `data/t3_full_water.h5` (cleaned as in T3.3), how does the separation of
 tracks and cascades by a simple feature (for example the duration or the extent of the hits) depend on the number of

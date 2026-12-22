@@ -28,7 +28,7 @@ def test_hg_sampler(g):
     grid = np.linspace(-np.pi, np.pi, 200_001)
     pdf = hg_pdf(grid, g)
     cdf = np.concatenate([[0], np.cumsum(0.5 * (pdf[1:] + pdf[:-1]) * np.diff(grid))])
-    assert cdf[-1] == pytest.approx(1.0, rel=1e-6)  # normalisation
+    assert cdf[-1] == pytest.approx(1.0, rel=1e-6)  # normalization
     assert ks_distance(theta[:20_000], lambda v: np.interp(v, grid, cdf)) < KS_LIMIT
 
 

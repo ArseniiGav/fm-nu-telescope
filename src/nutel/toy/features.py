@@ -1,7 +1,7 @@
 """Hand-made event features and the module-grid image, written against plain NumPy arrays.
 
 * :func:`event_features` (data set) / :func:`features_from_arrays` (ragged arrays): one row per event with the
-  numbers of hits, pulses, modules and strings, the total charge, the time span, the charge-weighted centre and its
+  numbers of hits, pulses, modules and strings, the total charge, the time span, the charge-weighted center and its
   extent, and the LineFit direction and speed (the time-ordered axis of the event).
 * :func:`image` (data set) / :func:`image_from_arrays`: per-module quantities on the ``[string, module]`` grid, the
   first input of a convolutional network; ragged strings and several geometries are padded, with an optional mask
@@ -92,7 +92,7 @@ def features_from_arrays(
     dict of str to numpy.ndarray
         The columns of :data:`FEATURE_NAMES`, one value per event. Times and positions are NaN for events without
         pulses; the LineFit columns are NaN for events with fewer than two pulses or no spread in time.
-        ``x_rms`` and ``z_rms`` are the charge-weighted standard deviations of the positions around the centre.
+        ``x_rms`` and ``z_rms`` are the charge-weighted standard deviations of the positions around the center.
     """
     offset = _check_offset(offset)
     n_events = len(offset) - 1

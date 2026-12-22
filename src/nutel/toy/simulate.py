@@ -300,7 +300,7 @@ def simulate(
         dets = [config.detector()]
     else:
         dets = [detectors] if isinstance(detectors, Detector) else list(detectors)
-    ev = _normalise_events(events, len(dets))
+    ev = _normalize_events(events, len(dets))
     extra = {
         "family": None,
         "n_geometries": len(dets),
@@ -316,7 +316,7 @@ def simulate(
 # Event preparation
 
 
-def _normalise_events(events: Mapping[str, ArrayLike], n_detectors: int) -> dict[str, np.ndarray]:
+def _normalize_events(events: Mapping[str, ArrayLike], n_detectors: int) -> dict[str, np.ndarray]:
     """Broadcast and check the event arrays of :func:`simulate`."""
     names = set(events)
     if "angle" in names:
