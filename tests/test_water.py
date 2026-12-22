@@ -54,12 +54,13 @@ def test_every_pulse_is_drawn_at_its_module(data, i):
     np.testing.assert_allclose(drawn[np.lexsort(drawn.T)], expected[np.lexsort(expected.T)])
 
 
-def test_the_color_is_the_time(data):
-    t = data.pulses.of_event(0).t
-    _, colors, _ = dots(show_event(data, 0))  # all levels are the same, so the order is that of the pulses
-    by_time = colors[np.argsort(t)]
-    assert np.all(np.diff(by_time[:, 1]) <= 1e-9)  # from yellow to violet: less and less green
-    assert by_time[0, 1] > by_time[-1, 1]
+def test_the_color_is_the_time_and_the_first_pulse_lies_on_top(data):
+    pulses = data.pulses.of_event(0)
+    drawn, colors, _ = dots(show_event(data, 0))
+    late_to_early = np.argsort(-pulses.t)  # what is drawn last lies on top
+    np.testing.assert_allclose(drawn, np.stack([pulses.x, pulses.z], axis=1)[late_to_early])
+    assert np.all(np.diff(colors[:, 1]) >= -1e-9)  # from violet to yellow: more and more green
+    assert colors[-1, 1] > colors[0, 1]
 
 
 def test_a_bright_pulse_is_larger_and_lighter_than_a_dark_one(data):

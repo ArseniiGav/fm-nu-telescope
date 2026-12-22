@@ -59,7 +59,8 @@ def show_event(
 ) -> Axes:
     """Draw event ``i`` of a data set.
 
-    Without further options the color of a pulse is its time: yellow pulses come first, violet ones last.
+    Without further options the color of a pulse is its time: yellow pulses come first, violet ones last. A module with
+    several pulses shows the first one.
 
     Parameters
     ----------
@@ -161,8 +162,11 @@ def _draw_water(ax: Axes, modules: Any, low: np.ndarray, high: np.ndarray) -> No
 
 
 def _draw_pulses(ax: Axes, pulses: Any, color: np.ndarray, level: np.ndarray) -> None:
-    """Every pulse as a dot with a glow around it, the bright ones on top; ``level`` goes from 0 (dark) to 1."""
-    order = np.argsort(level)
+    """Every pulse as a dot with a glow around it; ``level`` goes from 0 (dark) to 1.
+
+    Bright pulses lie on top, and of equally bright ones the first: it would hide below a later pulse of its module.
+    """
+    order = np.lexsort((-pulses.t, level))
     level = level[order]
     size = 24 + 20 * np.sqrt(pulses.charge[order].astype(np.float64))
     white = 0.7 * np.clip(2 * level - 1, 0, 1)[:, None]  # the brightest pulses turn white
