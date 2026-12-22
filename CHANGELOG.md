@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/networks.md`: how a network reads light, with six animations.
 - `notebooks/01_networks.ipynb`: the code for the tasks of stage B.
 - `tasks/stage_b/`: the tasks of stage B, B1 to B6 and two bonus tasks.
+- `examples/make_telescope_data.py`: tracks in 32 telescopes and in one large, sparse telescope.
 
 ### Changed
 
