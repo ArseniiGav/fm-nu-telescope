@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`save_model`, `load_model`, `pretrained`).
 - `nutel.toy.median_error`: the median angular error of many events.
 - `nutel.toy.light_pulses`: the number of pulses with light of every event.
+- `examples/make_network_data.py`: training and test tracks for the network.
 
 ### Changed
 
