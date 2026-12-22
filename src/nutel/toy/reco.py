@@ -747,15 +747,29 @@ def causal_cleaning(
         raise ValueError(f"min_neighbors must be >= 1, got {min_neighbors}")
     offset = _check_offset(hits.offset)
     x, z, t = (np.asarray(v, dtype=np.float64) for v in (hits.x, hits.z, hits.t))
-    keep = np.zeros(offset[-1], dtype=bool)
-    counts = np.diff(offset)
-    for i in np.flatnonzero(counts > min_neighbors):
-        a, b = offset[i], offset[i + 1]
-        dist = np.hypot(x[a:b, None] - x[None, a:b], z[a:b, None] - z[None, a:b])
-        dt = np.abs(t[a:b, None] - t[None, a:b])
-        connected = (dt <= n * dist / c + slack) & (dist <= max_distance)
-        np.fill_diagonal(connected, False)
-        keep[a:b] = connected.sum(axis=1) >= min_neighbors
+    event = event_index(offset)
+    order = np.lexsort((t, event))  # by event, then by time
+    x, z, t, event = x[order], z[order], t[order], event[order]
+    end = offset[1:][event]  # one past the last hit of the event
+    longest_dt = n * max_distance / c + slack  # allowed for two hits at the largest distance
+    neighbors = np.zeros(len(t), dtype=np.int64)
+    # Compare every hit with the next one, then with the one after it, and so on. A hit drops out at the end of its
+    # event, or when the time difference exceeds what any distance allows: later hits are only further away in time.
+    hit = np.arange(len(t))
+    step = 0
+    while len(hit):
+        step += 1
+        hit = hit[hit + step < end[hit]]
+        hit = hit[t[hit + step] - t[hit] <= longest_dt]
+        undecided = neighbors < min_neighbors
+        first = hit[undecided[hit] | undecided[hit + step]]  # the other pairs cannot change the result
+        second = first + step
+        dist = np.hypot(x[first] - x[second], z[first] - z[second])
+        connected = (t[second] - t[first] <= n * dist / c + slack) & (dist <= max_distance)
+        neighbors[first[connected]] += 1
+        neighbors[second[connected]] += 1
+    keep = np.zeros(len(t), dtype=bool)
+    keep[order] = neighbors >= min_neighbors
     return keep
 
 

@@ -245,6 +245,41 @@ def test_causal_cleaning_removes_isolated_noise():
         causal_cleaning(hits, slack=-1.0)
 
 
+def cleaning_event_by_event(hits, slack=20.0, *, n=1.0, max_distance=75.0, min_neighbors=2):
+    """Causal cleaning with all pairs of hits of one event after the other: slow, but close to its definition."""
+    keep = np.zeros(hits.offset[-1], dtype=bool)
+    for a, b in pairwise(hits.offset):
+        x, z, t = (np.asarray(v[a:b], dtype=np.float64) for v in (hits.x, hits.z, hits.t))
+        dist = np.hypot(x[:, None] - x, z[:, None] - z)
+        connected = (np.abs(t[:, None] - t) <= n * dist / C_VACUUM + slack) & (dist <= max_distance)
+        np.fill_diagonal(connected, False)
+        keep[a:b] = connected.sum(axis=1) >= min_neighbors
+    return keep
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {},
+        {"slack": 0.0},
+        {"slack": 50.0, "n": 1.35},
+        {"max_distance": 130.0, "min_neighbors": 5},
+        {"max_distance": math.inf, "min_neighbors": 1},
+    ],
+)
+def test_causal_cleaning_agrees_with_all_pairs_of_hits(full_small, multi_small, options):
+    for data in (full_small, multi_small):
+        for hits in (data.pulses, data.hits):
+            np.testing.assert_array_equal(causal_cleaning(hits, **options), cleaning_event_by_event(hits, **options))
+
+
+def test_causal_cleaning_does_not_need_sorted_hits(full_small):
+    p = full_small.pulses
+    order = np.lexsort((np.random.default_rng(0).random(len(p)), p.event_index()))
+    shuffled = SimpleNamespace(offset=p.offset, x=p.x[order], z=p.z[order], t=p.t[order])
+    np.testing.assert_array_equal(causal_cleaning(shuffled), causal_cleaning(p)[order])
+
+
 def test_time_residuals_of_a_data_set():
     from nutel.toy.reco import time_residuals
     from synthetic import synthetic_data, two_detectors
