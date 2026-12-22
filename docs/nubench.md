@@ -98,6 +98,11 @@ azimuthal angles describe the direction of travel of the incident neutrino", and
 0 "corresponds to up-going neutrinos". The paper does not state the injected energy spectra or the inelasticity
 distribution.
 
+In the files the azimuth points the other way: to where the neutrino comes from. The light of the events with a muon moves
+against it, in Triangle and in Flower L. So the direction of travel is
+$(-\sin\theta \cos\phi, -\sin\theta \sin\phi, \cos\theta)$ with the zenith $\theta$ and the azimuth $\phi$.
+Errors do not depend on this, but pictures do.
+
 ## Tasks, metrics and models
 
 | task                          | metric reported in the paper                                                                        |
@@ -147,6 +152,8 @@ Hexagon Ice LE and Triangle are the small ones to start with. Triangle unpacks i
 20.3 GB), `pulses_no_noise/` (121 files, 6.3 GB), `mc_truth/` (2.4 GB) and `selections/`.
 
 ### One chunk without the full archive
+
+`examples/make_nubench_data.py` does this for the tasks of stage D, with a training and a test chunk of Flower L.
 
 The Parquet archives are uncompressed tar files, and the server answers HTTP range requests, so a single file of an
 archive can be fetched alone. Test chunk 900 of Triangle (25 000 events of the test partition, the noise-free

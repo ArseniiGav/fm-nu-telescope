@@ -117,12 +117,12 @@ parameters), the corresponding field or quantity of NuBench, its units and conve
 [docs/nubench.md](../../docs/nubench.md) and the paper ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)); no download
 is needed. Which toy quantities have no NuBench counterpart (and the other way round)? Where do the conventions differ
 (the pulse time, the charge, the noise, the angles)? The toy's zenith and azimuth say where the particle comes from;
-NuBench's describe its direction of travel. Write down how the angles convert.
+the paper says that NuBench's describe its direction of travel. Write down how the angles convert.
 *Optional (about 30 minutes more):* check the conversion on real NuBench events. One test chunk of Triangle (25 000
 events, 55 MB; the download recipe and `pip install pyarrow` are in
 [docs/nubench.md](../../docs/nubench.md#one-chunk-without-the-full-archive)) is enough: for a few hundred high-energy CC
 events with many pulses, does the time-ordered axis of the pulses (a LineFit in three dimensions) point along the
-direction built from `initial_state_zenith` and `initial_state_azimuth`, or against it?
+direction built from `initial_state_zenith` and `initial_state_azimuth`, or against it? Look at x, y and z one by one.
 
 **Deliverables:** the summary line of the tests and one event display (T0.1, T0.2); a plot of the simulation time
 against $N$ per preset and medium (T0.3); the dictionary as a table (T0.4) and, if you did it, the fraction of
