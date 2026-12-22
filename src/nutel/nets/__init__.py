@@ -1,4 +1,4 @@
-"""Neural networks that find the direction of a muon from its light in the toy telescope.
+"""Neural networks that find a direction from the light in a telescope.
 
 Train a network, then see how well it does on events that it has never seen::
 
@@ -16,14 +16,14 @@ Train a network, then see how well it does on events that it has never seen::
 * data: :func:`pulse_set` (the pulses of a data set, ready for a network), :func:`pad` (events of different length in
   one table), :class:`PulseSet`;
 * the network: :class:`Transformer`, :func:`pulse_attention` (where a transformer looks);
-* training: :func:`fit`, :func:`predict_angle`, :class:`History`;
+* training: :func:`fit`, :func:`predict_angle`, :func:`predict_direction`, :class:`History`;
 * files: :func:`save_model`, :func:`load_model`, :func:`pretrained` (ready networks).
 """
 
 from .data import PulseSet, pad, pulse_set
 from .files import load_model, pretrained, save_model
 from .models import Transformer, pulse_attention
-from .train import History, fit, predict_angle
+from .train import History, fit, predict_angle, predict_direction
 
 __all__ = [
     "History",
@@ -33,6 +33,7 @@ __all__ = [
     "load_model",
     "pad",
     "predict_angle",
+    "predict_direction",
     "pretrained",
     "pulse_attention",
     "pulse_set",

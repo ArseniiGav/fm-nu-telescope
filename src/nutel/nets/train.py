@@ -1,7 +1,8 @@
 """Train a network and ask it for directions.
 
 * :func:`fit`: show the network events with known directions, so that it learns;
-* :func:`predict_angle`: the direction that the network finds for every event;
+* :func:`predict_direction`: the direction that the network finds for every event, as an arrow;
+* :func:`predict_angle`: the same as an angle, for the flat telescopes of the toy;
 * :class:`History`: how the training went.
 
 The computer's graphics card (GPU) is used if there is one. The network is back where it was afterwards, and all
@@ -24,7 +25,7 @@ from nutel.toy import resolve_device
 
 from .data import PulseSet
 
-__all__ = ["History", "fit", "predict_angle"]
+__all__ = ["History", "fit", "predict_angle", "predict_direction"]
 
 #: Part of the training during which the learning rate rises from zero.
 WARM_UP = 0.05
@@ -66,9 +67,9 @@ def fit(
     """Train a network on events with known directions. The network itself changes.
 
     The network sees a batch of events and answers. The loss measures how wrong it is: the squared distance between
-    its answer and the point (cos, sin) of the true direction, averaged over the events. Then all weights move a small
-    step in the direction that makes the loss smaller, and the next batch follows. One round through all events is an
-    epoch, and a line is printed after each.
+    its answer and the tip of an arrow of length 1 in the true direction, averaged over the events. Then all weights
+    move a small step in the direction that makes the loss smaller, and the next batch follows. One round through all
+    events is an epoch, and a line is printed after each.
 
     A new network starts from random weights. A network that has learned already, for example from
     :func:`~nutel.nets.pretrained`, continues from what it knows: the call is the same.
@@ -123,7 +124,7 @@ def fit(
             for index in _batches(pulses.length.cpu(), batch_size, generator):
                 optimizer.param_groups[0]["lr"] = lr * _rate((step + 0.5) / n_steps)
                 x, mask = pulses.batch(index)
-                loss = _loss(network(x, mask), pulses[index].angle)
+                loss = _loss(network(x, mask), pulses[index].direction)
                 optimizer.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(network.parameters(), 1.0)  # an odd batch cannot throw the network far away
@@ -142,20 +143,30 @@ def fit(
 def predict_angle(network: nn.Module, pulses: PulseSet) -> np.ndarray:
     """Direction angle [rad] that the network finds for every event, between -pi and pi.
 
-    The network answers with a point near the circle. The angle is the direction of this point.
+    The network answers with a point near the circle. The angle is the direction of this point. In space one angle is
+    not enough: use :func:`predict_direction` there.
     """
+    if pulses.dimensions != 2:
+        raise ValueError("one angle is not enough for a direction in space: use predict_direction")
     with _on_gpu_if_there_is_one(network) as device:
         answers = _answers(network, pulses.to(device)).cpu().numpy().astype(np.float64)
     return np.arctan2(answers[:, 1], answers[:, 0])
+
+
+def predict_direction(network: nn.Module, pulses: PulseSet) -> np.ndarray:
+    """Direction that the network finds for every event: an arrow of length 1, ``[n_events, dimensions]``."""
+    with _on_gpu_if_there_is_one(network) as device:
+        answers = _answers(network, pulses.to(device)).cpu().numpy().astype(np.float64)
+    return answers / np.linalg.norm(answers, axis=1, keepdims=True)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Helpers
 
 
-def _loss(answer: torch.Tensor, angle: torch.Tensor) -> torch.Tensor:
-    """Mean squared distance between the answers ``[n, 2]`` and the points (cos, sin) of the true angles."""
-    return ((answer - torch.stack([angle.cos(), angle.sin()], dim=1)) ** 2).sum(1).mean()
+def _loss(answer: torch.Tensor, direction: torch.Tensor) -> torch.Tensor:
+    """Mean squared distance between the answers and the arrows of length 1 in the true directions."""
+    return ((answer - direction) ** 2).sum(1).mean()
 
 
 def _rate(done: float) -> float:
@@ -174,9 +185,9 @@ def _batches(length: torch.Tensor, batch_size: int, generator: torch.Generator) 
 
 @torch.no_grad()
 def _answers(network: nn.Module, pulses: PulseSet) -> torch.Tensor:
-    """Answers ``[n, 2]`` for all events, in their order."""
+    """Answers ``[n, dimensions]`` for all events, in their order."""
     network.eval()
-    answers = torch.empty(len(pulses), 2, device=pulses.tokens.device)
+    answers = torch.empty(len(pulses), pulses.dimensions, device=pulses.tokens.device)
     for index in pulses.length.cpu().argsort(stable=True).split(_ANSWER_BATCH):
         answers[index] = network(*pulses.batch(index))
     return answers

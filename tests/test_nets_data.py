@@ -28,7 +28,9 @@ def test_tokens_have_the_documented_units(full_small):
     # The units of the table in nutel.nets.data, with the speed of light 0.299792458 m/ns written out.
     expected = np.stack([own.x / 100, own.z / 100, 0.299792458 * (own.t - 1500) / 100, np.log(1 + own.charge)], axis=1)
     np.testing.assert_allclose(x[0], expected, atol=1e-5)
-    np.testing.assert_array_equal(pulses.angle, full_small.truth.angle)
+    angle = full_small.truth.angle
+    np.testing.assert_allclose(pulses.direction, np.stack([np.cos(angle), np.sin(angle)], axis=1), atol=1e-6)
+    assert pulses.dimensions == 2
 
 
 def test_events_are_selected_like_the_rows_of_an_array(full_small):
@@ -38,7 +40,7 @@ def test_events_are_selected_like_the_rows_of_an_array(full_small):
     for events, numbers in ((slice(3, 6), [3, 4, 5]), (index, index), (several, [2, 5, 9])):
         part = pulses[events]
         assert len(part) == 3
-        np.testing.assert_array_equal(part.angle, full_small.truth.angle[numbers])
+        np.testing.assert_array_equal(part.direction, pulses.direction[numbers])
         x, mask = part.batch()
         for k, i in enumerate(numbers):
             np.testing.assert_array_equal(x[k][mask[k]], pulses.batch([i])[0][0])

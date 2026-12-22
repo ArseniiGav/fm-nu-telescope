@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/many_telescopes.md`: one network for many telescopes, with four animations.
 - `notebooks/02_many_telescopes.ipynb`: the code for the tasks of stage C.
 - `tasks/stageC_telescopes/`: the tasks of stage C, C1 to C3 and the bonus CB, with fixed question IDs.
+- Networks for telescopes in space: `Transformer(dimensions=3)` and `predict_direction`. Flat networks give the same
+  results as before.
 
 ## [0.2.0] - 2026-12-22
 

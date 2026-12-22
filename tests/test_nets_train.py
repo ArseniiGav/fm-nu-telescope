@@ -45,7 +45,8 @@ def test_the_transformer_beats_linefit_on_cleaned_pulses():
 
 
 def test_a_loaded_network_continues_from_what_it_knows(tmp_path):
-    data = pulse_set(tracks(700, seed=25, name="straight"))
+    simulated = tracks(700, seed=25, name="straight")
+    data, truth = pulse_set(simulated), simulated.truth.angle[440:]
     many, few, test = data[:400], data[400:440], data[440:]
     torch.manual_seed(0)
     first = Transformer(width=32, layers=1)
@@ -54,7 +55,7 @@ def test_a_loaded_network_continues_from_what_it_knows(tmp_path):
     error = {}
     for name, network in {"loaded": load_model(path), "new": Transformer(width=32, layers=1)}.items():
         fit(network, few, epochs=5)
-        error[name] = median_error(predict_angle(network, test), test.angle)
+        error[name] = median_error(predict_angle(network, test), truth)
     assert error["loaded"] < 0.5 * error["new"]
 
 

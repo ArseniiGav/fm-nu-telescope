@@ -4,25 +4,28 @@ An event is a list of pulses, and every event has a different number of them. A 
 :func:`pad` writes the events below each other, fills the short ones with zeros and returns a mask that marks the real
 pulses. :class:`PulseSet` holds the pulses of a whole data set and makes such a table for any choice of events.
 
-Each pulse becomes a token of four numbers in units that make them of order one:
+Each pulse becomes a token, a row of numbers in units that make them of order one: four for the flat telescopes of the
+toy, five for a telescope in space.
 
-====  ===============================  ==============================================================
-0     ``x / 100 m``                    position of the module
-1     ``z / 100 m``                    height of the module
-2     ``c (t - 1500 ns) / 100 m``      pulse time as a light path: 1 unit is 333.6 ns (:data:`TIME_UNIT`)
-3     ``log(1 + charge)``              charge in photoelectrons
-====  ===============================  ==============================================================
+===============================  ==============================================================
+``x / 100 m``                    position of the module
+``y / 100 m``                    second horizontal position, only in space
+``z / 100 m``                    height of the module
+``c (t - 1500 ns) / 100 m``      pulse time as a light path: 1 unit is 333.6 ns (:data:`TIME_UNIT`)
+``log(1 + charge)``              charge in photoelectrons
+===============================  ==============================================================
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from typing import Any, Protocol
 
 import numpy as np
 import torch
 from numpy.typing import ArrayLike
 
-from nutel.toy import C_VACUUM, SimData
+from nutel.toy import C_VACUUM, Truth
 
 __all__ = ["LENGTH_UNIT", "TIME_ORIGIN", "TIME_UNIT", "PulseSet", "pad", "pulse_set"]
 
@@ -34,6 +37,18 @@ TIME_ORIGIN = 1500.0
 
 #: Unit of time of the tokens [ns]: light in vacuum needs it for one unit of length.
 TIME_UNIT = LENGTH_UNIT / C_VACUUM
+
+
+class PulseData(Protocol):
+    """A data set of events: :class:`nutel.toy.SimData` in the plane, :class:`nutel.nubench.Events` in space."""
+
+    @property
+    def truth(self) -> Any: ...
+
+    @property
+    def pulses(self) -> Any: ...
+
+    def select(self, events: Any, /) -> Any: ...
 
 
 def pad(
@@ -99,19 +114,19 @@ class PulseSet:
     Attributes
     ----------
     tokens
-        All pulses, shape ``[n_pulses, 4]``. Selections share them.
+        All pulses, shape ``[n_pulses, dimensions + 2]``. Selections share them.
     first
         Row of the first pulse of every event.
     length
         Number of pulses of every event.
-    angle
-        True direction angle of every event [rad].
+    direction
+        True direction of every event, an arrow of length 1: ``[n_events, dimensions]``.
     """
 
     tokens: torch.Tensor
     first: torch.Tensor
     length: torch.Tensor
-    angle: torch.Tensor
+    direction: torch.Tensor
 
     def __len__(self) -> int:
         return len(self.first)
@@ -120,46 +135,60 @@ class PulseSet:
         if isinstance(events, (int, np.integer)):
             raise TypeError(f"select events with a slice or an array, e.g. pulses[{events}:{events + 1}]")
         index = events if isinstance(events, slice) else torch.as_tensor(events, device=self.first.device)
-        return replace(self, first=self.first[index], length=self.length[index], angle=self.angle[index])
+        return replace(self, first=self.first[index], length=self.length[index], direction=self.direction[index])
 
     def __repr__(self) -> str:
         return f"PulseSet({len(self)} events, {int(self.length.sum())} pulses, on {self.tokens.device})"
 
+    @property
+    def dimensions(self) -> int:
+        """2 for a flat telescope, 3 for one in space."""
+        return self.direction.shape[1]
+
     def batch(self, index: slice | ArrayLike | torch.Tensor = slice(None)) -> tuple[torch.Tensor, torch.Tensor]:
-        """Table ``[n, longest event, 4]`` and mask ``[n, longest event]`` of the chosen events (see :func:`pad`)."""
+        """Table and mask of the chosen events (see :func:`pad`).
+
+        Their shapes are ``[n, longest event, dimensions + 2]`` and ``[n, longest event]``.
+        """
         chosen = self[index]
         return _table(chosen.tokens, chosen.first, chosen.length)
 
     def to(self, device: str | torch.device) -> PulseSet:
         """Return the same pulses on another device."""
-        return PulseSet(*(getattr(self, name).to(device) for name in ("tokens", "first", "length", "angle")))
+        return PulseSet(*(getattr(self, name).to(device) for name in ("tokens", "first", "length", "direction")))
 
 
-def pulse_set(data: SimData, max_pulses: int = 256) -> PulseSet:
+def pulse_set(data: PulseData, max_pulses: int = 256) -> PulseSet:
     """Turn the pulses of a data set into tokens.
 
     Parameters
     ----------
     data
-        A data set, e.g. from :func:`nutel.toy.load`.
+        A data set, e.g. from :func:`nutel.toy.load` or :func:`nutel.nubench.load`.
     max_pulses
         Of a longer event only the earliest pulses are kept. When every pulse looks at every other, an event with
         twice as many pulses costs four times as much time, so a few huge events would slow everything down.
     """
     p = data.pulses
-    tokens = np.stack(
+    tokens = np.column_stack(
         [
-            p.x / LENGTH_UNIT,
-            p.z / LENGTH_UNIT,
+            p.position / LENGTH_UNIT,
             (p.t.astype(np.float64) - TIME_ORIGIN) / TIME_UNIT,
             np.log1p(p.charge.astype(np.float64)),
-        ],
-        axis=1,
+        ]
     )
     offset = torch.as_tensor(p.offset)
     return PulseSet(
         tokens=torch.as_tensor(tokens, dtype=torch.float32),
         first=offset[:-1],
         length=(offset[1:] - offset[:-1]).clamp(max=max_pulses),
-        angle=torch.as_tensor(data.truth.angle, dtype=torch.float32),
+        direction=_directions(data.truth),
     )
+
+
+def _directions(truth: Any) -> torch.Tensor:
+    """Arrows of length 1 in the true directions; the toy knows them as angles."""
+    if not isinstance(truth, Truth):
+        return torch.as_tensor(truth.direction, dtype=torch.float32)
+    angle = torch.as_tensor(truth.angle, dtype=torch.float32)
+    return torch.stack([angle.cos(), angle.sin()], dim=1)

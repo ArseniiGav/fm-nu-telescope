@@ -289,6 +289,11 @@ class Pulses(_Ragged):
 
     DTYPES: ClassVar[dict[str, Any]] = {}
 
+    @property
+    def position(self) -> np.ndarray:
+        """Positions (x, z) of the modules [m], ``[n_pulses, 2]``."""
+        return np.stack([self.x, self.z], axis=1)
+
 
 @dataclass(frozen=True)
 class Bursts(_Ragged):

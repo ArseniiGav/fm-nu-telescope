@@ -5,6 +5,9 @@ It takes a table ``x`` ``[events, pulses, 4]`` with its ``mask`` ``[events, puls
 (cos, sin) of the direction on a circle. Why not with the angle itself? Because +179 and -179 degrees are almost the
 same direction but very different numbers, while their points on the circle are close to each other.
 
+For a telescope in space, ``Transformer(dimensions=3)`` takes one number more per pulse and answers with three: the tip
+of an arrow in space. Everything else is the same.
+
 The answer depends neither on the order of the pulses nor on the zeros that fill up the table.
 
 * :class:`Transformer`: lets every pulse look at all others (attention) before it sums up;
@@ -21,9 +24,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from nutel.toy import SimData
-
-from .data import pulse_set
+from .data import PulseData, pulse_set
 
 __all__ = ["Transformer", "attention_weights", "mean_pool", "mlp", "pulse_attention"]
 
@@ -102,18 +103,18 @@ class Transformer(nn.Module):
     that it can look for different things at once. The mean of the descriptions gives the direction.
     """
 
-    def __init__(self, width: int = 64, layers: int = 3, heads: int = 4) -> None:
+    def __init__(self, width: int = 64, layers: int = 3, heads: int = 4, dimensions: int = 2) -> None:
         super().__init__()
         if width % heads:
             raise ValueError(f"width must be a multiple of heads, got {width} and {heads}")
-        self.arguments = {"width": width, "layers": layers, "heads": heads}
-        self.embed = mlp(4, width, width)
+        self.arguments = {"width": width, "layers": layers, "heads": heads, "dimensions": dimensions}
+        self.embed = mlp(dimensions + 2, width, width)  # position, time and charge of a pulse
         self.blocks = nn.ModuleList(_Block(width, heads) for _ in range(layers))
         self.norm = nn.LayerNorm(width)
-        self.head = mlp(width, width, 2)
+        self.head = mlp(width, width, dimensions)
 
     def forward(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
-        """Direction (cos, sin) of every event, shape ``[events, 2]``."""
+        """Direction of every event, shape ``[events, dimensions]``: (cos, sin) in the plane."""
         h, visible = self.embed(x), _visible(mask)
         for block in self.blocks:
             h = block(h, visible)
@@ -145,7 +146,7 @@ def _visible(mask: torch.Tensor) -> torch.Tensor:
     return (mask | ~mask.any(1, keepdim=True))[:, None, None, :]
 
 
-def pulse_attention(network: Transformer, data: SimData, i: int) -> np.ndarray:
+def pulse_attention(network: Transformer, data: PulseData, i: int) -> np.ndarray:
     """How much the network looks at every pulse of event ``i``, compared with an equal share for all.
 
     A pulse with 1 gets as much attention as the average pulse, a pulse with 2 twice as much, a pulse with 0 none. It
