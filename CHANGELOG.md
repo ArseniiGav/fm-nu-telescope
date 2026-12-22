@@ -22,10 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `examples/train_ready_networks.py`.
 - `docs/networks.md`: how a network reads light, with six animations.
 - `notebooks/01_networks.ipynb`: the code for the tasks of stage B.
-- `tasks/stage_b/`: the tasks of stage B, B1 to B6 and two bonus tasks.
+- `tasks/stageB_networks/`: the tasks of stage B, B1 to B6 and two bonus tasks.
 
 ### Changed
 
+- The task folders carry the topic of their stage: `tasks/stage_a/` is now `tasks/stageA_toy/`.
 - The pictures of the README and of `docs/physics.md` in a new look: dark water with glowing pulses. They show the same
   events as before.
 - `causal_cleaning` works on all events at once, with the same result.

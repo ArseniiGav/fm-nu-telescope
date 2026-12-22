@@ -1,7 +1,7 @@
 # How a network reads light
 
 This page explains stage B with pictures: how a neural network finds the direction of a muon from the light in the
-telescope. The tasks are in [tasks/stage_b/](../tasks/stage_b/README.md), the code is part of the package `nutel.nets`.
+telescope. The tasks are in [tasks/stageB_networks/](../tasks/stageB_networks/README.md), the code is part of the package `nutel.nets`.
 Every picture shows real events of the toy and the real numbers inside a trained network.
 
 ## An event is a list of pulses

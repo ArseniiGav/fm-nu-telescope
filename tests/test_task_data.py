@@ -10,7 +10,7 @@ from nutel.toy.io import load
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "examples" / "make_task_data.py"
-TASK_SHEET = ROOT / "tasks" / "stage_a" / "README.md"
+TASK_SHEET = ROOT / "tasks" / "stageA_toy" / "README.md"
 
 pytestmark = pytest.mark.skipif(not (SCRIPT.exists() and TASK_SHEET.exists()), reason="needs the repository checkout")
 
