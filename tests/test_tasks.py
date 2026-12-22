@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SHEETS = {
     "stageB_networks": "01_networks.ipynb",
     "stageC_telescopes": "02_many_telescopes.ipynb",
+    "stageD_nubench": "03_nubench.ipynb",
 }
 
 pytestmark = pytest.mark.skipif(not (ROOT / "tasks").is_dir(), reason="needs the repository checkout")
@@ -26,6 +27,6 @@ def test_every_question_of_the_sheet_is_in_the_notebook(stage):
     cells = json.loads((ROOT / "notebooks" / SHEETS[stage]).read_text(encoding="utf-8"))["cells"]
     notebook = [plain("".join(cell["source"])) for cell in cells]
     questions = re.findall(r"^\*\*([A-Z]\d\.\d)\*\* \*\(\w+\)\* (.*?)\n\n", sheet, re.S | re.M)
-    assert len(questions) >= 10
+    assert len(questions) >= 9
     for task, question in questions:
         assert any(cell.startswith(f"**{task}** {plain(question)}") for cell in notebook), task

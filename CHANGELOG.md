@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/nubench.md`: in the files of NuBench the azimuth points to where the neutrino comes from.
 - `docs/benchmark.md`: from a flat telescope to the benchmark, with four animations.
 - `notebooks/03_nubench.ipynb`: the code for the tasks of stage D.
+- `tasks/stageD_nubench/`: the tasks of stage D, D1 to D3 and the bonus DB, with fixed question IDs.
 
 ## [0.2.0] - 2026-12-22
 
