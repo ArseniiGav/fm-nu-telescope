@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+Stage B: a network learns to read light.
+
 ### Added
 
 - `nutel.nets`: a neural network that finds the direction of an event. Pulses as padded tables (`pulse_set`, `pad`), the
@@ -56,5 +60,6 @@ Stage A: the toy "Light in the Deep".
 - Documentation, student tasks T0-T5 in [tasks/stage_a/](tasks/stage_a/README.md) (index of the stages:
   [tasks/README.md](tasks/README.md)) and tests.
 
-[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ArseniiGav/fm-nu-telescope/releases/tag/v0.1.0

@@ -31,8 +31,8 @@ its documentation and the tasks for the students.
 | stage | content | status |
 |-------|---------|--------|
 | A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks ([tasks](tasks/stageA_toy/README.md)) | released (0.1.0) |
-| B     | **A network learns to read light**: a transformer finds the direction of a muon and learns by itself to ignore the noise ([tasks](tasks/stageB_networks/README.md)) | next |
-| C     | **One network for many telescopes**: a foundation model on the toy, trained on many detectors, learns a new one from few events | later |
+| B     | **A network learns to read light**: a transformer finds the direction of a muon and learns by itself to ignore the noise ([tasks](tasks/stageB_networks/README.md)) | released (0.2.0) |
+| C     | **One network for many telescopes**: a foundation model on the toy, trained on many detectors, learns a new one from few events | next |
 | D     | **NuBench**, the open benchmark for event reconstruction in neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)) | later |
 
 The index of the tasks, with the documentation and the guided notebook of every stage, is

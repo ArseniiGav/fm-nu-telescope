@@ -3,7 +3,7 @@
 "Light in the Deep" is a two-dimensional neutrino telescope simulated from first principles. A muon track, a cascade
 or both cross a vertical slice of water or ice instrumented with strings of optical modules; every Cherenkov photon is
 tracked through the medium until it is detected, absorbed or lost, and the modules record hits and pulses. This page
-defines the model as implemented in `nutel.toy` (version 0.1.0), with the derivations that the tasks use. The
+defines the model as implemented in `nutel.toy` (since version 0.1.0), with the derivations that the tasks use. The
 defaults are those of the `full` preset in water. The data files are described in [data_format.md](data_format.md),
 and the literature values behind the defaults, with their sources, in [references.md](references.md).
 

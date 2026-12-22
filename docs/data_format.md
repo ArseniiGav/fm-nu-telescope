@@ -1,8 +1,8 @@
 # Data format
 
 Every run of `nutelsim generate` (or `save()` in Python) writes one HDF5 file. This page describes format version 1,
-written by `nutel` 0.1.0. Below, `N` is the number of events and `K` the number of detectors in the file (1 unless a
-detector family was sampled). The physics behind the stored quantities is in [physics.md](physics.md).
+written by `nutel` 0.1.0 and later. Below, `N` is the number of events and `K` the number of detectors in the file (1
+unless a detector family was sampled). The physics behind the stored quantities is in [physics.md](physics.md).
 
 ```text
 file.h5
