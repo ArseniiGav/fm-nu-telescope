@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Two ready networks, `pretrained("one-telescope")` and `pretrained("64-telescopes")`, and the script that trained them,
   `examples/train_ready_networks.py`.
 - `docs/networks.md`: how a network reads light, with six animations.
+- `notebooks/01_networks.ipynb`: the code for the tasks of stage B.
 
 ### Changed
 

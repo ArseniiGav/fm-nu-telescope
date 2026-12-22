@@ -46,3 +46,6 @@ slurm-*.out
 *~
 .DS_Store
 Thumbs.db
+
+# Copies of the notebooks in which students work
+/notebooks/my_*.ipynb
