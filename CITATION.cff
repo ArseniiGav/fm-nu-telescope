@@ -6,13 +6,14 @@ abstract: >-
   A two-dimensional neutrino telescope simulated from first principles ("Light in the Deep"): tracks, starting
   events, cascades and atmospheric muons emit Cherenkov light that is transported with switchable absorption and
   scattering to strings of optical modules and read out as hits and pulses; sampled detector families for
-  multi-detector data sets, a documented HDF5 data format, analysis helpers and student tasks.
+  multi-detector data sets, a documented HDF5 data format, analysis helpers and student tasks. In the second part a
+  transformer learns the direction of a muon from the list of pulses.
 authors:
   - family-names: Gavrikov
     given-names: Arsenii
     affiliation: "Tsung-Dao Lee Institute, Shanghai Jiao Tong University"
-version: 0.1.0
-date-released: 2026-10-29
+version: 0.2.0
+date-released: 2026-12-22
 license: MIT
 repository-code: "https://github.com/ArseniiGav/fm-nu-telescope"
 url: "https://github.com/ArseniiGav/fm-nu-telescope"

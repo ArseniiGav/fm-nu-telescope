@@ -1,8 +1,8 @@
 # How a network reads light
 
 This page explains stage B with pictures: how a neural network finds the direction of a muon from the light in the
-telescope. The tasks are in [tasks/stage_b/](../tasks/stage_b/README.md), the code is part of the package `nutel.nets`.
-Every picture shows real events of the toy and the real numbers inside a trained network.
+telescope. The tasks are in [tasks/stageB_networks/](../tasks/stageB_networks/README.md), the code is part of the
+package `nutel.nets`. Every picture shows real events of the toy and the real numbers inside a trained network.
 
 ## An event is a list of pulses
 
@@ -10,8 +10,9 @@ Every picture shows real events of the toy and the real numbers inside a trained
 
 **From the water to a table.** Neutrinos are invisible, but some of them make a **muon**, a fast particle that emits
 **Cherenkov light** in water. The two blue lines are the front of this light, which moves along with the muon. **Optical
-modules** are light sensors that hang on long **strings**; all of them together are a **neutrino telescope**. When a module sees light, it records a **pulse**: its position (x and z), the time, and the **charge**, a
-number for the amount of light. One muon with all its pulses is an **event**.
+modules** are light sensors that hang on long **strings**; all of them together are a **neutrino telescope**. When a
+module sees light, it records a **pulse**: its position (x and z), the time, and the **charge**, a number for the amount
+of light. One muon with all its pulses is an **event**.
 
 Not every pulse comes from the muon. Sea water glows a little by itself, so modules also record pulses at random times.
 This is **noise**. The list does not say which pulses are noise.
@@ -32,8 +33,8 @@ There the input is a list of words, here it is a list of pulses.
    **attention**.
 3. The average of all vectors describes the event, and two more layers turn it into a direction.
 
-It does not matter in which order the pulses stand in the list. Inside the network there are 159 000 **weights**: numbers
-that are random at first and get their values in the training.
+It does not matter in which order the pulses stand in the list. Inside the network there are 159 000 **weights**:
+numbers that are random at first and get their values in the training.
 
 ## Attention
 
@@ -56,11 +57,12 @@ really is.
 
 ## What the network has learned
 
-<p align="center"><img src="img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track"></p>
+<p align="center"><img src="img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise"></p>
 
 **The noise goes dark.** Red is noise. We know that from the simulation, but the network does not: it only gets the list
-of pulses, and it learns only directions. The brighter a pulse, the more the network looks at it. During the training the
-red lights go out. Noise leads the network astray, so it learns to ignore it, and nobody has to tell it what noise is.
+of pulses, and it learns only directions. The brighter a pulse, the more the network looks at it. During the training
+the red lights go out. The plots show the same for all test muons: less attention goes to noise, and the error falls.
+Noise leads the network astray, so it learns to ignore it, and nobody has to tell it what noise is.
 
 Dark does not mean noise, though. Many pulses of the muon are dark, too: the network does not need all of them.
 

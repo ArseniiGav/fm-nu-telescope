@@ -31,7 +31,7 @@ work there.
 
 ## Words
 
-The words of [stage B](../stage_b/README.md#words), and these:
+The words of [stage B](../stageB_networks/README.md#words), and these:
 
 | word | meaning |
 |---|---|

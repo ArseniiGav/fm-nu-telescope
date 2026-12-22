@@ -1,7 +1,7 @@
 """Make the data sets of the stage A tasks ("Data for T1 to T5") on any operating system.
 
 The commands are read from the bash block under the heading "Data for T1 to T5" of the task sheet
-``tasks/stage_a/README.md``, so the script and the task sheet cannot disagree, and run through the entry point of the
+``tasks/stageA_toy/README.md``, so the script and the task sheet cannot disagree, and run through the entry point of the
 command line interface, so they write the same files as the commands typed by hand. Run it from anywhere inside the
 repository::
 
@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]  # the repository root: every path of the task sheet is relative to it
-TASK_SHEET = ROOT / "tasks" / "stage_a" / "README.md"
+TASK_SHEET = ROOT / "tasks" / "stageA_toy" / "README.md"
 HEADING = "## Data for T1 to T5"
 
 

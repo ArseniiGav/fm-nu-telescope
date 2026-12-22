@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `examples/make_telescope_data.py`: tracks in 32 telescopes and in one large, sparse telescope.
+- `docs/many_telescopes.md`: one network for many telescopes, with four animations.
+- `notebooks/02_many_telescopes.ipynb`: the code for the tasks of stage C.
+- `tasks/stage_c/`: the tasks of stage C, C1 to C6 and two bonus tasks.
+
+## [0.2.0] - 2026-12-22
+
+Stage B: a network learns to read light.
+
+### Added
+
 - `nutel.nets`: a neural network that finds the direction of an event. Pulses as padded tables (`pulse_set`, `pad`), the
   network `Transformer`, where it looks (`pulse_attention`), training (`fit`, `predict_angle`) and networks on disk
   (`save_model`, `load_model`, `pretrained`).
@@ -22,14 +33,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `examples/train_ready_networks.py`.
 - `docs/networks.md`: how a network reads light, with six animations.
 - `notebooks/01_networks.ipynb`: the code for the tasks of stage B.
-- `tasks/stage_b/`: the tasks of stage B, B1 to B6 and two bonus tasks.
-- `examples/make_telescope_data.py`: tracks in 32 telescopes and in one large, sparse telescope.
-- `docs/many_telescopes.md`: one network for many telescopes, with four animations.
-- `notebooks/02_many_telescopes.ipynb`: the code for the tasks of stage C.
-- `tasks/stage_c/`: the tasks of stage C, C1 to C6 and two bonus tasks.
+- `tasks/stageB_networks/`: the tasks of stage B, B1 to B3 and the bonus BB, with fixed question IDs.
 
 ### Changed
 
+- The task folders carry the topic of their stage: `tasks/stage_a/` is now `tasks/stageA_toy/`.
+- README: a roadmap with links to the tasks, a section for every new stage, tables of the presets, the options and the
+  data groups, and a section on development.
 - The pictures of the README and of `docs/physics.md` in a new look: dark water with glowing pulses. They show the same
   events as before.
 - `causal_cleaning` works on all events at once, with the same result.
@@ -57,5 +67,6 @@ Stage A: the toy "Light in the Deep".
 - Documentation, student tasks T0-T5 in [tasks/stage_a/](tasks/stage_a/README.md) (index of the stages:
   [tasks/README.md](tasks/README.md)) and tests.
 
-[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ArseniiGav/fm-nu-telescope/releases/tag/v0.1.0
