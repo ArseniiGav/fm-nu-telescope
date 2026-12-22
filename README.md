@@ -11,7 +11,7 @@ ice; reconstructing an event means inferring its direction, energy and type from
 This project starts with **Light in the Deep**, a two-dimensional neutrino telescope simulated photon by photon, on
 which students learn the detector, the physics of the light and the basic reconstruction. It then trains neural
 networks on the toy, moves to a model trained on many detectors at once (a foundation model, with pretraining,
-transfer to unseen detectors and scaling laws), and finally to the open benchmark NuBench and to TRIDENT. The
+transfer to unseen detectors and scaling laws), and finally to the open benchmark NuBench. The
 repository `fm-nu-telescope` holds the Python package `nutel` (the toy is `nutel.toy`, its command line `nutelsim`),
 its documentation and the tasks for the students.
 
@@ -31,7 +31,6 @@ its documentation and the tasks for the students.
 | B     | Basic machine learning on the toy: features, sets, graphs and attention for direction, energy and type    | next                 |
 | C     | A foundation model on the toy: many detectors in the training set, pretraining, transfer, scaling         | later                |
 | D     | NuBench, the open benchmark for event reconstruction in neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)) | later |
-| E     | TRIDENT                                                                                                   | later                |
 
 ## The toy telescope
 
