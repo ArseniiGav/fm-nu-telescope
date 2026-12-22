@@ -329,3 +329,15 @@ def test_shadowed():
     np.testing.assert_array_equal(shadowed([0.0, 0.0], modules, modules, 0.5, margin=1.0), [0, 1, 0, 0, 1])
     starts = np.array([[0.0, 0.0], [20.0, -10.0]])[:, None, :]  # per-event emission points, [2, 1, 2] x [5, 2]
     assert shadowed(starts, modules[None], modules, 0.5).shape == (2, 5)
+
+
+def test_keep_pulses_keeps_every_event_and_drops_pulses(full_small):
+    pulses = full_small.pulses
+    mask = causal_cleaning(pulses)
+    kept = full_small.keep_pulses(mask)
+    assert len(kept) == len(full_small)
+    for i in (0, 5, len(full_small) - 1):
+        a, b = pulses.offset[i], pulses.offset[i + 1]
+        np.testing.assert_array_equal(kept.pulses.of_event(i).t, pulses.t[a:b][mask[a:b]])
+    with pytest.raises(ValueError, match="one entry per pulse"):
+        full_small.keep_pulses(mask[:-1])

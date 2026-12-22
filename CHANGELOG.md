@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `nutel.nets`: a neural network that finds the direction of an event. Pulses as padded tables (`pulse_set`, `pad`), the
   network `Transformer`, where it looks (`pulse_attention`), training (`fit`, `predict_angle`) and networks on disk
   (`save_model`, `load_model`, `pretrained`).
+- `nutel.toy.water.show_event`: one event in dark water. Color: the time of a pulse, or red for noise. Brightness:
+  how much a network looks at it. Arrows: the true track and the answers.
+- `SimData.keep_pulses`: the same events with only some of their pulses.
 - `nutel.toy.median_error`: the median angular error of many events.
 - `nutel.toy.light_pulses`: the number of pulses with light of every event.
 - `examples/make_network_data.py`: training and test tracks for the network.

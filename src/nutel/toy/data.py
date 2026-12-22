@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import dataclasses
 from collections.abc import Mapping
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, field, fields, replace
 from enum import IntEnum
 from typing import Any, ClassVar, TypeVar
 
@@ -551,6 +551,22 @@ class SimData:
             paths=paths,
             provenance=dict(self.provenance),
         )
+
+    def keep_pulses(self, mask: ArrayLike) -> SimData:
+        """Return the same events with only those pulses for which ``mask`` is True.
+
+        Parameters
+        ----------
+        mask
+            One entry per pulse of the data set, in the order of ``pulses``, e.g. from
+            :func:`~nutel.toy.reco.causal_cleaning`.
+        """
+        keep = np.asarray(mask, dtype=bool)
+        if keep.shape != (len(self.pulses),):
+            raise ValueError(f"mask needs one entry per pulse: {len(self.pulses)}, got the shape {keep.shape}")
+        kept_before = np.concatenate([[0], np.cumsum(keep)])
+        values = {name: value[keep] for name, value in self.pulses.arrays().items() if name != "offset"}
+        return replace(self, pulses=Pulses(offset=kept_before[self.pulses.offset], **values))
 
     def __repr__(self) -> str:
         extras = [name for name in ("hits", "bursts", "paths") if getattr(self, name) is not None]
