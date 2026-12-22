@@ -115,6 +115,34 @@ features = event_features(data)  # hand-made features, one value per event
 [examples/quickstart.py](examples/quickstart.py) is a complete short script, and
 [notebooks/00_quickstart.ipynb](notebooks/00_quickstart.ipynb) a guided first look at the data.
 
+## Physics presets and options
+
+The presets form a cumulative physics ladder: each one switches on more of the physics.
+
+| preset           | absorption | scattering | stochastic losses | readout effects (jitter, noise) |
+|------------------|------------|------------|-------------------|---------------------------------|
+| `straight`       | off        | off        | off               | off                             |
+| `absorb`         | on         | off        | off               | off                             |
+| `scatter`        | on         | on         | off               | off                             |
+| `full` (default) | on         | on         | on                | on                              |
+
+The medium, `water` (default) or `ice`, is a separate choice. Every parameter can be changed on top of a preset: on the
+command line (`--preset scatter --medium ice --n-strings 16`) or in Python with the same names (`preset("scatter",
+medium="ice", n_strings=16)`).
+
+| group     | options of `nutelsim generate`                                                                             |
+|-----------|------------------------------------------------------------------------------------------------------------|
+| detector  | `--layout {line,core,irregular,ragged}`, `--n-strings`, `--modules-per-string`, `--string-spacing`, `--module-spacing`, `--module-radius` |
+| medium    | `--refractive-index`, `--absorption-length`, `--scattering-length-eff`, `--g`                              |
+| physics   | `--absorption/--no-absorption`, `--scattering/--no-scattering`, `--stochastic/--no-stochastic`             |
+| light     | `--track-yield`, `--photon-statistics {poisson,fixed}`, `--cherenkov-spread`                               |
+| readout   | `--efficiency`, `--time-jitter`, `--noise-rate` (Hz per module), `--window START END`, `--merge-window`    |
+| prior     | `--type-fractions`, `--event-type {track,starting,cascade,atmospheric}`, `--track-energy-range MIN MAX`, `--fixed-angle ANGLE`, `--fixed-vertex X Z`, `--fixed-energy E` |
+| run       | `--preset`, `--medium {water,ice}`, `-n`, `--seed`, `--device`, `-o`, `--overwrite`, `--level {hits,pulses,both}`, `--save-paths K`, `-v`/`-q` |
+
+`nutelsim generate --help` lists every option, and [docs/physics.md](docs/physics.md#presets-the-physics-ladder) explains
+them.
+
 ## Many detectors
 
 `nutelsim generate --family default --n-geometries 16` samples 16 detectors (layout, spacings, module size, medium
@@ -124,9 +152,20 @@ between water and ice, noise, efficiency, jitter) and spreads the events over th
 
 ## Data format
 
-One HDF5 file per run holds the true parameters of every event, the photon bookkeeping, the pulses and optionally
-every hit (the two levels mirror NuBench's merged photons and pulses), the photon paths, the detectors, the
-configuration and the provenance. Types, shapes, units and reading examples are in
+One HDF5 file per run. The configuration and the provenance (seed, device, versions, creation time, command line) are
+stored as attributes of the file.
+
+| group         | content                                                                                          |
+|---------------|--------------------------------------------------------------------------------------------------|
+| `/truth`      | type, direction, position, time and energy of every event                                        |
+| `/pulses`     | the pulses of every event: module, position, time, charge                                        |
+| `/hits`       | every single hit (left out with `--level pulses`)                                                |
+| `/photons`    | photon bookkeeping per event: emitted, detected, absorbed, escaped; noise                         |
+| `/bursts`     | stochastic energy losses of the muons                                                            |
+| `/paths`      | optional (`--save-paths K`): photon paths of the first K events                                  |
+| `/geometries` | the detectors: module positions, medium, readout                                                 |
+
+The hits and the pulses mirror the two levels of NuBench. Types, shapes, units and reading examples are in
 [docs/data_format.md](docs/data_format.md).
 
 ## Tasks

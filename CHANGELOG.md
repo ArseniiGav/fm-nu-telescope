@@ -27,7 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The task folders carry the topic of their stage: `tasks/stage_a/` is now `tasks/stageA_toy/`.
-- README: a roadmap with links to the tasks, a section for every new stage, and a section on development.
+- README: a roadmap with links to the tasks, a section for every new stage, tables of the presets, the options and the
+  data groups, and a section on development.
 - The pictures of the README and of `docs/physics.md` in a new look: dark water with glowing pulses. They show the same
   events as before.
 - `causal_cleaning` works on all events at once, with the same result.
