@@ -24,7 +24,7 @@ about this telescope. If they come from many, it has to learn what is true in al
 
 ## What need not be learned twice
 
-<p align="center"><img src="img/many_telescopes/experience.gif" width="760" alt="Animation: the same event of a new telescope in two networks that learn from the same 1000 muons; in the network from scratch all pulses stay equally dim, in the one with experience the light of the muon glows and the noise goes dark"></p>
+<p align="center"><img src="img/many_telescopes/experience.gif" width="760" alt="Animation: the same event of a new telescope in two networks that learn from the same 1000 muons; in the network from scratch all pulses stay equally dim, in the one with experience the light of the muon glows and the noise goes dark; two plots compare their errors and their attention on noise"></p>
 
 **A new telescope.** It is almost five times as long as the one of stage B, its modules are far apart, and three of four
 pulses are noise. Used **zero-shot**, without a single new example, even the network with experience is typically 39° off.
