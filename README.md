@@ -23,12 +23,19 @@ its documentation and the tasks for the students.
   color of its first pulse time; the crosses are noise hits over the whole 5 µs readout window.</em>
 </p>
 
+<p align="center">
+  <img src="docs/img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track">
+  <br>
+  <em>A neural network learns the directions of muons (stage B). Red is noise, and the brighter a pulse, the more the
+  network looks at it. Nobody tells it what noise is: the red lights go out by themselves.</em>
+</p>
+
 ## Roadmap
 
 | stage | content                                                                                                   | status               |
 |-------|-----------------------------------------------------------------------------------------------------------|----------------------|
 | A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks T0-T5 ([tasks/stage_a/](tasks/stage_a/README.md)) | this release (0.1.0) |
-| B     | Basic machine learning on the toy: features, sets, graphs and attention for direction, energy and type    | next                 |
+| B     | **A network learns to read light**: a transformer finds the direction of a muon and learns by itself to ignore the noise ([tasks/stage_b/](tasks/stage_b/README.md)) | next |
 | C     | A foundation model on the toy: many detectors in the training set, pretraining, transfer, scaling         | later                |
 | D     | NuBench, the open benchmark for event reconstruction in neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)) | later |
 
@@ -130,11 +137,17 @@ way to reconstruction, including a first multi-detector data set (T5). `python e
 data on any operating system. [tasks/README.md](tasks/README.md) lists the tasks stage by stage, with the
 documentation they rely on.
 
+[tasks/stage_b/](tasks/stage_b/README.md) holds the tasks of stage B: a network finds the direction of a muon from the
+list of its pulses. They take about three hours, all the code is in
+[notebooks/01_networks.ipynb](notebooks/01_networks.ipynb), and [docs/networks.md](docs/networks.md) explains every step
+with an animation.
+
 ## Documentation
 
 - [docs/physics.md](docs/physics.md): the model, its parameters and the derivations the tasks use
 - [docs/references.md](docs/references.md): the literature behind the defaults
 - [docs/data_format.md](docs/data_format.md): the HDF5 files
+- [docs/networks.md](docs/networks.md): how a network reads light, step by step with animations
 - [docs/nubench.md](docs/nubench.md): NuBench in one page
 - [docs/install.md](docs/install.md): installation details
 - [examples/cluster](examples/cluster/README.md): large data sets on a cluster
