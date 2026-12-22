@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `examples/make_nubench_data.py`: fetches the data of stage D.
 - A ready network for the benchmark, `pretrained("nubench")`, which has learned from a million events.
 - `docs/nubench.md`: in the files of NuBench the azimuth points to where the neutrino comes from.
+- `docs/benchmark.md`: from a flat telescope to the benchmark, with four animations.
 
 ## [0.2.0] - 2026-12-22
 
