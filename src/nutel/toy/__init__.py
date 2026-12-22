@@ -37,7 +37,8 @@ Exported names (``__all__``, sorted):
 * analysis: :func:`event_features`, :func:`image`, :data:`FEATURE_NAMES`, :data:`IMAGE_CHANNELS`;
   :func:`linefit`, :func:`linefit_events`, :class:`LineFit`, :func:`expected_arrival_time`,
   :func:`time_residuals`, :func:`emission_coordinate`, :func:`direct_light_possible`, :func:`shadowed`,
-  :func:`angular_error`, :func:`causal_cleaning`, :func:`energy_from_charge`, :func:`fit_charge_calibration`.
+  :func:`angular_error`, :func:`median_error`, :func:`causal_cleaning`, :func:`light_pulses`,
+  :func:`energy_from_charge`, :func:`fit_charge_calibration`.
 
 ``plot`` is a submodule (``from nutel.toy import plot``); it needs matplotlib, the rest of the package does not.
 """
@@ -78,7 +79,7 @@ from .data import (
 )
 from .events import angle_from_zenith_azimuth, direction_from_angle, sample_prior, zenith_azimuth
 from .family import FAMILIES, DetectorFamily, family, sample_detector, sample_detectors
-from .features import FEATURE_NAMES, IMAGE_CHANNELS, event_features, image
+from .features import FEATURE_NAMES, IMAGE_CHANNELS, event_features, image, light_pulses
 from .geometry import Geometry, make_geometry
 from .io import FORMAT_VERSION, describe, load, merge, save
 from .readout import add_noise
@@ -93,6 +94,7 @@ from .reco import (
     fit_charge_calibration,
     linefit,
     linefit_events,
+    median_error,
     shadowed,
     time_residuals,
 )
@@ -149,11 +151,13 @@ __all__ = [
     "fit_charge_calibration",
     "generate",
     "image",
+    "light_pulses",
     "linefit",
     "linefit_events",
     "load",
     "make_geometry",
     "matching_preset",
+    "median_error",
     "medium",
     "medium_name",
     "merge",

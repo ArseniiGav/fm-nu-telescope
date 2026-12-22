@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `nutel.toy.median_error`: the median angular error of many events.
+- `nutel.toy.light_pulses`: the number of pulses with light of every event.
+
 ### Changed
 
 - The pictures of the README and of `docs/physics.md` in a new look: dark water with glowing pulses. They show the same

@@ -3,11 +3,12 @@
 * :func:`event_features` (data set) / :func:`features_from_arrays` (ragged arrays): one row per event with the
   numbers of hits, pulses, modules and strings, the total charge, the time span, the charge-weighted center and its
   extent, and the LineFit direction and speed (the time-ordered axis of the event).
+* :func:`light_pulses`: the number of pulses with light, to select events that can be reconstructed;
 * :func:`image` (data set) / :func:`image_from_arrays`: per-module quantities on the ``[string, module]`` grid, the
   first input of a convolutional network; ragged strings and several geometries are padded, with an optional mask
   channel that marks the modules that exist.
 
-Both return NumPy arrays; ``pandas.DataFrame(event_features(data))`` gives a table.
+All return NumPy arrays; ``pandas.DataFrame(event_features(data))`` gives a table.
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ __all__ = [
     "image",
     "image_from_arrays",
     "image_grid",
+    "light_pulses",
 ]
 
 #: Columns of :func:`event_features` (after ``event_id`` and ``geometry_index``), with their units.
@@ -164,6 +166,21 @@ def event_features(data: Any, level: Literal["pulses", "hits"] = "pulses") -> di
         "geometry_index": _geometry_index(data),
     }
     return head | table
+
+
+def light_pulses(data: Any) -> np.ndarray:
+    """Count the pulses of every event that hold light, that is, at least one hit that is not noise.
+
+    This uses the truth (``n_noise``), so it can select simulated events but not measured ones. An event with a handful
+    of light pulses has too little information for its direction: the networks train on events with at least 5.
+
+    Examples
+    --------
+    >>> tracks = data.select(light_pulses(data) >= 5)  # doctest: +SKIP
+    """
+    pulses = data.pulses
+    has_light = np.asarray(pulses.charge) > np.asarray(pulses.n_noise)
+    return np.bincount(event_index(pulses.offset)[has_light], minlength=len(pulses.offset) - 1)
 
 
 # ----------------------------------------------------------------------------------------------------------------------

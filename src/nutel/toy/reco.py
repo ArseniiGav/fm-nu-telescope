@@ -11,7 +11,7 @@ Contents:
 * :func:`fit_charge_calibration` and :func:`energy_from_charge`: energy proportional to the total charge;
 * :func:`expected_arrival_time`: the arrival time of direct Cherenkov light (track) or of light from a point
   (cascade) at a module, and :func:`time_residuals` / :func:`time_residuals_arrays` against the true event;
-* :func:`angular_error`: the angle between two directions in degrees;
+* :func:`angular_error`: the angle between two directions in degrees, and :func:`median_error` over many events;
 * :func:`causal_cleaning`: the causality filter for noise hits;
 * geometry helpers: :func:`direction_angle`, :func:`unit_vector`, :func:`track_coordinates`,
   :func:`emission_coordinate`, :func:`direct_light_possible`, :func:`shadowed` (zenith and azimuth:
@@ -40,6 +40,7 @@ __all__ = [
     "fit_charge_calibration",
     "linefit",
     "linefit_events",
+    "median_error",
     "shadowed",
     "time_residuals",
     "time_residuals_arrays",
@@ -690,6 +691,27 @@ def angular_error(angle_reco: ArrayLike, angle_true: ArrayLike, *, degrees: bool
         a, b = np.radians(a), np.radians(b)
     delta = np.mod(a - b + np.pi, 2 * np.pi) - np.pi
     return np.degrees(np.abs(delta))
+
+
+def median_error(angle_reco: ArrayLike, angle_true: ArrayLike) -> float:
+    """Median angular error of many events in degrees: half of the events are better, half are worse.
+
+    The median says how well a typical event does, and a few events that go completely wrong hardly change it. A random
+    guess has 90 degrees. An event without a direction (NaN, as LineFit gives for a single pulse) counts as wrong by
+    180 degrees, so a method gains nothing by giving up on difficult events.
+
+    Parameters
+    ----------
+    angle_reco, angle_true
+        Reconstructed and true direction angles [rad], one per event.
+
+    Examples
+    --------
+    >>> round(median_error(np.radians([10.0, 21.0, 90.0]), np.radians([11.0, 24.0, -90.0])), 6)
+    3.0
+    """
+    error = angular_error(angle_reco, angle_true)
+    return float(np.median(np.where(np.isnan(error), 180.0, error)))
 
 
 # ----------------------------------------------------------------------------------------------------------------------

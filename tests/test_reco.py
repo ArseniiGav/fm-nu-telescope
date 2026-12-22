@@ -1,4 +1,5 @@
 import math
+from itertools import pairwise
 from types import SimpleNamespace
 
 import numpy as np
@@ -17,6 +18,7 @@ from nutel.toy.reco import (
     fit_charge_calibration,
     linefit,
     linefit_events,
+    median_error,
     shadowed,
     time_residuals_arrays,
     track_coordinates,
@@ -214,6 +216,12 @@ def test_angular_error_wraps():
 
 
 # ------------------------------------------------------------------------------------------------------------ causal
+
+
+def test_median_error_counts_events_without_a_direction_as_wrong():
+    truth = np.zeros(5)
+    assert median_error(np.radians([1.0, -2.0, 3.0, 4.0, 5.0]), truth) == pytest.approx(3)
+    assert median_error([np.radians(1.0), np.radians(2.0), np.nan, np.nan, np.nan], truth) == 180
 
 
 def test_causal_cleaning_removes_isolated_noise():

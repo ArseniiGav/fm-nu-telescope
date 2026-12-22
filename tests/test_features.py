@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from nutel.toy.features import FEATURE_NAMES, features_from_arrays, image_from_arrays, image_grid
+from nutel.toy.features import FEATURE_NAMES, features_from_arrays, image_from_arrays, image_grid, light_pulses
 from nutel.toy.reco import unit_vector
 
 
@@ -41,6 +41,14 @@ def test_features_linefit_columns_follow_a_moving_source():
     np.testing.assert_allclose(f["linefit_angle"], angles, atol=1e-9)
     np.testing.assert_allclose(f["linefit_speed"], 0.3)
     np.testing.assert_array_equal(f["n_hits"], 10)
+
+
+def test_light_pulses_do_not_count_pure_noise():
+    # event 0: a pulse of one noise hit, one of a noise and a light hit, one of two light hits; event 1: empty
+    pulses = SimpleNamespace(
+        offset=np.array([0, 3, 3, 4]), charge=np.array([1, 2, 2, 1]), n_noise=np.array([1, 1, 0, 1])
+    )
+    np.testing.assert_array_equal(light_pulses(SimpleNamespace(pulses=pulses)), [2, 0, 0])
 
 
 def test_features_input_checks():
