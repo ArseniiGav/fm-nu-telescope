@@ -1,7 +1,7 @@
 # One network for many telescopes
 
 This page explains stage C with pictures: what happens when a network moves from one telescope to another. The tasks are
-in [tasks/stage_c/](../tasks/stage_c/README.md). The network itself is that of [networks.md](networks.md).
+in [tasks/stageC_telescopes/](../tasks/stageC_telescopes/README.md). The network itself is that of [networks.md](networks.md).
 
 ## The same muon, different lists
 
