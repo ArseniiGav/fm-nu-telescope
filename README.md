@@ -15,17 +15,18 @@ finally to the open benchmark NuBench. The repository `fm-nu-telescope` holds th
 `nutel.toy`, its command line `nutelsim`), its documentation and the tasks for the students.
 
 <p align="center">
-  <img src="docs/img/muon_in_water.gif" width="305" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
-  <img src="docs/img/networks/noise_goes_dark.gif" width="485" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise">
-  <img src="docs/img/many_telescopes/experience.gif" width="794" alt="Animation: the same event of a new telescope in two networks that learn from the same 1000 muons; in the network from scratch all pulses stay equally dim, in the one with experience the light of the muon glows and the noise goes dark; two plots compare their errors and their attention on noise">
+  <img src="docs/img/muon_in_water.gif" width="640" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
   <br>
-  <em>Top left: a muon (star) crosses the strings and its Cherenkov photons fly out at c/n. Each line is the path of one
-  photon, the blue dots are its scatterings, absorbed photons turn gray, and a hit module grows with its charge and
-  takes the color of its first pulse time; the crosses are noise hits over the whole 5 µs readout window. Top right: a
-  neural network learns the directions of muons (stage B). Red is noise, and the brighter a pulse, the more the network
-  looks at it. Nobody tells it what noise is: the red lights go out by themselves. Bottom: a new telescope (stage C).
-  Two networks learn from the same 1000 muons. The one with experience from other telescopes finds the light of the muon
-  among the noise, the new one still looks at everything alike.</em>
+  <em>A muon (star) crosses the strings and its Cherenkov photons fly out at c/n. Each line is the path of one photon,
+  the blue dots are its scatterings, absorbed photons turn gray, and a hit module grows with its charge and takes the
+  color of its first pulse time. The crosses are noise hits over the whole 5 µs readout window.</em>
+</p>
+
+<p align="center">
+  <img src="docs/img/networks/noise_goes_dark.gif" width="794" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise">
+  <br>
+  <em>A neural network learns the directions of muons (stage B). Red is noise, and the brighter a pulse, the more the
+  network looks at it. Nobody tells it what noise is: the red lights go out by themselves.</em>
 </p>
 
 ## Course roadmap
@@ -217,6 +218,13 @@ show_event(test, 10, noise=True, brightness=pulse_attention(network, test, 10)) 
 No two telescopes are alike. A network that has learned in one of them gets worse in others, and one that has seen many
 telescopes does better there. When a new telescope arrives, a network with experience learns from 300 muons more than a
 new network from 2000. This is the idea of a foundation model.
+
+<p align="center">
+  <img src="docs/img/many_telescopes/experience.gif" width="794" alt="Animation: the same event of a new telescope in two networks that learn from the same 1000 muons; in the network from scratch all pulses stay equally dim, in the one with experience the light of the muon glows and the noise goes dark; two plots compare their errors and their attention on noise">
+  <br>
+  <em>Two networks learn from the same 1000 muons of a new telescope. The one with experience from other telescopes
+  finds the light of the muon among the noise. The new one still looks at everything alike.</em>
+</p>
 
 - [docs/many_telescopes.md](docs/many_telescopes.md): from one telescope to many, step by step with animations
 - [notebooks/02_many_telescopes.ipynb](notebooks/02_many_telescopes.ipynb): the code of the core tasks
