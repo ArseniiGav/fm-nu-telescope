@@ -1,6 +1,6 @@
 """NuBench: a telescope in three dimensions, and the same test for everybody.
 
-NuBench (`arXiv:2511.13111 <https://arxiv.org/abs/2511.13111>`_) is an open benchmark: simulated neutrinos in seven
+NuBench (`arXiv:2511.13111 <https://arxiv.org/abs/2511.13111>`_) is an open benchmark: simulated neutrinos in six
 telescopes, and the results of four networks to compare with. This subpackage reads two small pieces of one of them,
 Flower L, which ``examples/make_nubench_data.py`` fetches::
 

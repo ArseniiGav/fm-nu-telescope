@@ -101,7 +101,7 @@ distribution.
 In the files the azimuth points the other way: to where the neutrino comes from. The light of the events with a muon moves
 against it, in Triangle and in Flower L. So the direction of travel is
 $(-\sin\theta \cos\phi, -\sin\theta \sin\phi, \cos\theta)$ with the zenith $\theta$ and the azimuth $\phi$.
-Errors do not depend on this, but pictures do.
+The errors of networks do not depend on this, but LineFit and the pictures do.
 
 ## Tasks, metrics and models
 

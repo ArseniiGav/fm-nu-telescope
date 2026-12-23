@@ -19,7 +19,7 @@ which flies on, and its light makes a long **track**. In the other events the ne
 nucleus and flies away, invisible as before. The particles stop after a few meters, and their light spreads from there
 like a ball: a **cascade**.
 
-**One row per module.** A module can record hundreds of pulses in one event. Here they are added up: the time of the
+**One row per module.** A module can record dozens of pulses in one event. Here they are added up: the time of the
 first light, and all the charge. So an event is a list again, with x, y, z, time and charge in every row. The noise has
 been removed already.
 
@@ -37,7 +37,7 @@ The pulses look at each other as before, and the network learns from examples.
 
 **The energy** of a neutrino is given in **GeV**. With 20 GeV typically four modules see light, and four points say
 little about a direction. With 50 000 GeV it is 100 to 200 modules. There is a second reason: a muon does not fly
-exactly in the direction of its neutrino. The angle between the two is typically 7° at 20 GeV, and far below 1° at 50
+exactly in the direction of its neutrino. The angle between the two is typically 6° at 20 GeV, and far below 1° at 50
 000 GeV. So nobody can be perfect at small energies, however good the network is.
 
 ## The same test for everybody
@@ -56,9 +56,10 @@ the middle. The dashed lines are the four networks of the paper. They have more 
 
 <p align="center"><img src="img/benchmark/five_telescopes.gif" width="760" alt="Animation: five telescopes side by side at the same scale, from three strings to 1211; in each of them the light of one event appears; Flower L has a frame, it is new for the network"></p>
 
-**Five telescopes.** The telescopes of NuBench are inspired by real ones: Triangle by P-ONE, Cluster by Baikal-GVD,
-Flower L by KM3NeT, Hexagon by IceCube and Flower XL by TRIDENT. They have 3 to 1211 strings, about 50 to 125 m apart.
-But a muon flies through each of them in the same way, and its light moves through the water in the same way, too.
+**Five telescopes.** The telescopes of NuBench are inspired by real and planned ones: Triangle by P-ONE, Cluster by
+Baikal-GVD, Flower L by KM3NeT, Hexagon by IceCube and Flower XL by TRIDENT. They have 3 to 1211 strings, about 50 to
+125 m apart. But a muon flies through each of them in the same way, and its light moves through the water in the same
+way, too.
 
 <p align="center"><img src="img/benchmark/a_new_telescope.gif" width="760" alt="Animation: two networks look for directions in five telescopes, one target for each; the dots of the specialist lie near the middle only in its own telescope, those of the network with experience in all five"></p>
 
