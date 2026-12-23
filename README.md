@@ -16,14 +16,18 @@ repository `fm-nu-telescope` holds the Python package `nutel` (the toy is `nutel
 its documentation and the tasks for the students.
 
 <p align="center">
-  <img src="docs/img/muon_in_water.gif" width="305" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
-  <img src="docs/img/networks/noise_goes_dark.gif" width="485" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise">
+  <img src="docs/img/muon_in_water.gif" width="640" alt="Animation of one muon event in the toy telescope: the photon paths, the Cherenkov fronts, the hit modules and the noise hits">
   <br>
-  <em>Left: a muon (star) crosses the strings and its Cherenkov photons fly out at c/n. Each line is the path of one
-  photon, the blue dots are its scatterings, absorbed photons turn gray, and a hit module grows with its charge and takes
-  the color of its first pulse time; the crosses are noise hits over the whole 5 µs readout window. Right: a neural
-  network learns the directions of muons (stage B). Red is noise, and the brighter a pulse, the more the network looks at
-  it. Nobody tells it what noise is: the red lights go out by themselves.</em>
+  <em>A muon (star) crosses the strings and its Cherenkov photons fly out at c/n. Each line is the path of one photon,
+  the blue dots are its scatterings, absorbed photons turn gray, and a hit module grows with its charge and takes the
+  color of its first pulse time. The crosses are noise hits over the whole 5 µs readout window.</em>
+</p>
+
+<p align="center">
+  <img src="docs/img/networks/noise_goes_dark.gif" width="794" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise">
+  <br>
+  <em>A neural network learns the directions of muons (stage B). Red is noise, and the brighter a pulse, the more the
+  network looks at it. Nobody tells it what noise is: the red lights go out by themselves.</em>
 </p>
 
 ## Course roadmap
