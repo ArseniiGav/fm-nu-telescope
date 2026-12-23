@@ -3,7 +3,9 @@
 In stage B a network learned to read the light of one telescope. But there are many telescopes in the world, and no two
 are alike. Must a network start from zero every time? In this stage you find out what it can take along.
 
-<p align="center"><img src="../../docs/img/many_telescopes/experience.gif" width="760" alt="Animation: the same event of a new telescope in two networks that learn from the same 1000 muons; in the network from scratch all pulses stay equally dim, in the one with experience the light of the muon glows and the noise goes dark; two plots compare their errors and their attention on noise"></p>
+<p align="center"><img src="../../docs/img/many_telescopes/experience.gif" width="760" alt="Animation: the same event of a new telescope in two networks that learn from the same 1000 muons; in the network from scratch all pulses stay equally dim, in the one with experience the light of the muon glows and the noise goes dark; two plots compare their errors and their attention on noise">
+<br><em>Two networks learn from the same 1000 muons of a new telescope. The one with experience from other telescopes
+finds the light of the muon among the noise. The new one still looks at everything alike.</em></p>
 
 - **Core tasks:** C1 to C3 (about 3 hours). **Bonus:** CB.
 - **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its
@@ -60,7 +62,8 @@ The words of [stage B](../stageB_networks/README.md#words), and these:
 
 ## C1 Other telescopes (about 1 hour)
 
-<p align="center"><img src="../../docs/img/many_telescopes/one_muon_six_telescopes.gif" width="760" alt="Animation: one muon and its light cross six telescopes with different strings at the same time; every telescope records other pulses"></p>
+<p align="center"><img src="../../docs/img/many_telescopes/one_muon_six_telescopes.gif" width="760" alt="Animation: one muon and its light cross six telescopes with different strings at the same time; every telescope records other pulses">
+<br><em>The same muon crosses six telescopes at the same time, and each of them makes another list of pulses.</em></p>
 
 **Goal:** see what happens when a network meets a telescope that it has never seen.
 
@@ -119,7 +122,9 @@ against the number of epochs (C2.3); the same event in both networks (C2.4).
 
 ## C3 Forgetting (about half an hour)
 
-<p align="center"><img src="../../docs/img/many_telescopes/forgetting.gif" width="760" alt="Animation: two dials with one needle per muon; while the network learns the new telescope, its needles gather around the true direction, and those of the telescope of stage B spread"></p>
+<p align="center"><img src="../../docs/img/many_telescopes/forgetting.gif" width="760" alt="Animation: two dials with one needle per muon; while the network learns the new telescope, its needles gather around the true direction, and those of the telescope of stage B spread">
+<br><em>Every needle is one muon, and straight up means that its direction is right. While the network learns the new
+telescope, it forgets the old one.</em></p>
 
 **Goal:** see that learning something new has a price.
 
