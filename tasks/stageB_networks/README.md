@@ -4,7 +4,9 @@ A muon flies through the telescope, and its light makes a list of pulses. In whi
 simple formula answered. Now a neural network learns to answer, from examples. The first section shows what that means:
 what machine learning is, what happens in a training, and which numbers you choose yourself.
 
-<p align="center"><img src="../../docs/img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise"></p>
+<p align="center"><img src="../../docs/img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise">
+<br><em>A network learns the directions of muons. Red is noise, and the brighter a pulse, the more the network looks at
+it. Nobody tells it what noise is: the red lights go out by themselves.</em></p>
 
 - **Core tasks:** B0 to B3 (about 4 hours). **Bonus:** BB.
 - **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its
@@ -85,9 +87,13 @@ The telescope:
 
 ## B0 What is machine learning? (about 1 hour)
 
-<p align="center"><img src="../../docs/img/machine_learning/learning_from_examples.gif" width="760" alt="Animation: a muon crosses the telescope, and every module of one string adds a point to a plot, its height and the time of its first light; then the curve of a network moves into the points and answers for a module that is broken"></p>
+<p align="center"><img src="../../docs/img/machine_learning/learning_from_examples.gif" width="760" alt="Animation: a muon crosses the telescope, and every module of one string adds a point to a plot, its height and the time of its first light; then the curve of a network moves into the points and answers for a module that is broken">
+<br><em>Every module that sees the light gives one example: its height and the time. The network learns from eleven
+modules. Then it answers for the broken one.</em></p>
 
-<p align="center"><img src="../../docs/img/machine_learning/downhill.gif" width="760" alt="Animation: on the left a straight line turns until it lies on the points, on the right a glowing dot walks step by step to the deepest place of a sea floor, the map of the loss"></p>
+<p align="center"><img src="../../docs/img/machine_learning/downhill.gif" width="760" alt="Animation: on the left a straight line turns until it lies on the points, on the right a glowing dot walks step by step to the deepest place of a sea floor, the map of the loss">
+<br><em>Every place on the map is one line, and the deeper the water, the smaller its loss. The training walks downhill,
+step by step.</em></p>
 
 **Goal:** see how a machine learns, on a piece of the telescope that is small enough to see everything: one string.
 
@@ -129,7 +135,9 @@ not the training. Find a choice with a smaller validation loss than ours. Who fi
 
 ## B1 An event is a list of pulses (about 1 hour)
 
-<p align="center"><img src="../../docs/img/networks/event_is_a_list.gif" width="760" alt="Animation: a muon crosses the telescope, its light sweeps over the modules, and every pulse becomes a row of a table"></p>
+<p align="center"><img src="../../docs/img/networks/event_is_a_list.gif" width="760" alt="Animation: a muon crosses the telescope, its light sweeps over the modules, and every pulse becomes a row of a table">
+<br><em>A muon crosses the telescope, and every pulse becomes a row of a list: where, when, how much light. This list is
+all that a network gets.</em></p>
 
 **Goal:** see what the network gets, and find the number that it has to beat.
 
@@ -157,9 +165,13 @@ event (B1.3).
 
 ## B2 Train a network (about 1 hour)
 
-<p align="center"><img src="../../docs/img/networks/network.gif" width="760" alt="Animation: pulses fly from the event into the network, each becomes a row of numbers, three rounds of attention follow, then an average and a direction"></p>
+<p align="center"><img src="../../docs/img/networks/network.gif" width="760" alt="Animation: pulses fly from the event into the network, each becomes a row of numbers, three rounds of attention follow, then an average and a direction">
+<br><em>The way through the network. Every pulse becomes a row of numbers, the pulses look at each other three times,
+and their average gives the direction.</em></p>
 
-<p align="center"><img src="../../docs/img/networks/training.gif" width="760" alt="Animation: twelve events with the true track and the direction from the network; before the training the arrows are random, and with every epoch more of them lie along the tracks"></p>
+<p align="center"><img src="../../docs/img/networks/training.gif" width="760" alt="Animation: twelve events with the true track and the direction from the network; before the training the arrows are random, and with every epoch more of them lie along the tracks">
+<br><em>Twelve muons that the network has never seen. At first its arrows point anywhere. With every epoch more of them
+follow the dashed tracks.</em></p>
 
 **Goal:** a network learns to find the direction from examples, without any rule made by hand. The recipe is the one of
 B0. Only the examples and the network are larger: the input is a whole list of pulses, the answer is a direction.
@@ -195,7 +207,9 @@ of epochs, with the simple method and the ready network (B2.3, B2.4); your hyper
 
 ## B3 What does the network look at? (about 1 hour)
 
-<p align="center"><img src="../../docs/img/networks/attention.gif" width="760" alt="Animation: one pulse after another looks at all the others, thick lines show much attention, and the pulses that get much attention become bright; they lie along the track of the muon"></p>
+<p align="center"><img src="../../docs/img/networks/attention.gif" width="760" alt="Animation: one pulse after another looks at all the others, thick lines show much attention, and the pulses that get much attention become bright; they lie along the track of the muon">
+<br><em>Every pulse looks at all the others, and a thick line means much attention. Pulses that get much attention
+become bright. They lie along the track of the muon.</em></p>
 
 **Goal:** look into the network, and find out which pulses it uses.
 
