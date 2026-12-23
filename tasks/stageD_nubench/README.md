@@ -189,7 +189,8 @@ D4.3); the errors in your own telescopes (D4.4).
 **Hints**
 - D4.1: the table in [docs/nubench.md](../../docs/nubench.md#the-seven-data-sets) has the distances between the strings.
 - D4.3: the call of `fit` is the same as in D2.2. Going on with the training of a ready network is the fine-tuning of
-  stage C.
+  stage C. This network knows most of it already, so its own events bring only a little. If you give it only
+  1000 of them, take a smaller learning rate, for example `lr=1e-4`. Otherwise it gets worse than before.
 - D4.4: every module records its light on its own. So a telescope with fewer strings sees the same light in the strings
   that it has.
 

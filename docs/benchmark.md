@@ -83,6 +83,10 @@ one goes on from its experience. With 1000 own events the experience makes the e
 instead of 9.3°. The more own events there are, the smaller is the advantage. With a million it is 2.6° against 2.9°.
 The neutrinos are of the same kind as before, and the rings are at 10°, 20° and 30°.
 
+**A few own events bring little.** The dotted line is the network with experience before it has seen any event of Flower
+L. The first 10 000 events hardly change it, because it knows most of it already. With only 1000 events it needs a small
+learning rate, otherwise it gets worse than before.
+
 **Why not many special networks?** Each of them would only know the events of its own telescope. But the light of a muon
 moves in the same way everywhere, so one network can learn from all events together. One that has learned in all five
 telescopes is as good in Flower L as the special one, and it works in the four others, too. And a new telescope, which
