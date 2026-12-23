@@ -257,8 +257,9 @@ draws its events.
 <p align="center">
   <img src="docs/img/benchmark/a_new_telescope.gif" width="794" alt="Animation: two networks look for directions in five telescopes, one target for each; the dots of the specialist lie near the middle only in its own telescope, those of the network with experience in all five">
   <br>
-  <em>Every dot is one neutrino, and the middle is the right direction. The first network has learned only in Flower L
-  and gets lost elsewhere. The second one has learned in the four others, and it also finds its way in Flower L.</em>
+  <em>Every dot is one neutrino above 1000 GeV that made a muon, and the middle is the right direction. The first network
+  has learned only in Flower L and gets lost elsewhere. The second one has learned in the four others, and it also finds
+  its way in Flower L. Dots more than 45° off are not drawn.</em>
 </p>
 
 - [docs/benchmark.md](docs/benchmark.md): from two dimensions to three, step by step with animations;

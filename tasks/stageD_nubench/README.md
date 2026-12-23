@@ -5,8 +5,9 @@ telescope in three dimensions, with the events of a **benchmark**: the same data
 good is your network, compared with those of researchers? And can one network work in telescopes that it has never seen?
 
 <p align="center"><img src="../../docs/img/benchmark/more_events.gif" width="760" alt="Animation: a target with one dot per neutrino, the middle is the right direction; the more events a network has learned from, the closer the dots lie to the middle; next to it the typical error against the number of events, with the results of four networks of the paper">
-<br><em>Every dot is one neutrino, and the middle is the right direction. The network is always the same, only the
-number of neutrinos that it has learned from grows. Dashed: the networks of the paper.</em></p>
+<br><em>Every dot is one neutrino above 1000 GeV that made a muon, and the middle is the right direction. The network is
+always the same, only the number of neutrinos that it has learned from grows. Dashed: the networks of the paper. Dots
+more than 30° off are not drawn.</em></p>
 
 - **Core tasks:** D1 to D4 (about 4 hours). **Bonus:** DB.
 - **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its
@@ -154,8 +155,9 @@ Yours has 159 000 weights. What would you try first to climb higher? Name two id
 has learned in four of them. Flower L is new for it.</em></p>
 
 <p align="center"><img src="../../docs/img/benchmark/a_new_telescope.gif" width="760" alt="Animation: two networks look for directions in five telescopes, one target for each; the dots of the specialist lie near the middle only in its own telescope, those of the network with experience in all five">
-<br><em>Every dot is one neutrino, and the middle is the right direction. The first network has learned only in Flower L
-and gets lost elsewhere. The second one has learned in the four others, and it also finds its way in Flower L.</em></p>
+<br><em>Every dot is one neutrino above 1000 GeV that made a muon, and the middle is the right direction. The first
+network, the ready one of D3, has learned only in Flower L and gets lost elsewhere. The second one has learned in the
+four others, and it also finds its way in Flower L. Dots more than 45° off are not drawn.</em></p>
 
 **Goal:** a small **foundation model**. One network learns from many telescopes. When it and a special network then learn
 from the same events of one telescope, it is the better one. It even finds its way in a telescope that it has never seen,
