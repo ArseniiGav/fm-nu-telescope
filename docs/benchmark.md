@@ -70,6 +70,11 @@ million events. The first one has seen only Flower L. There it is typically 3° 
 only 3° off, too, although it has never seen an event there. The numbers are for neutrinos above 1000 GeV that made a
 muon.
 
+**Why 70° in Flower XL?** It looks like Flower L, but it is four times as wide. Most of its modules stand at places that
+the first network has never seen, and a network does not know what to do with numbers far from those of its examples.
+Move every event to the middle of the telescope, and the same network is only 3° off there, too. In Triangle and Cluster
+this does not help: there the network is really lost.
+
 <p align="center"><img src="img/benchmark/own_events.gif" width="760" alt="Animation: two targets, one for a network that learns Flower L from scratch and one for a network with experience; with more and more own events the dots of both come closer to the middle; in the plot the error of the network with experience is always smaller"></p>
 
 **Better at home, too.** Now both networks learn from the same events of Flower L. One starts from scratch, the other
