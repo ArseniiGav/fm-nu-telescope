@@ -70,7 +70,7 @@ ball.</em></p>
 
 **Goal:** see what a telescope records in three dimensions, and find the number that your network has to beat.
 
-**Data:** the test events.
+**Data:** the test events. They come from the telescope Flower L, and so do the training events.
 
 **From the package:** `show_event`, `linefit`, `median_error`, all from `nutel.nubench`.
 
@@ -166,8 +166,8 @@ network in a telescope of its own, and it also works in telescopes that it has n
 **At the meeting.** *Figure:* the errors of both networks against the number of strings (D4.4). *Why:* why does one
 train one network for many telescopes, and not a special network for each of them?
 
-**D4.1** *(easy)* Look at the five telescopes in the first picture. What is different, and what is the same everywhere?
-Which one is most like Flower L?
+**D4.1** *(easy)* Look at the five telescopes in the first picture of D4 on the sheet. What is different, and what is the
+same everywhere? Which one is most like Flower L?
 
 **D4.2** *(easy)* The new network has learned in the four other telescopes. It has never seen a neutrino in Flower L.
 Guess first: is it better or worse there than your network, which has learned from 20 000 neutrinos in Flower L? Then
