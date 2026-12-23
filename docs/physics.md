@@ -3,9 +3,10 @@
 "Light in the Deep" is a two-dimensional neutrino telescope simulated from first principles. A muon track, a cascade
 or both cross a vertical slice of water or ice instrumented with strings of optical modules; every Cherenkov photon is
 tracked through the medium until it is detected, absorbed or lost, and the modules record hits and pulses. This page
-defines the model as implemented in `nutel.toy` (since version 0.1.0), with the derivations that the tasks use. The
-defaults are those of the `full` preset in water. The data files are described in [data_format.md](data_format.md),
-and the literature values behind the defaults, with their sources, in [references.md](references.md).
+defines the model as implemented in `nutel.toy` (since version 0.1.0), with its derivations. For a first look with
+animations and without formulas see [light.md](light.md). The defaults are those of the `full` preset in water. The data
+files are described in [data_format.md](data_format.md), and the literature values behind the defaults, with their
+sources, in [references.md](references.md).
 
 ## Units and coordinates
 
@@ -262,7 +263,8 @@ energy where its light emission starts) is log-uniform in $[10^2, 10^4]$ GeV.
 
 Neutrinos are generated isotropically: up-going and down-going alike. In a real telescope the Earth absorbs
 up-going neutrinos only at the highest energies (above tens of TeV), while atmospheric muons, which cannot cross the
-Earth, arrive only from above, about $10^6$ times more often than the neutrino-induced muons (task T5.5).
+Earth, arrive only from above, up to $10^6$ times more often than the neutrino-induced muons
+([arXiv:1806.05696](https://arxiv.org/abs/1806.05696), section 3.3).
 
 ### Energy spectrum, reweighting and acceptance
 
@@ -346,7 +348,7 @@ emitting) when its energy falls below $E_\mathrm{stop}$: on average a muon of en
 $x \approx b^{-1} \ln(1 + bE/a)$, about 380 m at 100 GeV and 2.5 km at 1 TeV, so low-energy tracks can stop inside the
 generation box (`truth.stopped`). The `stochastic` switch turns off the bursts only, not $a$. Because a burst
 takes a fraction of the current energy, a brighter track (more and larger bursts) means a higher muon energy: the
-energy deposited in the detector is a lower bound of the muon energy and its rate per meter a proxy of $E$ (task T3.5).
+energy deposited in the detector is a lower bound of the muon energy and its rate per meter a proxy of $E$.
 For ice, the Muon Monte Carlo fit gives $a = 0.259$ GeV/mwe and $b = 0.363 \times 10^{-3}$ /mwe, i.e.
 $a \approx 0.24$ GeV/m and $b \approx 3.3 \times 10^{-4}$ /m; the critical energy $a/b$ is about 710 GeV, and a
 100 GeV muon has a range of about 0.4 km. Bremsstrahlung goes roughly as $1/v$, pair production more steeply
@@ -444,8 +446,7 @@ track's light.
 **In three dimensions** the light spreads over a sphere instead of a circle: a point source gives $1/\rho^2$ and a
 track (a cone spreading over a cylinder) $1/\rho$, each times the absorption factor. In general, in $D$ dimensions a
 point source falls as $\rho^{-(D-1)}$ and a line source as $\rho^{-(D-2)}$. The toy is two-dimensional, so its light
-falls off more slowly with distance than in a real telescope; this is an intended limitation, and task T2.2 measures
-the two-dimensional laws.
+falls off more slowly with distance than in a real telescope; this is an intended limitation.
 
 Scattering moves light from the direct peak into a late tail of the time residuals and, for a small
 $\lambda_\mathrm{eff}$ (ice), spreads it over more modules.
@@ -571,7 +572,7 @@ and prints the ranges.
 
 A multi-detector data set holds $K$ sampled detectors and distributes the events over them (uniformly by default).
 Every event carries its `geometry_index`; the hits and pulses carry module positions in meters, so one model can read
-every layout. With the `fixed_*` options the same event is seen by $K$ detectors (task T4.5).
+every layout. With the `fixed_*` options the same event is seen by $K$ detectors.
 
 ## Reproducibility
 

@@ -16,9 +16,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1        :: PowerShell
 ```
 
-If `python` is not found, use `py` instead. Every `nutelsim` command of [tasks/stageA_toy/](../tasks/stageA_toy/README.md)
-is a single line and works in any shell; `python examples/make_task_data.py` makes all the data sets of the tasks in
-one go.
+If `python` is not found, use `py` instead.
 [WSL](https://learn.microsoft.com/windows/wsl/) gives a Linux shell on Windows if you prefer bash.
 
 ## Which PyTorch
@@ -72,11 +70,10 @@ with `uv venv --seed`), since `python -m pip` fails there and a bare `pip` would
 
 ## On a cluster
 
-A laptop is enough for stage A; a cluster helps for large samples and for the multi-detector data sets of the later
-stages (see [examples/cluster](../examples/cluster/README.md)). Load the cluster's Python module (if there is one)
-before you create the environment. Put the environment (about 1.5 GB with the CPU build of PyTorch) and the data (0.5
-GB for the tasks) on a work or scratch file system, not in a small home directory. Run the simulations in a job or an
-interactive session, not on the login node.
+A laptop is enough for the tasks of all stages; a cluster helps for large samples (see
+[examples/cluster](../examples/cluster/README.md)). Load the cluster's Python module (if there is one) before you create
+the environment. Put the environment (about 1.5 GB with the CPU build of PyTorch) and the data on a work or scratch file
+system, not in a small home directory. Run the simulations in a job or an interactive session, not on the login node.
 
 ## Notebooks and kernels
 

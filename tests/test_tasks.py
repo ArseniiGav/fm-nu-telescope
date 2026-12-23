@@ -8,6 +8,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SHEETS = {
+    "stageA_toy": "00_light.ipynb",
     "stageB_networks": "01_networks.ipynb",
     "stageC_telescopes": "02_many_telescopes.ipynb",
     "stageD_nubench": "03_nubench.ipynb",

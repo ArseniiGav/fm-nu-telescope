@@ -7,15 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- `nutel.toy.water.show_photons`: one event with the way of every photon.
-- `docs/light.md`: how a telescope sees a neutrino, with seven animations.
-
-### Changed
-
-- `show_event` draws a star where a neutrino met a nucleus, and no track for a cascade.
-
 ## [0.4.0] - 2026-12-23
 
 Stage D: a benchmark in three dimensions.
@@ -92,7 +83,7 @@ Stage B: a network learns to read light.
 
 ## [0.1.0] - 2026-10-29
 
-Stage A: the toy "Light in the Deep".
+Stage A: the toy "Light in the Deep". Renewed on 2026-12-24 with simpler tasks, a notebook and a page with animations.
 
 ### Added
 
@@ -104,11 +95,22 @@ Stage A: the toy "Light in the Deep".
   multi-detector data sets.
 - HDF5 data format with configuration and provenance, `merge` and noise augmentation; the `nutelsim` command line.
 - Analysis helpers: event features, LineFit and charge-based energy, event displays, photon paths and animations.
-- Documentation, student tasks T0-T5 in [tasks/stage_a/](tasks/stage_a/README.md) (index of the stages:
-  [tasks/README.md](tasks/README.md)) and tests.
+- `nutel.toy.water.show_photons`: one event with the way of every photon.
+- `docs/light.md`: how a telescope sees a neutrino, with seven animations.
+- `notebooks/00_light.ipynb`: the code for the tasks of stage A.
+- `tasks/stageA_toy/`: the tasks of stage A, A1 to A4 and the bonus AB, with fixed question IDs.
+- Documentation, an index of the tasks ([tasks/README.md](tasks/README.md)) and tests.
 
-[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.4.0...HEAD
+### Changed on 2026-12-24
+
+- The tasks A1 to A4 and the bonus AB took the place of
+  [T0 to T5](https://github.com/ArseniiGav/fm-nu-telescope/blob/9201133/tasks/stageA_toy/README.md). They take one week,
+  all the code stands in the notebook, and no data files are needed.
+- `show_event` draws a star where a neutrino met a nucleus, and no track for a cascade.
+- `examples/make_task_data.py` and `notebooks/00_quickstart.ipynb`, which belonged to the old tasks, are gone.
+
+[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.1.0...HEAD
 [0.4.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.1.0...v0.2.0
+[0.2.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/39fb978...v0.2.0
 [0.1.0]: https://github.com/ArseniiGav/fm-nu-telescope/releases/tag/v0.1.0

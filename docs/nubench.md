@@ -5,7 +5,7 @@ data sets of muon-neutrino interactions in six detector geometries, with the tru
 response as pulses, and the predictions of four reconstruction models. Everything on this page is taken from the
 paper (R. F. Ørsøe et al., [arXiv:2511.13111](https://arxiv.org/abs/2511.13111), version 3 of 26 February 2026) and
 from its repository [graphnet-team/NuBench](https://github.com/graphnet-team/NuBench). Stage D of this project
-uses it; the toy of this repository is built so that its concepts map onto it (task T0.4 writes that map).
+uses it; the toy of this repository is built so that its concepts map onto it.
 
 ## The seven data sets
 

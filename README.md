@@ -33,7 +33,7 @@ finally to the open benchmark NuBench. The repository `fm-nu-telescope` holds th
 
 | stage | content | status |
 |-------|---------|--------|
-| A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks ([tasks](tasks/stageA_toy/README.md)) | released (0.1.0) |
+| A     | **Light in the Deep**: a muon makes light in the water, and two straight lines tell where it came from; tracks and cascades, sea and ice, energy and direction ([tasks](tasks/stageA_toy/README.md)) | released (0.1.0) |
 | B     | **A network learns to read light**: the basics of machine learning, and a transformer that finds the direction of a muon and learns by itself to ignore the noise ([tasks](tasks/stageB_networks/README.md)) | released (0.2.0) |
 | C     | **One network for many telescopes**: a foundation model on the toy, trained on many detectors, learns a new one from few events ([tasks](tasks/stageC_telescopes/README.md)) | released (0.3.0) |
 | D     | **A benchmark in three dimensions**: the same network with events of NuBench, the open benchmark for neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)), compared with four networks of researchers, and a small foundation model: one network for many telescopes ([tasks](tasks/stageD_nubench/README.md)) | released (0.4.0) |
@@ -116,7 +116,7 @@ features = event_features(data)  # hand-made features, one value per event
 ```
 
 [examples/quickstart.py](examples/quickstart.py) is a complete short script, and
-[notebooks/00_quickstart.ipynb](notebooks/00_quickstart.ipynb) a guided first look at the data.
+[notebooks/00_light.ipynb](notebooks/00_light.ipynb) a first look at the telescope with many pictures.
 
 ## Physics presets and options
 
@@ -175,10 +175,9 @@ The hits and the pulses mirror the two levels of NuBench. Types, shapes, units a
 
 One directory per stage, indexed in [tasks/README.md](tasks/README.md):
 
-- Stage A, [tasks/stageA_toy/](tasks/stageA_toy/README.md): set-up and the NuBench dictionary (T0), the prior (T1), the
-  light and the detector response (T2), the physics ladder (T3) and event displays (T4), plus a bonus on the way to
-  reconstruction, including a first multi-detector data set (T5). The data can be made on any operating system with
-  `python examples/make_task_data.py`. [docs/nubench.md](docs/nubench.md) shows NuBench in one page.
+- Stage A, [tasks/stageA_toy/](tasks/stageA_toy/README.md): how a muon makes light (A1), what the water does with it (A2),
+  what an event was (A3) and where it came from (A4), plus the bonus tasks AB1 and AB2. The notebook simulates all events
+  itself.
 - Stage B, [tasks/stageB_networks/](tasks/stageB_networks/README.md): what machine learning is (B0), an event as a list of
   pulses and the number to beat (B1), a network that learns directions (B2), and what it looks at (B3), plus the bonus
   tasks BB1 and BB2. The data can be made with `python examples/make_network_data.py`.
@@ -189,6 +188,39 @@ One directory per stage, indexed in [tasks/README.md](tasks/README.md):
   network with one dimension more (D2), its place among the networks of the paper (D3), and one network for many
   telescopes (D4), plus the bonus tasks DB1 and DB2. The data can be fetched with
   `python examples/make_nubench_data.py`.
+
+## Stage A: Light in the Deep
+
+A muon flies through the telescope and makes light. On its way through the water most of this light gets lost, some of it
+is scattered, and noise joins it. The students follow single photons, compare the sea with ice, tell tracks from
+cascades, read the energy of a cascade off its light, and find the direction of a muon with two straight lines. All events
+are simulated in the notebook, in seconds.
+
+<p align="center">
+  <img src="docs/img/light/four_waters.gif" width="794" alt="Animation: the same muon in four telescopes; in clear water its photons fly on straight, with absorption most of them end on the way, with scattering some of them turn, and with noise red modules flash at random">
+  <br>
+  <em>The same muon four times. Every dot is a photon. From picture to picture one thing more happens: first nothing, then
+  the water absorbs light, then it scatters light, and in the end there is noise (red).</em>
+</p>
+
+- [docs/light.md](docs/light.md): how a telescope sees a neutrino, step by step with animations;
+  [docs/physics.md](docs/physics.md): the whole model with its formulas
+- [notebooks/00_light.ipynb](notebooks/00_light.ipynb): the code of the core tasks
+- [tasks/stageA_toy/](tasks/stageA_toy/README.md): the tasks A1 to A4 and the bonus AB
+
+```python
+import numpy as np
+
+from nutel.toy import linefit, preset, simulate
+from nutel.toy.water import show_event, show_photons
+
+muon = {"type": "track", "angle": np.radians(-30), "x0": 0, "z0": 0, "t0": 1500, "energy": 1000}
+event = simulate(muon, config=preset("full", noise_rate=0), seed=136, save_paths=1)  # a quiet night: without noise
+show_photons(event, 0)  # the way of every photon
+p = event.pulses
+arrow = linefit(p.x, p.z, p.t, p.charge)  # the simple method: two straight lines
+show_event(event, 0, truth=True, directions={"simple method": arrow.angle})
+```
 
 ## Stage B: a network learns to read light
 

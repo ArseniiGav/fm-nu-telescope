@@ -92,7 +92,7 @@ first. The merged file keeps the provenance of every shard.
 
 ## Good practice
 
-- Measure the time and memory of one shard first (task T0.3) and size the jobs from that.
+- Measure the time and memory of one shard first and size the jobs from that.
 - Do not run simulations on the login node; use jobs or an interactive session.
 - Use separate seed ranges for data sets that must be independent (e.g. `BASE_SEED=1000` for training and
   `BASE_SEED=2000` for testing, with fewer than 1000 shards each). The same seed gives the same events.
