@@ -164,6 +164,14 @@ def test_a_muon_from_outside_has_no_star(data):
         assert len(stars(show_event(data, i, truth=True))) == 0
 
 
+@pytest.mark.filterwarnings("error")
+def test_a_muon_outside_of_the_picture_needs_no_legend():
+    event = {"type": "track", "angle": np.pi / 2, "x0": -215, "z0": 0, "t0": 1500, "energy": 1000}
+    ax = show_event(simulate(event, seed=1, device="cpu"), 0, truth=True)
+    assert true_track(ax) is None
+    assert ax.get_legend() is None
+
+
 def test_an_event_without_pulses_says_so(data):
     nothing = data.keep_pulses(np.zeros(len(data.pulses), dtype=bool))
     with pytest.raises(ValueError, match="event 0 has no pulses"):

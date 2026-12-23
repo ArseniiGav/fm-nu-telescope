@@ -104,6 +104,8 @@ def draw_arrow(ax: Axes, tail: np.ndarray, tip: np.ndarray, name: str, number: i
 
 
 def draw_legend(ax: Axes, columns: int = 5) -> None:
-    """Legend above the picture, on the right."""
+    """Legend above the picture, on the right, if there is anything to explain."""
+    if not ax.get_legend_handles_labels()[0]:
+        return  # for example a muon that has passed outside of the picture
     style = {"facecolor": "#0d2740", "edgecolor": "none", "labelcolor": "white", "fontsize": 8, "framealpha": 1}
     ax.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncols=columns, columnspacing=1.2, **style)
