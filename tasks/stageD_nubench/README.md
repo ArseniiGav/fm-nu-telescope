@@ -59,6 +59,7 @@ The words of [stage B](../stageB_networks/README.md#words) and [stage C](../stag
 | energy | how much energy the neutrino had, in GeV. A proton at rest has about 1 GeV |
 | direction in space | an arrow with three numbers: how far to x, to y, and up |
 | special network | here: a network that has learned in one telescope only, like yours in D2 |
+| network with experience | here: a network that has learned in other telescopes before |
 
 ---
 
@@ -149,8 +150,8 @@ Yours has 159 000 weights. What would you try first to climb higher? Name two id
 ## D4 One network for many telescopes (about 1 hour)
 
 <p align="center"><img src="../../docs/img/benchmark/five_telescopes.gif" width="760" alt="Animation: five telescopes side by side at the same scale, from three strings to 1211; in each of them the light of one event appears; Flower L has a frame, it is new for the network">
-<br><em>Five telescopes of NuBench at the same scale, each with the light of one event. The new network learns in four
-of them. Flower L stays new for it.</em></p>
+<br><em>Five telescopes of NuBench at the same scale, each with the light of one event. The network with experience
+has learned in four of them. Flower L is new for it.</em></p>
 
 <p align="center"><img src="../../docs/img/benchmark/a_new_telescope.gif" width="760" alt="Animation: two networks look for directions in five telescopes, one target for each; the dots of the specialist lie near the middle only in its own telescope, those of the network with experience in all five">
 <br><em>Every dot is one neutrino, and the middle is the right direction. The first network has learned only in Flower L
@@ -169,12 +170,12 @@ train one network for many telescopes, and not a special network for each of the
 **D4.1** *(easy)* Look at the five telescopes in the first picture of D4 on the sheet. What is different, and what is the
 same everywhere? Which one is most like Flower L?
 
-**D4.2** *(easy)* The new network has learned in the four other telescopes. It has never seen a neutrino in Flower L.
-Guess first: is it better or worse there than your network, which has learned from 20 000 neutrinos in Flower L? Then
-test it.
+**D4.2** *(easy)* The network with experience has learned in the four other telescopes. It has never seen a neutrino in
+Flower L. Guess first: is it better or worse there than your network, which has learned from 20 000 neutrinos in Flower
+L? Then test it.
 
-**D4.3** *(easy)* A fair contest at home: now the new network learns from the same 20 000 neutrinos of Flower L as
-yours, also for five epochs. Which of the two is better, and why?
+**D4.3** *(easy)* A fair contest at home: now the network with experience learns from the same 20 000 neutrinos of Flower
+L as yours, also for five epochs. Which of the two is better, and why?
 
 **D4.4** *(easy)* Build your own telescope: take strings away from Flower L. How good are both networks in it, and in
 which telescope would you use a special network?
