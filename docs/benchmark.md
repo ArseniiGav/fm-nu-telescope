@@ -17,7 +17,8 @@ neutrino flew.
 **Two kinds of events.** A neutrino is invisible until it meets a nucleus of the water. Then it can become a **muon**,
 which flies on, and its light makes a long **track**. In the other events the neutrino only knocks particles out of the
 nucleus and flies away, invisible as before. The particles stop after a few meters, and their light spreads from there
-like a ball: a **cascade**.
+like a ball: a **cascade**. The ball is not the same on all sides, though: most of the light flies forward. So a network
+can find the direction of these events, too.
 
 **One row per module.** A module can record dozens of pulses in one event. Here they are added up: the time of the
 first light, and all the charge. So an event is a list again, with x, y, z, time and charge in every row. The noise has
