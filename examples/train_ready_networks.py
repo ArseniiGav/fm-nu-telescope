@@ -5,13 +5,18 @@ You do not need this script to use them. It documents how they were made::
     python examples/train_ready_networks.py --only one-telescope
     python examples/train_ready_networks.py --only 64-telescopes
     python examples/train_ready_networks.py --only nubench --pieces FOLDER
+    python examples/train_ready_networks.py --only four-telescopes --pieces FOLDER
 
 * ``one-telescope``: a transformer that has seen 100 000 tracks in the default telescope;
 * ``64-telescopes``: the same network, trained on 100 000 tracks in 64 different telescopes of the default family;
-* ``nubench``: the same network in space, trained on 1 000 000 events of the benchmark NuBench. They are the training
-  pieces 2 to 41 of Flower L: unpack the archive of the benchmark (68.9 GB, see ``docs/nubench.md``) into the folder.
+* ``nubench``: the same network in space, trained on 1 000 000 events of the benchmark NuBench, all in Flower L;
+* ``four-telescopes``: the same again, trained on 1 000 000 events in four other telescopes of the benchmark, 250 000
+  each: Triangle, Cluster, Hexagon and Flower XL.
 
-With a GPU the first two take a few minutes and the last one an hour, without one much longer.
+The last two need training pieces of the benchmark (:data:`PIECES`). Unpack them from the archives (see
+``docs/nubench.md``) into the folder, one folder per telescope: ``FOLDER/flower_l/merged_photons/`` and
+``FOLDER/flower_l/mc_truth/``. With a GPU the first two networks take a few minutes and the others up to an hour,
+without one much longer.
 """
 
 from __future__ import annotations
@@ -63,8 +68,11 @@ def many_telescopes(seed: int, n_telescopes: int = 64) -> SimData:
 #: How to make the tracks of the toy, and the seed (other seeds than those of the data of the tasks).
 TRACKS = {"one-telescope": (one_telescope, 201), "64-telescopes": (many_telescopes, 202)}
 
-#: Training pieces of Flower L with 25 000 events each; piece 1 is that of the tasks.
-PIECES = range(2, 42)
+#: Training pieces of the benchmark with 25 000 events each. Piece 1 of Flower L is that of the tasks.
+PIECES = {
+    "nubench": {"flower_l": range(2, 42)},
+    "four-telescopes": dict.fromkeys(("triangle", "cluster", "hexagon", "flower_xl"), range(10)),
+}
 
 
 def tracks(name: str) -> PulseSet:
@@ -77,12 +85,13 @@ def tracks(name: str) -> PulseSet:
     return pulse_set(data)[bright[chosen.sort().values.numpy()]]
 
 
-def benchmark(folder: Path) -> PulseSet:
+def benchmark(name: str, folder: Path) -> PulseSet:
     """One million events of the benchmark."""
     parts = []
-    for k in PIECES:
-        pulses, truth = folder / f"merged_photons/merged_photons_{k}.parquet", folder / f"mc_truth/mc_truth_{k}.parquet"
-        parts.append(pulse_set(read_events(pulses, truth, smear=np.random.default_rng(k))))
+    for telescope, numbers in PIECES[name].items():
+        for k in numbers:
+            files = [folder / telescope / kind / f"{kind}_{k}.parquet" for kind in ("merged_photons", "mc_truth")]
+            parts.append(pulse_set(read_events(*files, smear=np.random.default_rng(k))))
     start = np.cumsum([0] + [len(part.tokens) for part in parts[:-1]]).tolist()
     return PulseSet(
         tokens=torch.cat([part.tokens for part in parts]),
@@ -95,14 +104,14 @@ def benchmark(folder: Path) -> PulseSet:
 def main() -> None:
     """Get the events, train and save."""
     parser = argparse.ArgumentParser(description="Train a ready network of the package.")
-    parser.add_argument("--only", choices=[*TRACKS, "nubench"], required=True, help="the network to train")
-    parser.add_argument("--pieces", type=Path, help="folder with the unpacked archive of Flower L (for nubench)")
+    parser.add_argument("--only", choices=[*TRACKS, *PIECES], required=True, help="the network to train")
+    parser.add_argument("--pieces", type=Path, help="folder with pieces of the benchmark, one folder per telescope")
     args = parser.parse_args()
-    if args.only == "nubench" and args.pieces is None:
-        parser.error("nubench needs --pieces, the folder with the unpacked archive of Flower L")
+    if args.only in PIECES and args.pieces is None:
+        parser.error(f"{args.only} needs --pieces, a folder with pieces of the benchmark")
     start = time.perf_counter()
-    if args.only == "nubench":
-        pulses, options = benchmark(args.pieces), {"dimensions": 3}
+    if args.only in PIECES:
+        pulses, options = benchmark(args.only, args.pieces), {"dimensions": 3}
         training = {"epochs": 10, "batch_size": 512, "lr": 2e-3}
     else:
         pulses, options = tracks(args.only), {}
