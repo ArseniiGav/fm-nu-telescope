@@ -9,10 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `examples/make_telescope_data.py`: tracks in 32 telescopes and in one large, sparse telescope.
-- `docs/many_telescopes.md`: one network for many telescopes, with four animations.
-- `notebooks/02_many_telescopes.ipynb`: the code for the tasks of stage C.
-- `tasks/stageC_telescopes/`: the tasks of stage C, C1 to C3 and the bonus CB, with fixed question IDs.
 - Networks for telescopes in space: `Transformer(dimensions=3)` and `predict_direction`. Flat networks give the same
   results as before.
 - `nutel.nubench`: two small pieces of the benchmark NuBench (`fetch`, `read_events`, `load`), the simple method in space
@@ -27,6 +23,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   animations.
 - `notebooks/03_nubench.ipynb`: the code for the tasks of stage D.
 - `tasks/stageD_nubench/`: the tasks of stage D, D1 to D4 and the bonus DB, with fixed question IDs.
+
+## [0.3.0] - 2026-12-23
+
+Stage C: one network for many telescopes.
+
+### Added
+
+- `examples/make_telescope_data.py`: tracks in 32 telescopes and in one large, sparse telescope.
+- `docs/many_telescopes.md`: one network for many telescopes, with four animations.
+- `notebooks/02_many_telescopes.ipynb`: the code for the tasks of stage C.
+- `tasks/stageC_telescopes/`: the tasks of stage C, C1 to C3 and the bonus CB, with fixed question IDs.
 
 ## [0.2.0] - 2026-12-23
 
@@ -82,6 +89,7 @@ Stage A: the toy "Light in the Deep".
 - Documentation, student tasks T0-T5 in [tasks/stage_a/](tasks/stage_a/README.md) (index of the stages:
   [tasks/README.md](tasks/README.md)) and tests.
 
-[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ArseniiGav/fm-nu-telescope/releases/tag/v0.1.0

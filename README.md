@@ -35,7 +35,7 @@ finally to the open benchmark NuBench. The repository `fm-nu-telescope` holds th
 |-------|---------|--------|
 | A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks ([tasks](tasks/stageA_toy/README.md)) | released (0.1.0) |
 | B     | **A network learns to read light**: the basics of machine learning, and a transformer that finds the direction of a muon and learns by itself to ignore the noise ([tasks](tasks/stageB_networks/README.md)) | released (0.2.0) |
-| C     | **One network for many telescopes**: a foundation model on the toy, trained on many detectors, learns a new one from few events ([tasks](tasks/stageC_telescopes/README.md)) | next |
+| C     | **One network for many telescopes**: a foundation model on the toy, trained on many detectors, learns a new one from few events ([tasks](tasks/stageC_telescopes/README.md)) | released (0.3.0) |
 | D     | **A benchmark in three dimensions**: the same network in space, with events of NuBench, the open benchmark for neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)), compared with four networks of researchers, and a small foundation model: one network for many telescopes ([tasks](tasks/stageD_nubench/README.md)) | next |
 
 The index of the tasks, with the documentation and the guided notebook of every stage, is
