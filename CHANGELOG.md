@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `nutel.toy.water.show_photons`: one event with the way of every photon.
+
 ### Changed
 
 - `show_event` draws a star where a neutrino met a nucleus, and no track for a cascade.

@@ -103,7 +103,7 @@ def draw_arrow(ax: Axes, tail: np.ndarray, tip: np.ndarray, name: str, number: i
     ax.plot([], [], color=color, lw=2.6, label=name)
 
 
-def draw_legend(ax: Axes) -> None:
+def draw_legend(ax: Axes, columns: int = 5) -> None:
     """Legend above the picture, on the right."""
     style = {"facecolor": "#0d2740", "edgecolor": "none", "labelcolor": "white", "fontsize": 8, "framealpha": 1}
-    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncols=5, columnspacing=1.2, **style)
+    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncols=columns, columnspacing=1.2, **style)

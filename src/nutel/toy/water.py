@@ -8,8 +8,8 @@
     show_event(data, 12, truth=True, noise=True)             # what really happened: noise is red
     show_event(data, 12, truth=True, directions={"network": angle[12]})  # an answer as an arrow
 
-The displays of :mod:`nutel.toy.plot` show charges and times with exact scales; this one is made for a first look. It
-needs matplotlib.
+:func:`show_photons` shows the way of every photon as well. The displays of :mod:`nutel.toy.plot` have exact scales for
+charges and times; these two are made for a first look. They need matplotlib.
 """
 
 from __future__ import annotations
@@ -34,13 +34,19 @@ from nutel._water import (
 )
 
 from .config import C_VACUUM
-from .data import SimData, Truth
+from .data import PointType, SimData, Truth
 from .events import CASCADE, STARTING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
 
-__all__ = ["show_event"]
+__all__ = ["show_event", "show_photons"]
+
+#: The way of a photon that a module has caught, on the straight way or after a detour, and of a lost one.
+CAUGHT, DETOUR, LOST = LIGHT, "#ff9f43", "#9fb6cb"
+
+#: Largest number of lost photons in a picture.
+MAX_LOST = 2000
 
 
 def show_event(
@@ -111,6 +117,56 @@ def show_event(
     if noise or truth or directions:
         draw_legend(ax)
     ax.set_title(f"event {i}: {len(pulses)} pulses", fontsize=10, loc="left")
+    return ax
+
+
+def show_photons(data: SimData, i: int, *, ax: Axes | None = None) -> Axes:
+    """Draw event ``i`` with the way of every photon.
+
+    A yellow line is a photon that a module has caught, an orange one was scattered before, on a detour. The gray ones
+    are lost: most of them have been absorbed. Modules that have seen nothing but noise are red. The data set must hold
+    the ways of the photons: ``simulate(..., save_paths=1)`` keeps them for the first event.
+
+    Parameters
+    ----------
+    data, i
+        A data set and the number of the event.
+    ax
+        Axes to draw into. ``None`` makes a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes. The title says how many photons the modules have caught.
+    """
+    from matplotlib.collections import LineCollection
+    from matplotlib.colors import to_rgb
+
+    ways = None if data.paths is None else data.paths.of_event(int(data.truth.event_id[i]))
+    if data.paths is None or ways is None or len(ways) == 0:
+        raise ValueError(f"event {i} has no photon paths: simulate it with save_paths={i + 1}")
+    ax, low, high = _draw_telescope(ax, data.detector(i).geometry)
+    _draw_truth(ax, data.truth, i, low, high, 0.5 * (low + high))
+
+    caught, detour = data.paths.fate[ways] == PointType.DETECT, data.paths.n_scatter[ways] > 0
+    lost = np.random.default_rng(0).permutation(ways[~caught])[:MAX_LOST]
+    for name, which, shade, width, opacity in (
+        ("lost", lost, LOST, 0.5, 0.35),
+        ("after a detour", ways[caught & detour], DETOUR, 1.3, 0.9),
+        ("caught", ways[caught & ~detour], CAUGHT, 1.3, 0.9),
+    ):
+        lines = [np.stack(data.paths.polyline(int(k))[:2], axis=1) for k in which]
+        ax.add_collection(LineCollection(lines, colors=shade, lw=width, alpha=opacity, zorder=2.5), autolim=False)
+        ax.plot([], [], color=shade, lw=1.5, label=name)
+
+    pulses = data.pulses.of_event(i)
+    dark = _noise_only(pulses)
+    color = np.where(dark[:, None], to_rgb(NOISE), to_rgb(LIGHT))
+    draw_pulses(ax, pulses.position, pulses.t, _size(pulses), color, levels(None, len(pulses)))
+    if dark.any():
+        ax.plot([], [], "o", color=NOISE, ms=5, label="noise")
+    draw_legend(ax, columns=3)
+    ax.set_title(f"{caught.sum()} of {len(ways)} photons caught", fontsize=10, loc="left")
     return ax
 
 

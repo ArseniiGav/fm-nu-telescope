@@ -7,7 +7,8 @@ matplotlib = pytest.importorskip("matplotlib")
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from nutel.toy.water import show_event  # noqa: E402
+from nutel.toy import preset, simulate  # noqa: E402
+from nutel.toy.water import show_event, show_photons  # noqa: E402
 
 RED, YELLOW = np.array([1.0, 0.32, 0.32]), np.array([1.0, 0.84, 0.42])
 
@@ -172,3 +173,53 @@ def test_an_event_without_pulses_says_so(data):
 def test_it_draws_into_given_axes(data):
     _, ax = plt.subplots()
     assert show_event(data, 0, ax=ax) is ax
+
+
+@pytest.fixture(scope="module")
+def muon():
+    """One muon in water with noise, and the ways of its photons."""
+    event = {"type": "track", "angle": -0.5, "x0": 0, "z0": 0, "t0": 1500, "energy": 500}
+    return simulate(event, config=preset("full"), seed=1, save_paths=1, device="cpu")
+
+
+def ways(ax):
+    """The lines of the photons by name."""
+    color = {line.get_label(): matplotlib.colors.to_rgb(line.get_color()) for line in ax.lines}
+    lines = [c for c in ax.collections if isinstance(c, matplotlib.collections.LineCollection)]
+    return {
+        name: next(c.get_segments() for c in lines if np.allclose(c.get_color()[0][:3], color[name]))
+        for name in ("caught", "after a detour", "lost")
+    }
+
+
+def test_the_photons_are_those_of_the_simulation(muon):
+    ax, count = show_photons(muon, 0), muon.photons
+    drawn = {name: len(lines) for name, lines in ways(ax).items()}
+    assert drawn["caught"] == count.n_detected_direct[0]
+    assert drawn["after a detour"] == count.n_detected_scattered[0]
+    assert drawn["lost"] == count.n_emitted[0] - count.n_detected[0]
+    assert ax.get_title(loc="left") == f"{count.n_detected[0]} of {count.n_emitted[0]} photons caught"
+
+
+def test_a_caught_photon_ends_at_a_module_and_flies_straight_without_a_detour(muon):
+    lines, geometry = ways(show_photons(muon, 0)), muon.geometry(0)
+    assert all(len(way) == 2 for way in lines["caught"])
+    assert all(len(way) > 2 for way in lines["after a detour"])
+    for way in lines["caught"] + lines["after a detour"]:
+        away = np.hypot(*(geometry.positions - way[-1]).T).min()
+        assert away == pytest.approx(geometry.radius, abs=1e-3)
+
+
+def test_noise_stands_in_the_legend_only_if_there_is_noise(muon):
+    event = {"type": "track", "angle": -0.5, "x0": 0, "z0": 0, "t0": 1500, "energy": 500}
+    quiet = simulate(event, config=preset("full", noise_rate=0), seed=1, save_paths=1, device="cpu")
+    assert "noise" in legend(show_photons(muon, 0))
+    assert "noise" not in legend(show_photons(quiet, 0))
+
+
+def test_photons_need_their_ways(data):
+    with pytest.raises(ValueError, match="save_paths=8"):
+        show_photons(data, 7)
+    without = simulate({"type": "track", "angle": 0, "x0": 0, "z0": 0, "t0": 1500, "energy": 500}, seed=1, device="cpu")
+    with pytest.raises(ValueError, match="save_paths=1"):
+        show_photons(without, 0)
