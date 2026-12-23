@@ -2,13 +2,13 @@
 
 The telescopes of stages B and C were flat, and nobody else has worked with them. Now you take your network to a
 telescope in space, with the events of a **benchmark**: the same data and the same test for everybody. How good is your
-network, compared with those of researchers?
+network, compared with those of researchers? And can one network work in telescopes that it has never seen?
 
 <p align="center"><img src="../../docs/img/benchmark/more_events.gif" width="760" alt="Animation: a target with one dot per neutrino, the middle is the right direction; the more events a network has learned from, the closer the dots lie to the middle; next to it the typical error against the number of events, with the results of four networks of the paper">
 <br><em>Every dot is one neutrino, and the middle is the right direction. The network is always the same, only the
 number of neutrinos that it has learned from grows. Dashed: the networks of the paper.</em></p>
 
-- **Core tasks:** D1 to D3 (about 3 hours). **Bonus:** DB.
+- **Core tasks:** D1 to D4 (about 4 hours). **Bonus:** DB.
 - **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its
   "why" question (both are named under the section title).
 - The question IDs (D1.1, D1.2, ...) are fixed: we go through the answers by ID together.
@@ -38,8 +38,8 @@ once, and makes two small files:
 
 | file | what | used in |
 |---|---|---|
-| `data/nubench_train.h5` | 25 000 neutrinos with known directions, to learn from | D2 |
-| `data/nubench_test.h5` | 25 000 other neutrinos, a part of the test of the benchmark | D1 to D3 |
+| `data/nubench_train.h5` | 25 000 neutrinos with known directions, to learn from | D2, D4 |
+| `data/nubench_test.h5` | 25 000 other neutrinos, a part of the test of the benchmark | D1 to D4 |
 
 In Jupyter, first save your own copy of the notebook (File > Save Notebook As, `my_nubench.ipynb`) and work there.
 
@@ -58,6 +58,7 @@ The words of [stage B](../stageB_networks/README.md#words) and [stage C](../stag
 | event without a muon (cascade) | the neutrino leaves only a short shower of particles, and so a ball of light |
 | energy | how much energy the neutrino had, in GeV. A proton at rest has about 1 GeV |
 | direction in space | an arrow with three numbers: how far to x, to y, and up |
+| special network | here: a network that has learned in one telescope only, like yours in D2 |
 
 ---
 
@@ -144,6 +145,49 @@ Yours has 159 000 weights. What would you try first to climb higher? Name two id
 **Hints**
 - D3.1: the axis is logarithmic. A step to the left can mean half the error.
 - D3.3: think of the data, of the network, and of the training.
+
+## D4 One network for many telescopes (about 1 hour)
+
+<p align="center"><img src="../../docs/img/benchmark/five_telescopes.gif" width="760" alt="Animation: five telescopes side by side at the same scale, from three strings to 1211; in each of them the light of one event appears; Flower L has a frame, it is new for the network">
+<br><em>Five telescopes of NuBench at the same scale, each with the light of one event. The new network learns in four
+of them. Flower L stays new for it.</em></p>
+
+<p align="center"><img src="../../docs/img/benchmark/a_new_telescope.gif" width="760" alt="Animation: two networks look for directions in five telescopes, one target for each; the dots of the specialist lie near the middle only in its own telescope, those of the network with experience in all five">
+<br><em>Every dot is one neutrino, and the middle is the right direction. The first network has learned only in Flower L
+and gets lost elsewhere. The second one has learned in the four others, and it also finds its way in Flower L.</em></p>
+
+**Goal:** a small **foundation model**. One network learns from many telescopes. Then it is better than a special
+network in a telescope of its own, and it also works in telescopes that it has never seen.
+
+**Data:** 20 000 of the training events, and the test events.
+
+**From the package:** `pretrained("four-telescopes")`, `fit`, `keep_modules`.
+
+**At the meeting.** *Figure:* the errors of both networks against the number of strings (D4.4). *Why:* why does one
+train one network for many telescopes, and not a special network for each of them?
+
+**D4.1** *(easy)* Look at the five telescopes in the first picture. What is different, and what is the same everywhere?
+Which one is most like Flower L?
+
+**D4.2** *(easy)* The new network has learned in the four other telescopes. It has never seen a neutrino in Flower L.
+Guess first: is it better or worse there than your network, which has learned from 20 000 neutrinos in Flower L? Then
+test it.
+
+**D4.3** *(easy)* A fair contest at home: now the new network learns from the same 20 000 neutrinos of Flower L as
+yours, also for five epochs. Which of the two is better, and why?
+
+**D4.4** *(easy)* Build your own telescope: take strings away from Flower L. How good are both networks in it, and in
+which telescope would you use a special network?
+
+**Deliverables:** your comparison of the telescopes (D4.1); the errors in Flower L before and after the training (D4.2,
+D4.3); the errors in your own telescopes (D4.4).
+
+**Hints**
+- D4.1: the table in [docs/nubench.md](../../docs/nubench.md#the-seven-data-sets) has the distances between the strings.
+- D4.3: the call of `fit` is the same as in D2.2. Going on with the training of a ready network is the fine-tuning of
+  stage C.
+- D4.4: every module records its light on its own. So a telescope with fewer strings sees the same light in the strings
+  that it has.
 
 ## DB Bonus
 
