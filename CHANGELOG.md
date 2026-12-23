@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `nutel.toy.water.show_photons`: one event with the way of every photon.
+- `docs/light.md`: how a telescope sees a neutrino, with seven animations.
 
 ### Changed
 
