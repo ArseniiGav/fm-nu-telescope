@@ -157,8 +157,9 @@ has learned in four of them. Flower L is new for it.</em></p>
 <br><em>Every dot is one neutrino, and the middle is the right direction. The first network has learned only in Flower L
 and gets lost elsewhere. The second one has learned in the four others, and it also finds its way in Flower L.</em></p>
 
-**Goal:** a small **foundation model**. One network learns from many telescopes. Then it is better than a special
-network in a telescope of its own, and it also works in telescopes that it has never seen.
+**Goal:** a small **foundation model**. One network learns from many telescopes. When it and a special network then learn
+from the same events of one telescope, it is the better one. It even finds its way in a telescope that it has never seen,
+if this one is not too different from the others.
 
 **Data:** 20 000 of the training events, and the test events.
 

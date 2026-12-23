@@ -251,8 +251,8 @@ Real telescopes have three dimensions, and many groups work on the same question
 events and the same test for everybody. The network of stage B needs only one number more per pulse to read these
 events, and its error can be compared with those of four networks from the paper. At the end stands a small foundation
 model: a network that has learned in four telescopes of the benchmark learns a fifth one better than a network that
-starts there from scratch. The subpackage `nutel.nubench` fetches a small piece of the benchmark, reads it and draws its
-events.
+learns the same events from scratch. The subpackage `nutel.nubench` fetches a small piece of the benchmark, reads it and
+draws its events.
 
 <p align="center">
   <img src="docs/img/benchmark/a_new_telescope.gif" width="794" alt="Animation: two networks look for directions in five telescopes, one target for each; the dots of the specialist lie near the middle only in its own telescope, those of the network with experience in all five">

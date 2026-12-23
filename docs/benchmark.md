@@ -76,11 +76,11 @@ muon.
 one goes on from its experience. With 1000 own events the experience makes the error almost three times smaller, 3.4°
 instead of 9.3°. The more own events there are, the smaller is the advantage. With a million it is 2.6° against 2.9°.
 
-**Why not many special networks?** Each of them would only know the events of its own telescope. One network learns from
-all events together, because the light of a muon moves in the same way everywhere. So the telescopes help each other:
-when the events of Flower L are added to the training, the network also gets better in the four others. And a new
-telescope, which has only few events of its own, does not have to start from zero. This is the idea of a **foundation
-model**: learn once from many telescopes, then go on in each of them.
+**Why not many special networks?** Each of them would only know the events of its own telescope. But the light of a muon
+moves in the same way everywhere, so one network can learn from all events together. One that has learned in all five
+telescopes is as good in Flower L as the special one, and it works in the four others, too. And a new telescope, which
+has only few events of its own, does not have to start from zero. This is the idea of a **foundation model**: learn once
+from many telescopes, then go on in each of them.
 
 ## In the package
 
