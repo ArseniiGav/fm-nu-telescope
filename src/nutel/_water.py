@@ -89,6 +89,12 @@ def draw_track(ax: Axes, start: np.ndarray, end: np.ndarray, label: str = "true 
     ax.annotate("", xy=tuple(end), xytext=tuple(back), arrowprops=head, zorder=6)
 
 
+def draw_star(ax: Axes, place: np.ndarray) -> None:
+    """Mark the place where a neutrino met a nucleus of the water."""
+    x, y = place
+    ax.scatter([x], [y], s=170, marker="*", color="white", ec="black", lw=0.6, zorder=9, label="here it met a nucleus")
+
+
 def draw_arrow(ax: Axes, tail: np.ndarray, tip: np.ndarray, name: str, number: int) -> None:
     """Draw an answer as an arrow; ``number`` picks its color."""
     color = ARROWS[number % len(ARROWS)]

@@ -8,7 +8,17 @@ from typing import TYPE_CHECKING
 import numpy as np
 from numpy.typing import ArrayLike
 
-from nutel._water import LIGHT, draw_arrow, draw_legend, draw_pulses, draw_track, draw_water, levels, time_colors
+from nutel._water import (
+    LIGHT,
+    draw_arrow,
+    draw_legend,
+    draw_pulses,
+    draw_star,
+    draw_track,
+    draw_water,
+    levels,
+    time_colors,
+)
 
 from .data import Events
 
@@ -92,19 +102,9 @@ def show_event(
         seen = inside(path[0], path[1], 0.98 * low, 0.98 * high)
         if seen is not None:
             draw_track(ax, seen[0], seen[1], label="true path of the neutrino")
-        star = seen_from(vertex[None], view, size)[0]
+        star = seen_from(vertex[None], view, size)[0][0]
         if np.all((low < star) & (star < high)):
-            ax.scatter(
-                star[:, 0],
-                star[:, 1],
-                s=170,
-                marker="*",
-                color="white",
-                ec="black",
-                lw=0.6,
-                zorder=9,
-                label="here it met a nucleus",
-            )
+            draw_star(ax, star)
     for k, (name, direction) in enumerate((directions or {}).items()):
         arrow = np.asarray(direction, dtype=np.float64)
         arrow = arrow / np.linalg.norm(arrow)

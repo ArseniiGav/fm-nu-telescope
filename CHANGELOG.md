@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `show_event` draws a star where a neutrino met a nucleus, and no track for a cascade.
+
 ## [0.4.0] - 2026-12-23
 
 Stage D: a benchmark in three dimensions.

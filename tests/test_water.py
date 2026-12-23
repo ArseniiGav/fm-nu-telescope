@@ -46,6 +46,27 @@ def track(data, i):
     return np.array([t.x0[i], t.z0[i]]), np.array([t.dir_x[i], t.dir_z[i]])
 
 
+def true_track(ax):
+    """Start and end of the true track in a picture, or None."""
+    return next((line.get_xydata() for line in ax.lines if line.get_label() == "true track"), None)
+
+
+def stars(ax):
+    """Places where a neutrino has met a nucleus."""
+    marks = [c.get_offsets() for c in ax.collections if c.get_label() == "here it met a nucleus"]
+    return np.concatenate(marks) if marks else np.empty((0, 2))
+
+
+def legend(ax):
+    """The words of the legend."""
+    return [t.get_text() for t in ax.get_legend().get_texts()]
+
+
+def of_type(data, name):
+    """Numbers of the events of one type."""
+    return np.flatnonzero(data.truth.type_name == name)
+
+
 @pytest.mark.parametrize("i", [0, 7])  # two events in two different detectors
 def test_every_pulse_is_drawn_at_its_module(data, i):
     pulses = data.pulses.of_event(i)
@@ -105,10 +126,8 @@ def test_an_arrow_stays_inside_the_picture(data, angle):
 
 
 def test_the_track_passes_through_its_anchor_and_its_head_shows_the_direction(data):
-    for i in range(len(data)):
-        ax = show_event(data, i, truth=True)
-        line = next(line for line in ax.lines if line.get_label() == "true track")
-        start, end = line.get_xydata()
+    for i in np.flatnonzero(data.truth.type_name != "cascade"):
+        start, end = true_track(show_event(data, i, truth=True))
         point, along = track(data, i)
         unit = (end - start) / np.hypot(*(end - start))
         np.testing.assert_allclose(unit, along / np.hypot(*along), atol=1e-6)  # it ends where the muon flies to
@@ -122,6 +141,26 @@ def test_an_answer_with_the_true_direction_lies_on_the_track(data):
     unit = along / np.hypot(*along)
     for end in arrows(ax)["network"]:
         assert distance(end, point, unit) < 0.1 * np.ptp(ax.get_ylim())
+
+
+def test_a_cascade_has_a_star_and_no_track(data):
+    for i in of_type(data, "cascade"):
+        ax = show_event(data, i, truth=True, noise=True)
+        np.testing.assert_allclose(stars(ax), [track(data, i)[0]])
+        assert true_track(ax) is None
+        assert "light of the cascade" in legend(ax)
+
+
+def test_a_muon_made_in_the_telescope_starts_at_the_star(data):
+    for i in of_type(data, "starting"):
+        ax = show_event(data, i, truth=True)
+        np.testing.assert_allclose(stars(ax), [track(data, i)[0]])
+        np.testing.assert_allclose(true_track(ax)[0], track(data, i)[0], rtol=1e-6)
+
+
+def test_a_muon_from_outside_has_no_star(data):
+    for i in of_type(data, "track"):
+        assert len(stars(show_event(data, i, truth=True))) == 0
 
 
 def test_an_event_without_pulses_says_so(data):

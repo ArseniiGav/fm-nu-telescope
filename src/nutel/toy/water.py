@@ -26,6 +26,7 @@ from nutel._water import (
     draw_arrow,
     draw_legend,
     draw_pulses,
+    draw_star,
     draw_track,
     draw_water,
     levels,
@@ -33,7 +34,8 @@ from nutel._water import (
 )
 
 from .config import C_VACUUM
-from .data import SimData
+from .data import SimData, Truth
+from .events import CASCADE, STARTING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -67,7 +69,8 @@ def show_event(
         Arrows to draw: a name and an angle [rad] for each. They pass through the true track, if it is drawn, and
         otherwise through the middle of the pulses.
     truth
-        Draw the true track (dashed, with an arrowhead where the muon leaves the picture).
+        Draw the true track (dashed, with an arrowhead where the muon leaves the picture), and a star where a neutrino
+        met a nucleus of the water.
     noise
         Show what the simulation knows: modules that have seen nothing but noise are red, the others yellow.
     ax
@@ -78,25 +81,20 @@ def show_event(
     matplotlib.axes.Axes
         The axes, for a title or a file: ``show_event(data, 12).figure.savefig("event.png")``.
     """
-    import matplotlib.pyplot as plt
     from matplotlib.colors import to_rgb
 
     pulses, modules = data.pulses.of_event(i), data.detector(i).geometry
     if len(pulses) == 0:
         raise ValueError(f"event {i} has no pulses: choose another one")
     level = levels(brightness, len(pulses))
-    low = np.array([modules.x.min(), modules.z.min()]) - 30.0
-    high = np.array([modules.x.max(), modules.z.max()]) + 30.0
     own_figure = ax is None
-    if ax is None:
-        height = float(np.clip(8.2 * (high - low)[1] / (high - low)[0] + 0.9, 3.0, 5.2))
-        ax = plt.subplots(figsize=(10, height), layout="constrained")[1]
-    _draw_telescope(ax, modules, low, high)
+    ax, low, high = _draw_telescope(ax, modules)
 
     time = time_colors(*_time_range(low, high))
     if noise:
         color = np.where(_noise_only(pulses)[:, None], to_rgb(NOISE), to_rgb(LIGHT))
-        for name, shade in (("light of the muon", LIGHT), ("noise", NOISE)):
+        source = "cascade" if data.truth.type[i] == CASCADE else "muon"
+        for name, shade in ((f"light of the {source}", LIGHT), ("noise", NOISE)):
             ax.plot([], [], "o", color=shade, ms=5, label=name)
     elif brightness is not None:
         color = np.tile(to_rgb(LIGHT), (len(pulses), 1))
@@ -104,21 +102,21 @@ def show_event(
         color = time.to_rgba(pulses.t)[:, :3]
         if own_figure:
             ax.figure.colorbar(time, ax=ax, label="time [ns]", shrink=0.9)
-    size = 24 + 20 * np.sqrt(pulses.charge.astype(np.float64))
-    draw_pulses(ax, pulses.position, pulses.t, size, color, level)
+    draw_pulses(ax, pulses.position, pulses.t, _size(pulses), color, level)
 
     center = np.array([np.average(v, weights=pulses.charge) for v in (pulses.x, pulses.z)])
     if truth:
-        t = data.truth
-        seen = _visible_part(np.array([t.x0[i], t.z0[i]]), np.array([t.dir_x[i], t.dir_z[i]]), low, high)
-        if seen is not None:
-            draw_track(ax, *seen)
-            center = np.mean(seen, axis=0)
+        center = _draw_truth(ax, data.truth, i, low, high, center)
     _draw_arrows(ax, center, directions or {}, low, high)
     if noise or truth or directions:
         draw_legend(ax)
     ax.set_title(f"event {i}: {len(pulses)} pulses", fontsize=10, loc="left")
     return ax
+
+
+def _size(pulses: Any) -> np.ndarray:
+    """Area of the dot of every pulse [points squared]: it grows with the charge."""
+    return np.asarray(24 + 20 * np.sqrt(pulses.charge.astype(np.float64)))
 
 
 def _time_range(low: np.ndarray, high: np.ndarray) -> tuple[float, float]:
@@ -130,8 +128,18 @@ def _time_range(low: np.ndarray, high: np.ndarray) -> tuple[float, float]:
     return max(0.0, 1750 - half), min(5000.0, 1750 + half)
 
 
-def _draw_telescope(ax: Axes, modules: Any, low: np.ndarray, high: np.ndarray) -> None:
-    """Dark water with the strings and the modules of a telescope."""
+def _draw_telescope(ax: Axes | None, modules: Any) -> tuple[Axes, np.ndarray, np.ndarray]:
+    """Draw dark water with the strings and the modules of a telescope. Return the axes and two corners of the picture.
+
+    Without ``ax`` it makes a new figure.
+    """
+    import matplotlib.pyplot as plt
+
+    low = np.array([modules.x.min(), modules.z.min()]) - 30.0
+    high = np.array([modules.x.max(), modules.z.max()]) + 30.0
+    if ax is None:
+        height = float(np.clip(8.2 * (high - low)[1] / (high - low)[0] + 0.9, 3.0, 5.2))
+        ax = plt.subplots(figsize=(10, height), layout="constrained")[1]
     draw_water(ax, low, high)
     ax.set_xlabel("x [m]")
     ax.set_ylabel("z [m]")
@@ -140,6 +148,23 @@ def _draw_telescope(ax: Axes, modules: Any, low: np.ndarray, high: np.ndarray) -
         x = modules.x[on_string]
         ax.plot([x[0], x[0]], [low[1], modules.z[on_string].max()], color="white", alpha=0.15, lw=0.8, zorder=1)
     ax.scatter(modules.x, modules.z, s=6, color="white", alpha=0.3, lw=0, zorder=2)
+    return ax, low, high
+
+
+def _draw_truth(ax: Axes, truth: Truth, i: int, low: np.ndarray, high: np.ndarray, center: np.ndarray) -> np.ndarray:
+    """Draw what really happened in event ``i``. Return the point through which an answer should pass."""
+    point, along = np.array([truth.x0[i], truth.z0[i]]), np.array([truth.dir_x[i], truth.dir_z[i]])
+    kind = truth.type[i]
+    if kind != CASCADE:
+        seen = _visible_part(point, along, low, high, start=0.0 if kind == STARTING else -np.inf)
+        if seen is not None:
+            draw_track(ax, *seen)
+            center = np.mean(seen, axis=0)
+    if kind in (STARTING, CASCADE):
+        center = point
+        if np.all((low < point) & (point < high)):
+            draw_star(ax, point)
+    return center
 
 
 def _noise_only(pulses: Any) -> np.ndarray:
@@ -151,12 +176,17 @@ def _noise_only(pulses: Any) -> np.ndarray:
     return np.asarray(light[module] == 0)
 
 
-def _visible_part(point: np.ndarray, along: np.ndarray, low: np.ndarray, high: np.ndarray) -> np.ndarray | None:
-    """Where a line enters and leaves the picture (a little inside its edge), or None if it passes by."""
+def _visible_part(
+    point: np.ndarray, along: np.ndarray, low: np.ndarray, high: np.ndarray, start: float = -np.inf
+) -> np.ndarray | None:
+    """Where a line enters and leaves the picture (a little inside its edge), or None if it passes by.
+
+    The line begins ``start`` meters after ``point``.
+    """
     edge = 0.02 * (high - low)
     with np.errstate(divide="ignore", invalid="ignore"):
         steps = np.sort([(low + edge - point) / along, (high - edge - point) / along], axis=0)
-    first, last = steps[0].max(), steps[1].min()
+    first, last = max(start, steps[0].max()), steps[1].min()
     return None if first >= last else point + np.array([[first], [last]]) * along
 
 
