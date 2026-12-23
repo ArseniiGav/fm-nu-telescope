@@ -150,6 +150,30 @@ def test_select_keeps_the_rows_of_every_event():
     assert len(events.select(np.array([True, False, False, True, False]))) == 2
 
 
+def test_a_smaller_telescope_sees_the_same_light_in_the_modules_that_it_has():
+    events = archive_module._events(*tables(), None)  # strings at x = -50 (one module) and x = 50 (two modules)
+    assert events.string.tolist() == [0, 1, 1]
+    left = events.keep_modules(events.string == 0)
+    np.testing.assert_allclose(left.modules, [[-50, 0, -10]])
+    assert left.pulses.offset.tolist() == [0, 0, 1]  # event 3 had light only on the other string
+    np.testing.assert_allclose(left.pulses.t, [90])
+    np.testing.assert_allclose(left.pulses.charge, [1 + 2])
+    np.testing.assert_array_equal(left.truth.direction, events.truth.direction)
+    every = events.keep_modules(np.ones(3, dtype=bool))
+    np.testing.assert_array_equal(every.pulses.position, events.pulses.position)
+    np.testing.assert_array_equal(every.pulses.offset, events.pulses.offset)
+
+
+def test_a_smaller_telescope_needs_an_answer_for_every_module():
+    events = archive_module._events(*tables(), None)
+    with pytest.raises(ValueError, match="each of the 3 modules"):
+        events.keep_modules([True, False])
+    with pytest.raises(ValueError, match="each of the 3 modules"):
+        events.keep_modules([0, 1, 2])  # numbers of modules instead of True and False
+    with pytest.raises(ValueError, match="places without a module"):
+        moving_light(2, seed=1).keep_modules(np.ones(12, dtype=bool))
+
+
 def test_events_come_back_from_a_file(tmp_path):
     events = moving_light(4, seed=2)
     again = nubench.load(nubench.save(events, tmp_path / "events.h5"))

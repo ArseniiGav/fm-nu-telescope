@@ -108,6 +108,42 @@ class Events:
     def __repr__(self) -> str:
         return f"Events({len(self)} events, {len(self.pulses)} modules with light)"
 
+    @property
+    def string(self) -> np.ndarray:
+        """Number of the string on which every module of the telescope hangs, ``[n_modules]``, counted from 0."""
+        return np.unique(self.modules[:, :2], axis=0, return_inverse=True)[1].ravel()
+
+    def keep_modules(self, keep: ArrayLike) -> Events:
+        """Return the same events as a smaller telescope would have seen them, one with only some of the modules.
+
+        Every module records its light on its own, so taking modules away changes nothing for the others. An event can
+        be left without any light.
+
+        Parameters
+        ----------
+        keep
+            For every module of ``modules``: True if the smaller telescope has it, too.
+
+        Examples
+        --------
+        A telescope with every second string::
+
+            smaller = events.keep_modules(events.string % 2 == 0)
+        """
+        keep = np.asarray(keep)
+        if keep.dtype != bool or keep.shape != (len(self.modules),):
+            raise ValueError(f"keep needs True or False for each of the {len(self.modules)} modules")
+        places = np.concatenate([self.modules, self.pulses.position])
+        number = np.unique(places, axis=0, return_inverse=True)[1].ravel()  # equal places, equal numbers
+        module, row = number[: len(keep)], number[len(keep) :]
+        if not np.isin(row, module).all():
+            raise ValueError("there is light at places without a module")
+        kept = np.isin(row, module[keep])
+        event = np.repeat(np.arange(len(self)), np.diff(self.pulses.offset))
+        offset = np.concatenate([[0], np.cumsum(np.bincount(event[kept], minlength=len(self)))])
+        pulses = {f.name: getattr(self.pulses, f.name)[kept] for f in fields(Pulses) if f.name != "offset"}
+        return Events(self.truth, Pulses(offset=offset, **pulses), self.modules[keep])
+
     def select(self, events: ArrayLike) -> Events:
         """Return some of the events: a boolean mask, or their numbers in any order."""
         index = np.arange(len(self))[np.asarray(events)]
