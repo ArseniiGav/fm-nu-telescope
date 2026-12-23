@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
+Stage D: a benchmark in three dimensions.
+
 ### Added
 
 - Networks for telescopes in three dimensions: `Transformer(dimensions=3)` and `predict_direction`. Flat networks give
@@ -94,7 +98,8 @@ Stage A: the toy "Light in the Deep".
 - Documentation, student tasks T0-T5 in [tasks/stage_a/](tasks/stage_a/README.md) (index of the stages:
   [tasks/README.md](tasks/README.md)) and tests.
 
-[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ArseniiGav/fm-nu-telescope/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ArseniiGav/fm-nu-telescope/releases/tag/v0.1.0
