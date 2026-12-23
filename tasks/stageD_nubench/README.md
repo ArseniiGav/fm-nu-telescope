@@ -146,6 +146,8 @@ Yours has 159 000 weights. What would you try first to climb higher? Name two id
 
 **Hints**
 - D3.1: the axis is logarithmic. A step to the left can mean half the error.
+- D3.2: not everything comes from the additional events, because the ready network has also learned for longer. With 20
+  epochs instead of five, your network would be 5° off with a muon instead of 7°.
 - D3.3: think of the data, of the network, and of the training.
 
 ## D4 One network for many telescopes (about 1 hour)
