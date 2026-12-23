@@ -4,7 +4,9 @@ The telescopes of stages B and C were flat, and nobody else has worked with them
 telescope in space, with the events of a **benchmark**: the same data and the same test for everybody. How good is your
 network, compared with those of researchers?
 
-<p align="center"><img src="../../docs/img/benchmark/more_events.gif" width="760" alt="Animation: a target with one dot per neutrino, the middle is the right direction; the more events a network has learned from, the closer the dots lie to the middle; next to it the typical error against the number of events, with the results of four networks of the paper"></p>
+<p align="center"><img src="../../docs/img/benchmark/more_events.gif" width="760" alt="Animation: a target with one dot per neutrino, the middle is the right direction; the more events a network has learned from, the closer the dots lie to the middle; next to it the typical error against the number of events, with the results of four networks of the paper">
+<br><em>Every dot is one neutrino, and the middle is the right direction. The network is always the same, only the
+number of neutrinos that it has learned from grows. Dashed: the networks of the paper.</em></p>
 
 - **Core tasks:** D1 to D3 (about 3 hours). **Bonus:** DB.
 - **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its
@@ -61,7 +63,9 @@ The words of [stage B](../stageB_networks/README.md#words) and [stage C](../stag
 
 ## D1 Events in space (about 1 hour)
 
-<p align="center"><img src="../../docs/img/benchmark/two_events.gif" width="760" alt="Animation: two events in a telescope with 115 strings; the light appears module by module, then the telescopes turn; on the left a long track of light, on the right a ball of light"></p>
+<p align="center"><img src="../../docs/img/benchmark/two_events.gif" width="760" alt="Animation: two events in a telescope with 115 strings; the light appears module by module, then the telescopes turn; on the left a long track of light, on the right a ball of light">
+<br><em>Two neutrinos in the same telescope. With a muon there is a long track of light, without one only a
+ball.</em></p>
 
 **Goal:** see what a telescope records in three dimensions, and find the number that your network has to beat.
 
@@ -87,7 +91,9 @@ where did the neutrino fly? Guess before you look at the truth. How good were yo
 
 ## D2 One number more (about 1 hour)
 
-<p align="center"><img src="../../docs/img/benchmark/network_in_space.gif" width="760" alt="Animation: a slowly turning telescope with one event; while the network learns, its arrow turns to the true path of the neutrino, and the typical error falls"></p>
+<p align="center"><img src="../../docs/img/benchmark/network_in_space.gif" width="760" alt="Animation: a slowly turning telescope with one event; while the network learns, its arrow turns to the true path of the neutrino, and the typical error falls">
+<br><em>The network of stage B in space. It gets one number more per pulse and gives one more. While it learns, its
+arrow turns to the true path of the neutrino.</em></p>
 
 **Goal:** your network of stage B learns directions in space, with hardly any change.
 
