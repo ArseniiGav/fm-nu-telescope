@@ -1,11 +1,11 @@
 # A benchmark in three dimensions
 
-This page explains stage D with pictures: how your network gets from a flat telescope into space, and how one finds out
-how good it is. The tasks are in [tasks/stageD_nubench/](../tasks/stageD_nubench/README.md), the code is part of the
+This page explains stage D with pictures: how your network gets from two dimensions to three, and how one finds out how
+good it is. The tasks are in [tasks/stageD_nubench/](../tasks/stageD_nubench/README.md), the code is part of the
 package `nutel.nubench`. All events come from the benchmark NuBench
 ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)), which [nubench.md](nubench.md) sums up in one page.
 
-## A telescope in space
+## A telescope in three dimensions
 
 <p align="center"><img src="img/benchmark/two_events.gif" width="760" alt="Animation: two events in a telescope with 115 strings; the light appears module by module, then the telescopes turn; on the left a long track of light, on the right a ball of light"></p>
 
@@ -27,9 +27,9 @@ been removed already.
 
 <p align="center"><img src="img/benchmark/network_in_space.gif" width="760" alt="Animation: a slowly turning telescope with one event; while the network learns, its arrow turns to the true path of the neutrino, and the typical error falls"></p>
 
-**What changes.** In stage B a pulse had four numbers, and the direction was a point on a circle: two numbers. In space
-a pulse has five numbers, and the direction is an arrow with three: how far to x, to y, and up. This is all that
-changes. The pulses look at each other as before, and the network learns from examples.
+**What changes.** In stage B a pulse had four numbers, and the direction was a point on a circle: two numbers. Now a
+pulse has five numbers, and the direction is an arrow with three: how far to x, to y, and up. This is all that changes.
+The pulses look at each other as before, and the network learns from examples.
 
 ## More energy, more light
 
@@ -86,10 +86,10 @@ model**: learn once from many telescopes, then go on in each of them.
 |---|---|
 | `load("data/nubench_test.h5")` | reads events of the benchmark |
 | `show_event(events, i, view=30)` | draws an event, seen from any side |
-| `linefit(events)` | the simple method in space |
+| `linefit(events)` | the simple method in three dimensions |
 | `median_error(found, true)` | the typical error of many directions |
 | `PAPER` | the errors of the four networks of the paper |
-| `Transformer(dimensions=3)` | the network for a telescope in space (in `nutel.nets`) |
+| `Transformer(dimensions=3)` | the network for a telescope in three dimensions (in `nutel.nets`) |
 | `predict_direction(network, pulses)` | its directions, arrows of length 1 (in `nutel.nets`) |
 | `pretrained("nubench")` | a ready network that has learned from a million events in Flower L (in `nutel.nets`) |
 | `pretrained("four-telescopes")` | the same from a million events in the four other telescopes (in `nutel.nets`) |

@@ -1,4 +1,4 @@
-"""Events of a telescope in space: what the telescope saw, and the truth that only the simulation knows.
+"""Events of a telescope in three dimensions: what the telescope saw, and the truth that only the simulation knows.
 
 A module can record hundreds of pulses in one event. Here they are added up: every module that has seen light has one
 row, with the time of its first light and its whole charge. The rows of event ``i`` are ``offset[i]:offset[i + 1]``, in

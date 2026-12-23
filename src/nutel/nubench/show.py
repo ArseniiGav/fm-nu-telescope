@@ -1,4 +1,4 @@
-"""An event of a telescope in space, seen from the side: turn the telescope with ``view``."""
+"""An event of a telescope in three dimensions, seen from the side: turn the telescope with ``view``."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def show_event(
     truth: bool = False,
     ax: Axes | None = None,
 ) -> Axes:
-    """Draw event ``i`` of a telescope in space.
+    """Draw event ``i`` of a telescope in three dimensions.
 
     The color of a module is the time of its first light: yellow modules come first, violet ones last.
 

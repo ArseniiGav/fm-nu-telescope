@@ -1,7 +1,7 @@
 """Dark water and glowing pulses: the look that the event pictures of the package share.
 
 The pictures themselves are made by :func:`nutel.toy.water.show_event` (a flat telescope) and
-:func:`nutel.nubench.show_event` (a telescope in space). Needs matplotlib.
+:func:`nutel.nubench.show_event` (one in three dimensions). Needs matplotlib.
 """
 
 from __future__ import annotations

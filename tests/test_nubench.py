@@ -210,7 +210,7 @@ def test_linefit_has_no_answer_for_a_single_module():
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# Networks in space
+# Networks in three dimensions
 
 
 def test_a_pulse_in_space_has_one_number_more():

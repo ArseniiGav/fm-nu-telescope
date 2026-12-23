@@ -5,11 +5,11 @@ An event is a list of pulses, and every event has a different number of them. A 
 pulses. :class:`PulseSet` holds the pulses of a whole data set and makes such a table for any choice of events.
 
 Each pulse becomes a token, a row of numbers in units that make them of order one: four for the flat telescopes of the
-toy, five for a telescope in space.
+toy, five for a telescope in three dimensions.
 
 ===============================  ==============================================================
 ``x / 100 m``                    position of the module
-``y / 100 m``                    second horizontal position, only in space
+``y / 100 m``                    second horizontal position, only in three dimensions
 ``z / 100 m``                    height of the module
 ``c (t - 1500 ns) / 100 m``      pulse time as a light path: 1 unit is 333.6 ns (:data:`TIME_UNIT`)
 ``log(1 + charge)``              charge in photoelectrons
@@ -40,7 +40,7 @@ TIME_UNIT = LENGTH_UNIT / C_VACUUM
 
 
 class PulseData(Protocol):
-    """A data set of events: :class:`nutel.toy.SimData` in the plane, :class:`nutel.nubench.Events` in space."""
+    """A data set of events: :class:`nutel.toy.SimData` in the plane, or :class:`nutel.nubench.Events`."""
 
     @property
     def truth(self) -> Any: ...
@@ -142,7 +142,7 @@ class PulseSet:
 
     @property
     def dimensions(self) -> int:
-        """2 for a flat telescope, 3 for one in space."""
+        """2 for a flat telescope, otherwise 3."""
         return self.direction.shape[1]
 
     def batch(self, index: slice | ArrayLike | torch.Tensor = slice(None)) -> tuple[torch.Tensor, torch.Tensor]:

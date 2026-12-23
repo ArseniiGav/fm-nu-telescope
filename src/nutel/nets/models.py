@@ -5,8 +5,8 @@ It takes a table ``x`` ``[events, pulses, 4]`` with its ``mask`` ``[events, puls
 (cos, sin) of the direction on a circle. Why not with the angle itself? Because +179 and -179 degrees are almost the
 same direction but very different numbers, while their points on the circle are close to each other.
 
-For a telescope in space, ``Transformer(dimensions=3)`` takes one number more per pulse and answers with three: the tip
-of an arrow in space. Everything else is the same.
+For a telescope in three dimensions, ``Transformer(dimensions=3)`` takes one number more per pulse and answers with
+three: the tip of an arrow. Everything else is the same.
 
 The answer depends neither on the order of the pulses nor on the zeros that fill up the table.
 

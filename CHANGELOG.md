@@ -9,17 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Networks for telescopes in space: `Transformer(dimensions=3)` and `predict_direction`. Flat networks give the same
-  results as before.
-- `nutel.nubench`: two small pieces of the benchmark NuBench (`fetch`, `read_events`, `load`), the simple method in space
-  (`linefit`), errors in space (`opening_angle`, `median_error`), the results of the paper (`PAPER`) and pictures from
-  any side (`show_event`).
+- Networks for telescopes in three dimensions: `Transformer(dimensions=3)` and `predict_direction`. Flat networks give
+  the same results as before.
+- `nutel.nubench`: two small pieces of the benchmark NuBench (`fetch`, `read_events`, `load`), the simple method in
+  three dimensions (`linefit`), errors of directions (`opening_angle`, `median_error`), the results of the paper
+  (`PAPER`) and pictures from any side (`show_event`).
 - `examples/make_nubench_data.py`: fetches the data of stage D.
 - `Events.keep_modules` and `Events.string`: the same events in a telescope with only some of its modules or strings.
 - Two ready networks for the benchmark, each has learned from a million events: `pretrained("nubench")` in Flower L and
   `pretrained("four-telescopes")` in Triangle, Cluster, Hexagon and Flower XL.
 - `docs/nubench.md`: in the files of NuBench the azimuth points to where the neutrino comes from.
-- `docs/benchmark.md`: from a flat telescope to the benchmark and to a small foundation model, with seven
+- `docs/benchmark.md`: from two dimensions to three, to the benchmark and to a small foundation model, with seven
   animations.
 - `notebooks/03_nubench.ipynb`: the code for the tasks of stage D.
 - `tasks/stageD_nubench/`: the tasks of stage D, D1 to D4 and the bonus DB, with fixed question IDs.

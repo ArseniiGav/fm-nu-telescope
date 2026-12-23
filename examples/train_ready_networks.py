@@ -9,7 +9,8 @@ You do not need this script to use them. It documents how they were made::
 
 * ``one-telescope``: a transformer that has seen 100 000 tracks in the default telescope;
 * ``64-telescopes``: the same network, trained on 100 000 tracks in 64 different telescopes of the default family;
-* ``nubench``: the same network in space, trained on 1 000 000 events of the benchmark NuBench, all in Flower L;
+* ``nubench``: the same network in three dimensions, trained on 1 000 000 events of the benchmark NuBench, all in
+  Flower L;
 * ``four-telescopes``: the same again, trained on 1 000 000 events in four other telescopes of the benchmark, 250 000
   each: Triangle, Cluster, Hexagon and Flower XL.
 
