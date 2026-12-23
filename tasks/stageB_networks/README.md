@@ -1,18 +1,20 @@
 # Tasks: A network learns to read light
 
 A muon flies through the telescope, and its light makes a list of pulses. In which direction did it fly? In stage A a
-simple formula answered. Now a neural network learns to answer, from examples.
+simple formula answered. Now a neural network learns to answer, from examples. The first section shows what that means:
+what machine learning is, what happens in a training, and which numbers you choose yourself.
 
 <p align="center"><img src="../../docs/img/networks/noise_goes_dark.gif" width="760" alt="Animation: one event in the telescope, light of the muon yellow, noise red; while the network learns directions, the red pulses go dark and its arrow turns to the true track; two plots show the falling error and the falling attention on noise"></p>
 
-- **Core tasks:** B1 to B3 (about 3 hours). **Bonus:** BB.
+- **Core tasks:** B0 to B3 (about 4 hours). **Bonus:** BB.
 - **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its
   "why" question (both are named under the section title).
 - The question IDs (B1.1, B1.2, ...) are fixed: we go through the answers by ID together.
 - **Levels.** *easy*: run a given cell, change a number, say what you see. *medium*: a few lines of your own code.
 - **All the code of the core tasks is there**, in [notebooks/01_networks.ipynb](../../notebooks/01_networks.ipynb). Your
   part is to look and to explain.
-- Background: [docs/networks.md](../../docs/networks.md) explains every step with an animation.
+- Background, with an animation for every step: [docs/machine_learning.md](../../docs/machine_learning.md) for B0,
+  [docs/networks.md](../../docs/networks.md) for B1 to B3.
 - **Where to run.** A laptop is enough, without a GPU. The longest training takes about two minutes.
 
 ## Set-up and data
@@ -35,12 +37,36 @@ On Windows the third line is `.venv\Scripts\activate`. The fifth line simulates 
 | `data/tracks_train.h5` | 20 000 muons with known directions, to learn from | B2 |
 | `data/tracks_test.h5` | 5000 other muons, to see how good an answer is | B1 to B3 |
 
+Section B0 needs no file, its muons are simulated in the notebook.
+
 In Jupyter, first save your own copy of the notebook (File > Save Notebook As, `my_networks.ipynb`) and work there.
 
 **What to hand in:** your copy of the notebook, with your answers below the questions. Two or three sentences per question
 are enough.
 
 ## Words
+
+Machine learning:
+
+| word | meaning |
+|---|---|
+| machine learning | the computer finds a rule from examples. Nobody writes the rule down |
+| example | a question with its right answer. The question is the input, the right answer is the label |
+| model | a function with knobs. It turns an input into an answer |
+| parameters (weights) | the knobs of a model. The training finds their values |
+| neural network | a model that adds up many small parts, the neurons. Every neuron makes a line with a bend |
+| loss | how wrong the answers are. The training makes it smaller |
+| training | turning all knobs a little so that the loss falls, again and again (gradient descent) |
+| learning rate | how large the steps of the training are |
+| batch, epoch | a small group of examples, used for one step; one pass over all training examples |
+| hyperparameters | the numbers that you choose before the training, like the learning rate or the number of neurons |
+| training, validation, test | examples to learn from; others to choose the hyperparameters; others for the final result |
+| overfitting | the network learns its examples by heart, even their noise, and gets worse on others |
+| transformer | a network in which the elements of a list look at each other |
+| attention | how much one pulse looks at another one |
+| ready network (pretrained) | a network that somebody has trained already |
+
+The telescope:
 
 | word | meaning |
 |---|---|
@@ -54,14 +80,52 @@ are enough.
 | typically 7° off | half of the events are better than 7°, half are worse (the median) |
 | LineFit | the simple method: the straight line that passes all pulses best, in space and time |
 | causal cleaning | a rule made by hand: keep the pulses that fit together in space and time |
-| training events, test events | events to learn from; other events, to see how good the network is |
-| epoch | one pass over all training events |
-| loss | how wrong the network is on the training events; the training makes it smaller |
-| transformer | a network in which the elements of a list look at each other |
-| attention | how much one pulse looks at another one |
-| ready network (pretrained) | a network that somebody has trained already |
 
 ---
+
+## B0 What is machine learning? (about 1 hour)
+
+<p align="center"><img src="../../docs/img/machine_learning/learning_from_examples.gif" width="760" alt="Animation: a muon crosses the telescope, and every module of one string adds a point to a plot, its height and the time of its first light; then the curve of a network moves into the points and answers for a module that is broken"></p>
+
+<p align="center"><img src="../../docs/img/machine_learning/downhill.gif" width="760" alt="Animation: on the left a straight line turns until it lies on the points, on the right a glowing dot walks step by step to the deepest place of a sea floor, the map of the loss"></p>
+
+**Goal:** see how a machine learns, on a piece of the telescope that is small enough to see everything: one string.
+
+**Data:** two muons, simulated in the notebook, and the first light of the twelve modules of one string.
+
+**From the package:** `simulate`, `image`. The training itself is a few lines of PyTorch, and they are in the notebook.
+
+**At the meeting.** *Figure:* the curve of the network and its two losses (B0.5). *Why:* why does the network learn even
+the noise, if you let it?
+
+**B0.1** *(easy)* A muon flies straight up, and the modules of one string see its light one after the other. One module
+is broken. When would it have seen the light? How did you find your answer?
+
+**B0.2** *(easy)* Now with a model: a straight line with two knobs, slope and offset. Turn them until the loss is as
+small as you can get it. How did you know which way to turn?
+
+**B0.3** *(easy)* Let the computer turn the knobs. The map shows its way for four learning rates. Which one is too
+small, which one is too large, and how do you see it?
+
+**B0.4** *(easy)* Another muon crosses the string, and its light makes a V. A straight line cannot follow it, but a
+network can. How many neurons does it need at least? What does every neuron add to the curve?
+
+**B0.5** *(easy)* A noisy night. The network sees eight modules, and four are hidden from it. What happens to the curve
+and to the two losses when the training goes on for too long? When would you stop?
+
+**B0.6** *(easy)* The number of neurons, the learning rate and the number of steps are hyperparameters: you choose them,
+not the training. Find a choice with a smaller validation loss than ours. Who finds the best one?
+
+**Deliverables:** your answer for the broken module (B0.1); your best line and its loss (B0.2); the ways on the map
+(B0.3); the smallest network that follows the V (B0.4); the curve and the two losses (B0.5); your best hyperparameters
+(B0.6).
+
+**Hints**
+- B0.2: change one knob a little. Did the loss fall? Then go on.
+- B0.4: a small network often gets stuck, with two neurons in about four of five starts. One start that works shows that two
+  can do it. For another start change the number in `new_network(neurons, seed=60)`.
+- B0.5: which two of the examples are noise? Look at them in all three pictures.
+- B0.6: change one number at a time.
 
 ## B1 An event is a list of pulses (about 1 hour)
 
@@ -97,7 +161,8 @@ event (B1.3).
 
 <p align="center"><img src="../../docs/img/networks/training.gif" width="760" alt="Animation: twelve events with the true track and the direction from the network; before the training the arrows are random, and with every epoch more of them lie along the tracks"></p>
 
-**Goal:** a network learns to find the direction from examples, without any rule made by hand.
+**Goal:** a network learns to find the direction from examples, without any rule made by hand. The recipe is the one of
+B0. Only the examples and the network are larger: the input is a whole list of pulses, the answer is a direction.
 
 **Data:** 10 000 of the training events, and the test events.
 
@@ -116,12 +181,17 @@ simple method?
 
 **B2.4** *(easy)* The ready network has seen ten times more muons. How much better is it?
 
+**B2.5** *(easy)* The words of B0 for this network: how many parameters does it have, and which hyperparameters did we
+choose? Change one of them and train for five epochs again. Is your choice better than ours?
+
 **Deliverables:** the typical error after five epochs (B2.1); the four worst events (B2.2); the error against the number
-of epochs, with the simple method and the ready network (B2.3, B2.4).
+of epochs, with the simple method and the ready network (B2.3, B2.4); your hyperparameters and their error (B2.5).
 
 **Hints**
 - B2.2: where does the muon pass, and how many of the pulses are its light? Is the line wrong, or only the arrowhead?
 - B2.3: an epoch takes about ten seconds. Add more numbers to `all_epochs` to see where the network overtakes.
+- B2.5: change one number at a time. To choose, we compare on validation events. In B2.3 we only watched the training on the
+  test events and chose nothing.
 
 ## B3 What does the network look at? (about 1 hour)
 

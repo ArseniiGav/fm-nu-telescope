@@ -33,7 +33,7 @@ finally to the open benchmark NuBench. The repository `fm-nu-telescope` holds th
 | stage | content | status |
 |-------|---------|--------|
 | A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks ([tasks](tasks/stageA_toy/README.md)) | released (0.1.0) |
-| B     | **A network learns to read light**: a transformer finds the direction of a muon and learns by itself to ignore the noise ([tasks](tasks/stageB_networks/README.md)) | released (0.2.0) |
+| B     | **A network learns to read light**: the basics of machine learning, and a transformer that finds the direction of a muon and learns by itself to ignore the noise ([tasks](tasks/stageB_networks/README.md)) | released (0.2.0) |
 | C     | **One network for many telescopes**: a foundation model on the toy, trained on many detectors, learns a new one from few events ([tasks](tasks/stageC_telescopes/README.md)) | next |
 | D     | **A benchmark in three dimensions**: the same network in space, with events of NuBench, the open benchmark for neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)), and compared with four networks of researchers ([tasks](tasks/stageD_nubench/README.md)) | next |
 
@@ -178,9 +178,9 @@ One directory per stage, indexed in [tasks/README.md](tasks/README.md):
   light and the detector response (T2), the physics ladder (T3) and event displays (T4), plus a bonus on the way to
   reconstruction, including a first multi-detector data set (T5). The data can be made on any operating system with
   `python examples/make_task_data.py`. [docs/nubench.md](docs/nubench.md) shows NuBench in one page.
-- Stage B, [tasks/stageB_networks/](tasks/stageB_networks/README.md): an event as a list of pulses and the number to beat
-  (B1), a network that learns directions (B2), and what it looks at (B3), plus the bonus tasks BB1 and BB2. The data can
-  be made with `python examples/make_network_data.py`.
+- Stage B, [tasks/stageB_networks/](tasks/stageB_networks/README.md): what machine learning is (B0), an event as a list of
+  pulses and the number to beat (B1), a network that learns directions (B2), and what it looks at (B3), plus the bonus
+  tasks BB1 and BB2. The data can be made with `python examples/make_network_data.py`.
 - Stage C, [tasks/stageC_telescopes/](tasks/stageC_telescopes/README.md): what a network does in telescopes that it has
   never seen (C1), how it learns a new one from few muons (C2) and forgets the others (C3), plus the bonus tasks CB1 and
   CB2. The data can be made with `python examples/make_telescope_data.py`.
@@ -190,15 +190,17 @@ One directory per stage, indexed in [tasks/README.md](tasks/README.md):
 
 ## Stage B: a network learns to read light
 
-A transformer gets the list of pulses of an event and learns to find the direction of the muon, from examples whose
-direction is known. Nobody tells it which pulses are noise: it learns by itself to ignore them. The subpackage
-`nutel.nets` (PyTorch) holds the network, its training, and a look at its attention.
+The stage starts from zero: on a single string of the telescope the students see what a model, a loss, a training,
+overfitting and hyperparameters are. Then a transformer gets the list of pulses of an event and learns to find the
+direction of the muon, from examples whose direction is known. Nobody tells it which pulses are noise: it learns by itself
+to ignore them. The subpackage `nutel.nets` (PyTorch) holds the network, its training, and a look at its attention.
 
+- [docs/machine_learning.md](docs/machine_learning.md): what machine learning is, with an animation for every step
 - [docs/networks.md](docs/networks.md): how a network reads light, step by step with animations
 - [notebooks/01_networks.ipynb](notebooks/01_networks.ipynb): the code of the core tasks
 - [examples/make_network_data.py](examples/make_network_data.py): the data of the tasks;
   [examples/train_ready_networks.py](examples/train_ready_networks.py): how the ready networks were trained
-- [tasks/stageB_networks/](tasks/stageB_networks/README.md): the tasks B1 to B3 and the bonus BB
+- [tasks/stageB_networks/](tasks/stageB_networks/README.md): the tasks B0 to B3 and the bonus BB
 
 ```python
 from nutel.nets import Transformer, fit, predict_angle, pulse_attention, pulse_set

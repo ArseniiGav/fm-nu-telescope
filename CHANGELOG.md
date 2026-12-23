@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `notebooks/03_nubench.ipynb`: the code for the tasks of stage D.
 - `tasks/stageD_nubench/`: the tasks of stage D, D1 to D3 and the bonus DB, with fixed question IDs.
 
-## [0.2.0] - 2026-12-22
+## [0.2.0] - 2026-12-23
 
 Stage B: a network learns to read light.
 
@@ -42,9 +42,10 @@ Stage B: a network learns to read light.
 - `examples/make_network_data.py`: training and test tracks for the network.
 - Two ready networks, `pretrained("one-telescope")` and `pretrained("64-telescopes")`, and the script that trained them,
   `examples/train_ready_networks.py`.
+- `docs/machine_learning.md`: what machine learning is, with seven animations.
 - `docs/networks.md`: how a network reads light, with six animations.
 - `notebooks/01_networks.ipynb`: the code for the tasks of stage B.
-- `tasks/stageB_networks/`: the tasks of stage B, B1 to B3 and the bonus BB, with fixed question IDs.
+- `tasks/stageB_networks/`: the tasks of stage B, B0 to B3 and the bonus BB, with fixed question IDs.
 
 ### Changed
 
