@@ -271,6 +271,13 @@ def test_every_module_with_light_is_drawn_and_one_turn_changes_nothing(picture):
     assert np.abs(picture(events, 1, view=90)[0] - place).max() > 10
 
 
+def test_an_event_without_light_says_so():
+    events = archive_module._events(*tables(), None)
+    left = events.keep_modules(events.string == 0)  # the light of event 0 is on the other string
+    with pytest.raises(ValueError, match="event 0 has no light in this telescope"):
+        nubench.show_event(left, 0)
+
+
 def test_the_view_from_the_front_shows_x_to_the_right_and_near_modules_larger(picture):
     # Three modules with the same light: on the right, near (y < 0) and far (y > 0).
     x, y, z = np.array([[100, 0, 0], [0, -200, 0], [0, 200, 0]], np.float32).T

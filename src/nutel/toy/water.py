@@ -82,6 +82,8 @@ def show_event(
     from matplotlib.colors import to_rgb
 
     pulses, modules = data.pulses.of_event(i), data.detector(i).geometry
+    if len(pulses) == 0:
+        raise ValueError(f"event {i} has no pulses: choose another one")
     level = levels(brightness, len(pulses))
     low = np.array([modules.x.min(), modules.z.min()]) - 30.0
     high = np.array([modules.x.max(), modules.z.max()]) + 30.0

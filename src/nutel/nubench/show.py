@@ -60,6 +60,8 @@ def show_event(
     from matplotlib.colors import to_rgb
 
     pulses, modules = events.pulses.of_event(i), events.modules
+    if len(pulses) == 0:
+        raise ValueError(f"event {i} has no light in this telescope: choose another one")
     size = float(np.linalg.norm(modules[:, :2], axis=1).max())
     top = float(np.abs(modules[:, 2]).max())
     level = levels(brightness, len(pulses))

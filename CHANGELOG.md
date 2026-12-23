@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `show_event` says so when an event has no pulses.
 - `notebooks/02_many_telescopes.ipynb`: C1.4 prints the telescopes of C1.1, also after C1.3 has exchanged them.
 
 ## [0.3.0] - 2026-12-23

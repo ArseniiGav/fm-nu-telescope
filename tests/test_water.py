@@ -124,6 +124,12 @@ def test_an_answer_with_the_true_direction_lies_on_the_track(data):
         assert distance(end, point, unit) < 0.1 * np.ptp(ax.get_ylim())
 
 
+def test_an_event_without_pulses_says_so(data):
+    nothing = data.keep_pulses(np.zeros(len(data.pulses), dtype=bool))
+    with pytest.raises(ValueError, match="event 0 has no pulses"):
+        show_event(nothing, 0)
+
+
 def test_it_draws_into_given_axes(data):
     _, ax = plt.subplots()
     assert show_event(data, 0, ax=ax) is ax
