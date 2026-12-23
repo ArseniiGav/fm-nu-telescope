@@ -35,7 +35,7 @@ finally to the open benchmark NuBench. The repository `fm-nu-telescope` holds th
 | A     | **Light in the Deep**: the toy telescope, its data, the multi-detector option and the physics tasks ([tasks](tasks/stageA_toy/README.md)) | released (0.1.0) |
 | B     | **A network learns to read light**: the basics of machine learning, and a transformer that finds the direction of a muon and learns by itself to ignore the noise ([tasks](tasks/stageB_networks/README.md)) | released (0.2.0) |
 | C     | **One network for many telescopes**: a foundation model on the toy, trained on many detectors, learns a new one from few events ([tasks](tasks/stageC_telescopes/README.md)) | next |
-| D     | **A benchmark in three dimensions**: the same network in space, with events of NuBench, the open benchmark for neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)), and compared with four networks of researchers ([tasks](tasks/stageD_nubench/README.md)) | next |
+| D     | **A benchmark in three dimensions**: the same network in space, with events of NuBench, the open benchmark for neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)), compared with four networks of researchers, and a small foundation model: one network for many telescopes ([tasks](tasks/stageD_nubench/README.md)) | next |
 
 The index of the tasks, with the documentation and the guided notebook of every stage, is
 [tasks/README.md](tasks/README.md).
@@ -185,8 +185,9 @@ One directory per stage, indexed in [tasks/README.md](tasks/README.md):
   never seen (C1), how it learns a new one from few muons (C2) and forgets the others (C3), plus the bonus tasks CB1 and
   CB2. The data can be made with `python examples/make_telescope_data.py`.
 - Stage D, [tasks/stageD_nubench/](tasks/stageD_nubench/README.md): events of the benchmark NuBench in space (D1), the
-  same network with one dimension more (D2), and its place among the networks of the paper (D3), plus the bonus tasks
-  DB1 and DB2. The data can be fetched with `python examples/make_nubench_data.py`.
+  same network with one dimension more (D2), its place among the networks of the paper (D3), and one network for many
+  telescopes (D4), plus the bonus tasks DB1 and DB2. The data can be fetched with
+  `python examples/make_nubench_data.py`.
 
 ## Stage B: a network learns to read light
 
@@ -239,15 +240,17 @@ print(median_error(predict_angle(network, pulse_set(test)), test.truth.angle), "
 ## Stage D: a benchmark in three dimensions
 
 Real telescopes have three dimensions, and many groups work on the same question. NuBench is an open benchmark: the same
-events and the same test for everybody. The network of stage B needs only one number more per pulse to read these events,
-and its error can be compared with those of four networks from the paper. The subpackage `nutel.nubench` fetches a small
-piece of the benchmark, reads it and draws its events.
+events and the same test for everybody. The network of stage B needs only one number more per pulse to read these
+events, and its error can be compared with those of four networks from the paper. At the end stands a small foundation
+model: a network that has learned in four telescopes of the benchmark learns a fifth one better than a network that
+starts there from scratch. The subpackage `nutel.nubench` fetches a small piece of the benchmark, reads it and draws its
+events.
 
 - [docs/benchmark.md](docs/benchmark.md): from a flat telescope into space, step by step with animations;
   [docs/nubench.md](docs/nubench.md): the benchmark in one page
 - [notebooks/03_nubench.ipynb](notebooks/03_nubench.ipynb): the code of the core tasks
 - [examples/make_nubench_data.py](examples/make_nubench_data.py): fetches the data of the tasks (187 MB)
-- [tasks/stageD_nubench/](tasks/stageD_nubench/README.md): the tasks D1 to D3 and the bonus DB
+- [tasks/stageD_nubench/](tasks/stageD_nubench/README.md): the tasks D1 to D4 and the bonus DB
 
 ```python
 from nutel.nets import Transformer, fit, predict_direction, pulse_set

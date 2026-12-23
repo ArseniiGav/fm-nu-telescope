@@ -19,11 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`linefit`), errors in space (`opening_angle`, `median_error`), the results of the paper (`PAPER`) and pictures from
   any side (`show_event`).
 - `examples/make_nubench_data.py`: fetches the data of stage D.
-- A ready network for the benchmark, `pretrained("nubench")`, which has learned from a million events.
+- `Events.keep_modules` and `Events.string`: the same events in a telescope with only some of its modules or strings.
+- Two ready networks for the benchmark, each has learned from a million events: `pretrained("nubench")` in Flower L and
+  `pretrained("four-telescopes")` in Triangle, Cluster, Hexagon and Flower XL.
 - `docs/nubench.md`: in the files of NuBench the azimuth points to where the neutrino comes from.
-- `docs/benchmark.md`: from a flat telescope to the benchmark, with four animations.
+- `docs/benchmark.md`: from a flat telescope to the benchmark and to a small foundation model, with seven
+  animations.
 - `notebooks/03_nubench.ipynb`: the code for the tasks of stage D.
-- `tasks/stageD_nubench/`: the tasks of stage D, D1 to D3 and the bonus DB, with fixed question IDs.
+- `tasks/stageD_nubench/`: the tasks of stage D, D1 to D4 and the bonus DB, with fixed question IDs.
 
 ## [0.2.0] - 2026-12-23
 
