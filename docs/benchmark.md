@@ -50,7 +50,7 @@ exactly in the direction of its neutrino. The angle between the two is typically
 network could learn them by heart, and the test would say nothing about new ones.
 
 **More examples.** Every dot on the target is one neutrino above 1000 GeV that made a muon, and the middle is the right
-direction. Dots more than 30° off are not drawn. The network is always the same, with 159 000 weights. Only the number
+direction. Dots on the edge are more than 30° off. The network is always the same, with 159 000 weights. Only the number
 of neutrinos that it has learned from grows, and the dots move toward the middle. The dashed lines are the four networks
 of the paper. They have more weights, the best one 114 million.
 
@@ -69,7 +69,7 @@ way, too.
 million events. The first one has seen only Flower L. There it is typically 3° off, but in the other telescopes 12° to
 70°. The second one has seen the four others, 250 000 events in each, and it is 3° to 8° off in them. In Flower L it is
 only 3° off, too, although it has never seen an event there. The numbers and the dots are for neutrinos above 1000 GeV
-that made a muon. The rings are at 15°, 30° and 45°, and dots farther off are not drawn.
+that made a muon. The rings are at 15°, 30° and 45°, and dots on the edge are farther off.
 
 **Why 70° in Flower XL?** It looks like Flower L, but it is four times as wide. Most of its modules stand at places that
 the first network has never seen, and a network does not know what to do with numbers far from those of its examples.
@@ -81,7 +81,7 @@ this does not help: there the network is really lost.
 **Better at home, too.** Now both networks learn from the same events of Flower L. One starts from scratch, the other
 one goes on from its experience. With 1000 own events the experience makes the error almost three times smaller, 3.4°
 instead of 9.3°. The more own events there are, the smaller is the advantage. With a million it is 2.6° against 2.9°.
-The neutrinos are of the same kind as before, and the rings are at 10°, 20° and 30°.
+The neutrinos are of the same kind as before. The rings are at 10°, 20° and 30°, and dots on the edge are farther off.
 
 **A few own events bring little.** The dotted line is the network with experience before it has seen any event of Flower
 L. The first 10 000 events hardly change it, because it knows most of it already. With only 1000 events it needs a small

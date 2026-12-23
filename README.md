@@ -259,7 +259,7 @@ draws its events.
   <br>
   <em>Every dot is one neutrino above 1000 GeV that made a muon, and the middle is the right direction. The first network
   has learned only in Flower L and gets lost elsewhere. The second one has learned in the four others, and it also finds
-  its way in Flower L. Dots more than 45° off are not drawn.</em>
+  its way in Flower L. Dots on the edge are more than 45° off.</em>
 </p>
 
 - [docs/benchmark.md](docs/benchmark.md): from two dimensions to three, step by step with animations;
