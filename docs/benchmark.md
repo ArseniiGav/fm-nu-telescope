@@ -27,18 +27,18 @@ been removed already.
 
 <p align="center"><img src="img/benchmark/network_in_space.gif" width="760" alt="Animation: a slowly turning telescope with one event; while the network learns, its arrow turns to the true path of the neutrino, and the typical error falls"></p>
 
-**What changes.** In stage B a pulse had four numbers, and the direction was a point on a circle: two numbers. In space a
-pulse has five numbers, and the direction is an arrow with three: how far to x, to y, and up. This is all that changes.
-The pulses look at each other as before, and the network learns from examples.
+**What changes.** In stage B a pulse had four numbers, and the direction was a point on a circle: two numbers. In space
+a pulse has five numbers, and the direction is an arrow with three: how far to x, to y, and up. This is all that
+changes. The pulses look at each other as before, and the network learns from examples.
 
 ## More energy, more light
 
 <p align="center"><img src="img/benchmark/more_energy.gif" width="760" alt="Animation: eight events with more and more energy; more and more modules have light, the arrow of the network comes closer to the true path, and a dot moves down a curve of the error against the energy"></p>
 
-**The energy** of a neutrino is given in **GeV**. With 20 GeV typically four modules see light, and four points say little
-about a direction. With 50 000 GeV it is 100 to 200 modules. There is a second reason: a muon does not fly exactly in the
-direction of its neutrino. The angle between the two is typically 7° at 20 GeV, and far below 1° at 50 000 GeV. So nobody
-can be perfect at small energies, however good the network is.
+**The energy** of a neutrino is given in **GeV**. With 20 GeV typically four modules see light, and four points say
+little about a direction. With 50 000 GeV it is 100 to 200 modules. There is a second reason: a muon does not fly
+exactly in the direction of its neutrino. The angle between the two is typically 7° at 20 GeV, and far below 1° at 50
+000 GeV. So nobody can be perfect at small energies, however good the network is.
 
 ## The same test for everybody
 
@@ -49,8 +49,36 @@ can be perfect at small energies, however good the network is.
 network could learn them by heart, and the test would say nothing about new ones.
 
 **More examples.** Every dot on the target is one neutrino, and the middle is the right direction. The network is always
-the same, with 159 000 weights. Only the number of neutrinos that it has learned from grows, and the dots move toward the
-middle. The dashed lines are the four networks of the paper. They have more weights, the best one 114 million.
+the same, with 159 000 weights. Only the number of neutrinos that it has learned from grows, and the dots move toward
+the middle. The dashed lines are the four networks of the paper. They have more weights, the best one 114 million.
+
+## One network for many telescopes
+
+<p align="center"><img src="img/benchmark/five_telescopes.gif" width="760" alt="Animation: five telescopes side by side at the same scale, from three strings to 1211; in each of them the light of one event appears; Flower L has a frame, it is new for the network"></p>
+
+**Five telescopes.** The telescopes of NuBench are inspired by real ones: Triangle by P-ONE, Cluster by Baikal-GVD,
+Flower L by KM3NeT, Hexagon by IceCube and Flower XL by TRIDENT. They have 3 to 1211 strings, about 50 to 125 m apart.
+But a muon flies through each of them in the same way, and its light moves through the water in the same way, too.
+
+<p align="center"><img src="img/benchmark/a_new_telescope.gif" width="760" alt="Animation: two networks look for directions in five telescopes, one target for each; the dots of the specialist lie near the middle only in its own telescope, those of the network with experience in all five"></p>
+
+**A special network and a network with experience.** Both networks are equally large, and both have learned from a
+million events. The first one has seen only Flower L. There it is typically 3° off, but in the other telescopes 12° to
+70°. The second one has seen the four others, 250 000 events in each, and it is 3° to 8° off in them. In Flower L it is
+only 3° off, too, although it has never seen an event there. The numbers are for neutrinos above 1000 GeV that made a
+muon.
+
+<p align="center"><img src="img/benchmark/own_events.gif" width="760" alt="Animation: two targets, one for a network that learns Flower L from scratch and one for a network with experience; with more and more own events the dots of both come closer to the middle; in the plot the error of the network with experience is always smaller"></p>
+
+**Better at home, too.** Now both networks learn from the same events of Flower L. One starts from scratch, the other
+one goes on from its experience. With 1000 own events the experience makes the error almost three times smaller, 3.4°
+instead of 9.3°. The more own events there are, the smaller is the advantage. With a million it is 2.6° against 2.9°.
+
+**Why not many special networks?** Each of them would only know the events of its own telescope. One network learns from
+all events together, because the light of a muon moves in the same way everywhere. So the telescopes help each other:
+when the events of Flower L are added to the training, the network also gets better in the four others. And a new
+telescope, which has only few events of its own, does not have to start from zero. This is the idea of a **foundation
+model**: learn once from many telescopes, then go on in each of them.
 
 ## In the package
 
@@ -63,7 +91,10 @@ middle. The dashed lines are the four networks of the paper. They have more weig
 | `PAPER` | the errors of the four networks of the paper |
 | `Transformer(dimensions=3)` | the network for a telescope in space (in `nutel.nets`) |
 | `predict_direction(network, pulses)` | its directions, arrows of length 1 (in `nutel.nets`) |
-| `pretrained("nubench")` | the ready network that has learned from a million events (in `nutel.nets`) |
+| `pretrained("nubench")` | a ready network that has learned from a million events in Flower L (in `nutel.nets`) |
+| `pretrained("four-telescopes")` | the same from a million events in the four other telescopes (in `nutel.nets`) |
+| `events.keep_modules(keep)` | the same events in a telescope with only some of the modules |
+| `events.string` | the string on which every module hangs |
 
 [examples/make_nubench_data.py](../examples/make_nubench_data.py) fetches the data of the tasks, and
-[examples/train_ready_networks.py](../examples/train_ready_networks.py) shows how the ready network was trained.
+[examples/train_ready_networks.py](../examples/train_ready_networks.py) shows how the ready networks were trained.
