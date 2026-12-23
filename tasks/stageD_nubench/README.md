@@ -193,6 +193,8 @@ D4.3); the errors in your own telescopes (D4.4).
   1000 of them, take a smaller learning rate, for example `lr=1e-4`. Otherwise it gets worse than before.
 - D4.4: every module records its light on its own. So a telescope with fewer strings sees the same light in the strings
   that it has.
+- D4.4: try very few strings, too, for example `steps = (1, 2, 4, 8, 12)`. No telescope that the network with experience
+  knows looks like that. Does its experience still help there?
 
 ## DB Bonus
 
